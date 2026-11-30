@@ -346,7 +346,14 @@ Content conventions the theme picks up:
 - `.. meta:: :description:` becomes the one-liner under the page title.
 - `:tested-with: 25.6` (a field at the top of a page) shows "Tested with aimms 25.6".
 - shields.io badges (Zip, Repository, AIMMS 25.9, ...) become chips and buttons in the header.
-- `.. aimms-recent:: /Recently_added` with `:limit: 6` lists the newest articles with their one-liners.
+- `.. aimms-recent::` lists the newest pages with their one-liners, newest first by the date
+  the page's file was added to git (moves and renames keep the first date). Options:
+  `:limit:` (default 6), `:include:` / `:exclude:` (globs on page names, for example
+  `Articles/*`; defaults from the theme options `recent_include` / `recent_exclude`) and
+  `:sites:` (other help sites whose newest pages are merged in, each with a site label; the
+  documentation home uses it for the manuals). Every site writes `aimms-recent.json` (its 30
+  newest pages) for that. Needs the full git history: set `GIT_DEPTH: "0"` in the pipeline.
+  `.. aimms-recent:: /Recently_added` still works for a hand-made list.
 - Home page layout: see `docs/home-page-example.rst`.
 
 ## One build setup for all docs repos (theme 1.0)

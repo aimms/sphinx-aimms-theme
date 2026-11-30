@@ -3625,3 +3625,16 @@ a.aimms-support-write:hover {
 .wy-menu-vertical li.aimms-this-site > a {
     font-weight: 700;
 }
+
+/* Recently added across sites: the site of each page, after its title */
+.aimms-home-recent-site {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--aimms-beige-light, #F4EFEA);
+    color: var(--aimms-text, #000);
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+}
