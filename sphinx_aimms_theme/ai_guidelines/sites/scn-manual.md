@@ -17,6 +17,6 @@ audience: SC Navigator users and administrators: setup, every screen of the apps
   ```
 
 - **Search** only looks in this manual (`search_scope = 'site'` in conf.py). Keep it so.
-- **Recently added:** a new page goes at the top of the list in `recently-added.rst`
-  (newest first, give the page its meta block). The home page shows the first six with
-  their descriptions. That page is not in the menu (`:orphan:`): keep it out of the toctree.
+- **Recently added:** the home page lists the six newest pages by itself (the date the file
+  was added to git, release notes left out), with their meta description. A new page needs a
+  good meta block and nothing else.

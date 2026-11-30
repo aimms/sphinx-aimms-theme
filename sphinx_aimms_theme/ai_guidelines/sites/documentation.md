@@ -29,6 +29,8 @@ audience: people who install, run and manage aimms: the platform, the Cloud, PRO
   every release section, newest first, or it will not be found.
 - **The manuals' menus** (Function Reference, User's Guide, ...) appear under their entries
   in the sidebar, read from each manual's published `aimms-menu.json` at build time.
-- **Recently added:** a new page goes at the top of the list in `recently-added.rst`
-  (newest first, give the page its meta block). The home page shows the first six with
-  their descriptions. That page is not in the menu (`:orphan:`): keep it out of the toctree.
+- **Recently added is automatic:** the home page (`.. aimms-recent::` with `:sites:`) shows
+  the six newest pages of this site and of the manuals (Function Reference, User's Guide,
+  Language Reference, WebUI, Python Bridge), by the date each page was first added in git.
+  Release notes are left out. A new page only needs its toctree entry and a good meta
+  block: its description is what the list shows. There is no list to keep by hand.
