@@ -2888,9 +2888,9 @@ img.aimms-page-header-mark {
     justify-content: space-between;
     gap: 20px 24px;
     margin: 56px 0 8px;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
+    padding: 28px 32px;
+    border-radius: var(--aimms-radius-card);
+    background: var(--aimms-lime);
 }
 
 .rst-content .aimms-help-band h2 {
@@ -2904,7 +2904,6 @@ img.aimms-page-header-mark {
 
 .rst-content .aimms-help-band p {
     margin: 0 !important;
-    color: var(--aimms-text-muted);
 }
 
 .aimms-help-band-actions {
