@@ -19,6 +19,25 @@ def setup(app):
     logger = logging.getLogger(__name__)
     logger.info('AIMMS Lexer added')
     app.add_domain(AIMMSDomain)
+    # the home pages and the example cards use sphinx-design grids and cards
+    try:
+        app.setup_extension('sphinx_design')
+    except Exception:
+        logging.getLogger(__name__).warning(
+            'aimms help site check: install sphinx-design (see pyproject.toml); the home page cards need it.',
+            type='aimms', subtype='config')
+    from . import recent
+    recent.setup(app)
+    from . import page
+    page.setup(app)
+    from . import check
+    check.setup(app)
+    from . import search
+    search.setup(app)
+    from . import menus
+    menus.setup(app)
+    from . import latest
+    latest.setup(app)
     logger.info('AIMMS Domain added')
     
     # Make current_time() function accessible in the template (see https://www.sphinx-doc.org/en/master/development/theming.html#defining-custom-template-functions)
@@ -29,7 +48,8 @@ def setup(app):
     
     # including javascript for the copy code functionality
     app.add_js_file('copycode.js')
-    app.add_js_file('https://cdn.jsdelivr.net/npm/clipboard@1/dist/clipboard.min.js')
-        
+    # page tools: page tools row, Copy page as Markdown, Used on this page
+    app.add_js_file('aimms.js')
 
-
+    # AIMMSDomain merges its data, so documents can be read in parallel (sphinx-build -j)
+    return {'parallel_read_safe': True, 'parallel_write_safe': True}

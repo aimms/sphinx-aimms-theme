@@ -1,0 +1,29 @@
+{#- help.aimms.com top bar: one bar on every aimms help site.
+    Configured with the help_* , ideas_url and support_url theme options. -#}
+<header class="aimms-topbar" role="banner">
+    <div class="aimms-topbar-brand">
+        <a class="aimms-topbar-home" href="{{ theme_help_home_url or pathto(master_doc) }}">
+            <img src="{{ pathto('_static/aimms-logo-white.svg', 1) }}" alt="aimms" class="aimms-topbar-logo">
+            <img src="{{ pathto('_static/aimms-icon-white.svg', 1) }}" alt="aimms" class="aimms-topbar-icon">
+            {%- if theme_help_label %}<span class="aimms-topbar-label">{{ theme_help_label }}</span>{% endif %}
+        </a>
+        {#- the home page of this site (doc_title), the way back from any article #}
+        {%- if theme_doc_title %}
+        <a class="aimms-topbar-label aimms-topbar-site" href="{{ pathto(master_doc) }}">{{ theme_doc_title }}</a>
+        {%- endif %}
+    </div>
+    <div class="aimms-topbar-search">
+        {%- include "searchbox.html" %}
+    </div>
+    <nav class="aimms-topbar-links" aria-label="{{ _('Help links') }}">
+        {%- if theme_ideas_url %}
+        <a class="aimms-topbar-link" href="{{ theme_ideas_url }}">{{ _('Vote on ideas') }}</a>
+        {%- endif %}
+        {%- if theme_support_url %}
+        <a class="aimms-topbar-cta" href="{{ theme_support_url }}" data-aimms-support>{{ _('Contact support') }}</a>
+        {%- endif %}
+    </nav>
+    <button type="button" class="aimms-topbar-menu" data-toggle="wy-nav-top" aria-label="{{ _('Open the navigation menu') }}">
+        <span class="fa fa-bars" aria-hidden="true"></span>
+    </button>
+</header>

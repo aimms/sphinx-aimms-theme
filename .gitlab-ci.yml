@@ -1,8 +1,29 @@
+stages:
+  - test
+  - deploy
 
 .run_on_dockerhost: &run_on_dockerhost
   tags:
     - docker20
   image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
+
+# Builds the theme as the package that will be published and builds tests/site with it,
+# with the same Sphinx versions as the docs repos and -W (any warning fails the job).
+# Runs on every branch; on master it runs before deploy, so a broken theme is never published.
+test:
+  <<: *run_on_dockerhost
+  stage: test
+  script:
+    - uv venv .venv-test
+    - uv build --wheel -o dist .
+    - uv pip install --python .venv-test -r requirements-prod.txt dist/*.whl
+    - .venv-test/bin/python -P -m sphinx -W --keep-going -b html tests/site _build/test
+  artifacts:
+    name: "theme-test-$CI_COMMIT_REF_SLUG"
+    expose_as: "Theme test site"
+    paths:
+      - _build/test/
+    expire_in: 2 weeks
 
 deploy:
   <<: *run_on_dockerhost
@@ -11,7 +32,6 @@ deploy:
     TWINE_USERNAME: $PYPI_USERNAME
     TWINE_PASSWORD: $PYPI_PASSWORD
   script:
-    # - apt-get install -y gcc musl-dev libffi-dev openssl libssl-dev cargo rustc
     - uv pip install build twine setuptools wheel
     - python3 -m build --no-isolation
     - twine upload dist/*

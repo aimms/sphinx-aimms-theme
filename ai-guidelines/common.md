@@ -1,0 +1,177 @@
+## Before you change anything
+
+- **Plan first, then edit.** Before changing any file, work out which files change and where
+  exactly (file, section, after which heading), show that plan to the person you work for,
+  and wait for an explicit yes ("approve", "go ahead"). This applies to every change, however
+  small. If, while writing, another file turns out to need a change, stop and ask again for
+  that file.
+- Change only what is in the approved plan. Do not reformat or "improve" other pages.
+- Do not commit, push or open a merge request unless asked. Leave changes for review.
+- Do not change `conf.py`, `pyproject.toml`, `.gitlab-ci.yml` or the home page (`index.rst`)
+  unless asked.
+- Build before you say you are done (see Build). The pipeline builds with `-W`: a warning
+  fails it.
+- Document what the reader sees and does, never implementation details (source files,
+  function names, internal events). Option names, menu items and messages must match the
+  software exactly: never invent them. When the ticket or request is unclear about
+  behaviour, ask instead of guessing.
+
+## Writing
+
+- **aimms is always lowercase** in running text, headings, captions, link text and
+  descriptions: "aimms", "the aimms IDE", "aimms Cloud", "aimms PRO", "an aimms project".
+  - Keep the exact spelling where it is literal: code, identifiers (`AimmsXLLibrary`),
+    file and folder names, URLs, menu items and messages exactly as the software shows
+    them, and quoted error messages.
+  - Product names keep their own spelling: SENSAI, SC Navigator, WebUI, ``aimmspy``,
+    ``pyaimms``.
+  - When you edit a page, fix the spelling of aimms in the text you touch. Do not rewrite
+    whole pages only for this unless asked.
+- **Plain and short.** Short sentences, active voice, "you" for the reader. One idea per
+  paragraph. Explain the goal before the steps.
+- **Sentence case for headings:** "Create a scenario", not "Create A Scenario".
+- **No em dashes** (—). Use a comma, a colon, parentheses or two sentences.
+- **No filler:** no "simply", "just", "easily", "please note that".
+- **Anything you click or choose in the software** (menus, menu paths, buttons, tabs,
+  options) with `:menuselection:`, with ` > ` between the steps of a path:
+  :menuselection:`File > Library Manager`, :menuselection:`Save`. Not bold, not quotes:
+  the theme shows it as a small label.
+- **Code style** (double backquotes) for file names, identifiers, values and annotations
+  (``MainExecution``, ``2025-01-31``); keys as :kbd:`Ctrl+S`. **Bold** only for real
+  emphasis, *italic* sparingly.
+- **New behaviour is version-gated:** "Starting with aimms 25.6, ..." (or the product
+  version: "Starting with WebUI 26.3, ...").
+- **American English** spelling. Correct words the spell checker does not know go in
+  `spelling_wordlist.txt`, one per line.
+
+## Page metadata (every page)
+
+Every page starts with its title and then a meta block:
+
+```rst
+Create a scenario
+=================
+
+.. meta::
+   :description: Create a scenario in SC Navigator, copy its input data and choose which steps of the workflow to run.
+   :keywords: scenario, create scenario, copy scenario, scenario input data, workflow steps
+
+```
+
+- **description:** one sentence of 120 to 160 characters that says what the reader can do or
+  learn on this page. Plain text, no markup, no "This page...", not a copy of the title. The
+  theme shows it under the title, and search engines show it in their results.
+- **keywords:** 5 to 10 comma-separated terms people would search for: the main topic, its
+  synonyms, the aimms names of the things involved, and the words a customer would use.
+- New pages always get both. When you edit a page that has no meta block, add one.
+- To list the pages that miss one, from the theme repo:
+  `python scripts\check-meta.py ..\<this repo>`.
+
+## RST formatting
+
+- **Headings:** underline only, at least as long as the title. New pages use this order:
+
+  ```rst
+  Title
+  =====
+
+  Section
+  -------
+
+  Subsection
+  ~~~~~~~~~~
+
+  Level 4
+  ^^^^^^^
+
+  Level 5
+  """""""
+  ```
+
+  In an existing page, keep the markers that page already uses.
+- **File names:** lowercase with hyphens (`create-scenario.rst`). File names are case
+  sensitive on Linux (the pipeline) even when Windows builds pass.
+- **Links:** `:doc:` to pages in this repo, `:ref:` to labels (survives title changes), the
+  intersphinx roles or full URLs for the other aimms sites, and aimms functions with
+  `:aimms:func:` (other aimms objects with their `:aimms:...:` role or `:any:`). Not plain
+  HTML links like `` `text <page.html#anchor>`_ `` to pages of this site: the build cannot
+  check those, so they break without anyone noticing. Existing HTML links may stay until
+  the page is edited.
+- **Code:** `.. code-block:: aimms` for aimms code (the theme highlights it), `python`,
+  `json`, `xml` and so on for the rest. Keep examples small and complete.
+- **Images:** `.. image::` or `.. figure::` with `:alt:` text, in the `images/` folder next
+  to the page, named `<page-slug>-<what>.<png|gif>` in lowercase with hyphens. Screenshots
+  of the product as it looks now. When a picture is still to be made, add the directive
+  with the planned file name and tell the person you work for what to capture.
+- **Videos:** the only place for raw HTML. Use the build path `_images/`:
+
+  ```rst
+  .. raw:: html
+
+     <video style="width:100%; height:auto;" controls>
+        <source src="_images/<page-slug>-<what>.mp4" type="video/mp4">
+     </video>
+  ```
+
+- **Admonitions:** `.. note::` for extra detail and edge cases, `.. important::` for
+  compatibility limits, experimental features and performance warnings, `.. tip::` and
+  `.. warning::` when they fit. Lowercase directive, blank line after it, content indented.
+  Only when the reader must not miss it; at most a few per page.
+- **Tables:** `.. list-table::` for anything with more than plain text in the cells.
+- **No other raw HTML** and no inline styles: the theme does the look.
+- **Do not add** "Help & feedback" blocks, Previous/Next links, support menus or "Last
+  updated" lines: the theme adds what is needed.
+
+## Home page and quick searches
+
+- `index.rst` follows the home page pattern of the theme
+  (`sphinx-aimms-theme/docs/home-page-example.rst`): three colored path cards, topic cards,
+  and the hidden toctree that is the site menu.
+- The quick searches under the home search are `home_search_suggestions` in `conf.py`.
+  Now: {{quick_searches}}. They should be what people look for most; change them only when
+  asked.
+
+## Section icons
+
+The big sections have an icon next to their title and on their home page card. The icons are
+part of the theme (black and lime on light backgrounds, white on the blue header); this repo
+only says which icon goes with which page, at the end of `conf.py`:
+
+```python
+html_theme_options['section_icons'] = {
+    'cloud/index': 'cloud',      # docname (or the full URL of a card that links to another site): icon
+}
+```
+
+Icons of this site now:
+
+{{section_icons_table}}
+
+**A new big section:** pick the icon that fits from the list below and add one line to
+`section_icons`. Use an icon only once per site when you can.
+
+**No icon fits:** do not draw one in this repo and do not use images or emoji. New icons are
+made in the theme repo (`sphinx-aimms-theme`, `AGENTS.md`, "Section icons") and released with
+the theme; ask the person you work for to request one.
+
+All icons in the theme:
+
+{{all_icons_table}}
+
+## Build
+
+```
+uv sync
+uv run sphinx-build -W --keep-going -b html . _build/html
+uv run sphinx-build -W --keep-going -b spelling . _build/spelling
+uv run sphinx-build -W --keep-going -b linkcheck . _build/linkcheck
+```
+
+- The spell checker needs the native `enchant` library (Linux: `apt install libenchant-2-2`,
+  macOS: `brew install enchant`, Windows: usually works as is).
+- The theme builds the search index (Pagefind) at the end of the HTML build. Open
+  `_build/html` through a local web server (`python -m http.server -d _build/html`) to try
+  the search; it does not work from `file://`.
+- Warnings of type `aimms.config` come from the theme's check of `conf.py` (missing quick
+  searches, retired options, wrong Sphinx version). Fix the cause; do not silence them.
+- Never edit `_build/`.

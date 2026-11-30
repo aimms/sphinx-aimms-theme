@@ -63,7 +63,8 @@ html_theme_options = {
 
 * **doc_title** 
 
-    Title you will see on the top left corner of your docs
+    Name of the site (for example How-To). Shown in the top bar next to "help", where it links to
+    the home page of the site, and as the first item of the breadcrumb
 
 * **home_page_title** 
 
@@ -271,6 +272,24 @@ There are at least 2 ways to do that.
 
 > First, you may want to uninstall the theme installed, by running `python -m pip uninstall sphinx-aimms-theme`
 
+Preview the theme before publishing
+------------------------------------
+
+The theme has no preview in CI: test it on your computer with the real sites, then each
+docs repo shows it on its own staging after its `uv.lock` moves to the new version.
+
+```powershell
+.\scripts\build-all-local.ps1                      # all eight sites with the theme from this folder
+.\scripts\build-all-local.ps1 -Sites how-to,webui  # only these
+```
+
+**In GitLab**: the `test` job runs on every branch and merge request. It builds the theme as
+the package that will be published and builds `tests/site` with it (Sphinx 8, `-W`: any warning
+fails the job). On `master` it runs before `deploy`, so a broken theme is never published.
+If you add a feature to the theme, use it in `tests/site` so the job checks it.
+
+Only a merge into `master` publishes to PyPI, so remember to bump `version` in `setup.py` first.
+
 Contribution and support
 ------------------------------
 
@@ -287,3 +306,60 @@ This theme is highly customizable on both the page level and on a global level. 
 
 If you are reviewing the wordlist, this site is helpful to order and remove duplicates: https://sortmylist.com/
 
+## Testing with the real docs repos
+
+`scripts\build-all-local.ps1` builds the docs repos with the theme from this folder (as the
+package that will be published) and the production Sphinx versions (`requirements-prod.txt`).
+The docs repos are not changed.
+
+```powershell
+.\scripts\build-all-local.ps1                      # all eight sites, with the one-tree menu
+.\scripts\build-all-local.ps1 -Sites how-to,webui  # only these
+```
+
+After a theme release, `.\scripts\lock-all.ps1` moves every docs repo to it (`uv lock`) and
+builds each one the way CI does.
+
+## Theme options (top bar, header, page tools)
+
+| Option | Default | What it does |
+|---|---|---|
+| `help_label` | help | Text next to the logo in the top bar |
+| `help_home_url` | www.aimms.com | Where the logo in the top bar goes (help.aimms.com later) |
+| `help_breadcrumbs` | empty | Crumbs before the site, a list of `(title, url)` |
+| `ideas_url` | community.aimms.com/ideas | "Vote on ideas" link in the top bar and the help band (ideas.aimms.com later) |
+| `support_url` | aimms.com/support | "Contact support" button |
+| `elearning_url` | elearning.aimms.com | "Courses on eLearning" in the help band |
+| `page_header` | True | Blue page header with breadcrumbs, title, one-liner and page tools |
+| `show_copy_markdown` | True | "Copy page as Markdown" |
+| `show_used_on_page` | True | "Used on this page" card with the aimms functions a page links to |
+| `home_search` | True | Search in the home page header |
+| `home_search_suggestions` | empty | Comma separated search suggestions under it |
+| `home_help_band` | True | "Can't find what you need?" band at the end of every page |
+| `section_icons` | empty | Icon per section (docname or URL to icon name in `sphinx_aimms_theme/icons`), next to the page title and on the home cards |
+| `search_engine` | pagefind | `pagefind`: search index built with the site. `algolia`: the previous Algolia indexes. |
+| `search_scope` | all | `all`: the top bar searches all aimms help sites (grouped per site) and the home search shows this site first, then the others. `site`: only this site (SC Navigator) |
+| `algolia_site_url` | html_baseurl | Which results count as "this site" |
+
+Content conventions the theme picks up:
+
+- `.. meta:: :description:` becomes the one-liner under the page title.
+- `:tested-with: 25.6` (a field at the top of a page) shows "Tested with aimms 25.6".
+- shields.io badges (Zip, Repository, AIMMS 25.9, ...) become chips and buttons in the header.
+- `.. aimms-recent:: /Recently_added` with `:limit: 6` lists the newest articles with their one-liners.
+- Home page layout: see `docs/home-page-example.rst`.
+
+## One build setup for all docs repos (theme 1.0)
+
+From 1.0.0 every aimms docs repo (how-to, documentation, function-reference, user-guide,
+language-reference, scn-manual, webui/documentation, aimmspy/documentation) builds the same way:
+a `pyproject.toml` with the same pins (Sphinx 8.1.3, sphinx-rtd-theme 3.0.2, `sphinx-aimms-theme>=1.0.0,<2`),
+`uv sync` / `uv run sphinx-build` locally and in CI, and a "Build Locally the HTML documentation"
+section in each README. `requirements-prod.txt` holds the
+same pins for the test scripts.
+
+Order to release:
+
+1. Publish sphinx-aimms-theme 1.0.0 (merge to `master`: `test`, then `deploy`).
+2. In each docs repo: `uv lock`, then commit `pyproject.toml` and `uv.lock` with the rest of the branch.
+3. When `uv.lock` is committed everywhere, the CI `uv sync --quiet` can become `uv sync --locked --quiet`.

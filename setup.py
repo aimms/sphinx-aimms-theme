@@ -5,7 +5,7 @@ import sys
 setup(
     
     name = "sphinx_aimms_theme",
-    version = '0.1.48',
+    version = '1.0.0',
     license = "MIT",
     packages= ['sphinx_aimms_theme'],
     url = "https://github.com/aimms/sphinx-aimms-theme",
@@ -21,15 +21,18 @@ setup(
         ]        
     },
     install_requires=[
-       'sphinx',
-       'sphinx_rtd_theme',
+       'sphinx>=4.5',
+       'sphinx_rtd_theme>=1.3',
+       'sphinx-design>=0.5',
+       'pagefind[extended]>=1.4',
     ],
     package_data={'sphinx_aimms_theme': [
         'theme.conf',
         '*.html',
         'static/aimms_css/*.*',
         'static/*.*',
-        'static/icons/*.*'
+        'static/icons/*.*',
+        'icons/*.svg'
     ]},
     include_package_data=True,
 
