@@ -5,8 +5,8 @@ audience: everyone who builds with aimms: modelers, app developers, administrato
 ---
 ## How-To specifics
 
-- **One folder per article:** `Articles/<number>/<number>-<slug>.rst`, with its images in
-  `Articles/<number>/images/` and any downloadable model in `Articles/<number>/model/`.
+- **One folder per article:** `articles/<number>/<number>-<slug>.rst`, with its images in
+  `articles/<number>/images/` and any downloadable model in `articles/<number>/model/`.
   Use the next free number; related articles and projects share the number (`711-...`).
 - **Add a new article** to the toctree of its topic (`<topic>/index.rst`). The home page
   lists the newest articles by itself (the date the file was added to git), with their meta

@@ -3638,3 +3638,70 @@ a.aimms-support-write:hover {
     font-weight: 600;
     vertical-align: middle;
 }
+
+/* --- Compact page header (feedback: the blue band was too tall) ---
+   Same look, less height: tighter padding and spacing, a slightly smaller title that can use
+   the full width, and a smaller one-liner. The home page header keeps its own size. */
+.aimms-page-header:not(.aimms-page-header-home) {
+    padding: 20px 48px 16px;
+    margin-bottom: 28px;
+}
+
+.aimms-page-header:not(.aimms-page-header-home) .wy-breadcrumbs {
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.rst-content .aimms-page-header:not(.aimms-page-header-home) h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    max-width: none;
+    margin-bottom: 8px;
+}
+
+.aimms-page-header:not(.aimms-page-header-home) .aimms-page-lede {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    max-width: 900px;
+    margin-bottom: 12px !important;
+}
+
+.aimms-page-header:not(.aimms-page-header-home) .aimms-page-facts {
+    margin-bottom: 12px;
+}
+
+.aimms-page-header:not(.aimms-page-header-home) .aimms-title-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.rst-content .aimms-page-header:not(.aimms-page-header-home) .aimms-title-icon img {
+    width: 34px !important;
+    height: 34px !important;
+}
+
+.rst-content .aimms-page-header:not(.aimms-page-header-home) h1:has(.aimms-title-icon) {
+    gap: 14px;
+}
+
+@media (max-width: 768px) {
+    .aimms-page-header:not(.aimms-page-header-home) {
+        padding: 16px 18px 14px;
+        margin-bottom: 22px;
+    }
+
+    .rst-content .aimms-page-header:not(.aimms-page-header-home) h1 {
+        font-size: 24px;
+    }
+}
+
+/* The current page is the title right below: leave it out of the breadcrumb */
+.aimms-page-header:not(.aimms-page-header-home) .wy-breadcrumbs li[aria-current],
+.aimms-page-header:not(.aimms-page-header-home) .wy-breadcrumbs li:has(+ li[aria-current]) .aimms-crumb-sep {
+    display: none;
+}
+
+.aimms-page-header:not(.aimms-page-header-home) .aimms-page-meta {
+    margin-top: -2px;
+}
