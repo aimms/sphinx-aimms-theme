@@ -22,8 +22,6 @@ audience: people who install, run and manage aimms: the platform, the Cloud, PRO
   Every other branch gets its own GitLab Pages preview at `<CI_PAGES_URL>/<branch-slug>/`
   (link in the pipeline's environment); previews expire after three months without
   activity.
-- **Old theme copy:** the `aimms-plugins/` folder is no longer used (the theme comes from
-  PyPI); do not edit it.
 - **What's new** on the home page (`.. aimms-latest::`) reads the newest release from the
   release notes pages listed there. Keep the full version number (26.8.1) in the title of
   every release section, newest first, or it will not be found.

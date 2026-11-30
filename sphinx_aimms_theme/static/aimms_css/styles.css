@@ -10,18 +10,18 @@
     /* Brand palette */
     --aimms-blue: #2B37C9;        /* spark blue: lead colour, large surfaces */
     --aimms-lime: #BCEC48;        /* accent: highlights, CTA, active states */
-    --aimms-black: #000000;
+    --aimms-black: #0B0B0C;        /* as on www.aimms.com */
     --aimms-text: #0B0B0C;
     --aimms-white: #FFFFFF;
     --aimms-beige: #E6DCD3;       /* warm page background */
     --aimms-beige-light: #F4EFEA; /* cards, panels and light sections */
 
     /* Supporting tints (derived from the palette) */
-    --aimms-beige-line: #D8CCC1;  /* hairlines on light beige / white */
-    --aimms-text-muted: #4A4643;
+    --aimms-beige-line: #D6CABE;  /* hairlines on light beige / white */
+    --aimms-text-muted: #5F5750;
 
-    --aimms-radius-panel: 24px;
-    --aimms-radius-card: 16px;
+    --aimms-radius-panel: 28px;   /* big panels, as on www.aimms.com */
+    --aimms-radius-card: 22px;    /* cards */
     --aimms-radius-small: 8px;
 
     --aimms-font: 'Raleway', 'Segoe UI', Arial, sans-serif;
@@ -1190,16 +1190,17 @@ a[title='(in AIMMS Function Reference)'] .pre {
     content: '';
 }
 
-/* --------------    Footer (black) -------------------------------- */
+/* --------------    Footer (black), as on www.aimms.com -------------------------------- */
 
 footer {
     color: var(--aimms-white);
     background: var(--aimms-black);
     border-radius: var(--aimms-radius-panel);
-    padding: 36px 32px 28px;
+    padding: 44px 48px 28px;
     width: 100%;
     margin-top: 48px;
     font-family: var(--aimms-font);
+    box-sizing: border-box;
 }
 
 .footer-separator {
@@ -1209,8 +1210,8 @@ footer {
 .footer-container {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 24px;
+    align-items: flex-start;
+    gap: 32px 48px;
     flex-wrap: wrap;
 }
 
@@ -1219,82 +1220,93 @@ footer {
 }
 
 .footer-left .footer-logo {
-    height: 26px;
+    height: 30px;
     width: auto;
     display: block;
     margin: 0;
 }
 
-.footer-center .social-icons {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.footer-center .social-icons li {
-    display: inline-block;
-    margin: 0;
-    list-style: none;
-}
-
-.footer-center .social-icons a,
-.footer-center .social-icons a:visited {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    color: var(--aimms-white) !important;
-    font-size: 16px;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.footer-center .social-icons a:hover {
-    background: var(--aimms-lime) !important;
-    border-color: var(--aimms-lime);
-    color: var(--aimms-black) !important;
-}
-
-.footer-right {
-    display: flex;
-    gap: 20px;
-    align-items: center;
+footer .footer-tagline {
+    margin: 16px 0 0;
+    max-width: 280px;
     font-size: 13px;
-    color: var(--aimms-white);
-}
-
-.footer-right a,
-.footer-right a:visited {
-    color: var(--aimms-white) !important;
-    text-decoration: none;
-    font-weight: 400;
-}
-
-.footer-right a:hover {
-    color: var(--aimms-black) !important;
-    background: var(--aimms-lime);
-}
-
-.footer-right .copyright {
+    line-height: 1.5;
     color: rgba(255, 255, 255, 0.75);
 }
 
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 140px;
+}
+
+footer .footer-heading {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+footer a,
+footer a:visited,
+.rst-content footer a,
+.rst-content footer a:visited {
+    color: var(--aimms-white) !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+footer a:hover {
+    color: var(--aimms-lime) !important;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+}
+
+.footer-bottom .copyright {
+    font-weight: 600;
+}
+
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.footer-legal a,
+.footer-legal a:visited {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
 @media (max-width: 900px) {
-    .footer-container {
-        flex-direction: column;
-        align-items: flex-start;
+    footer {
+        padding: 32px 24px 24px;
     }
 
-    .footer-right {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
+    .footer-columns {
+        gap: 28px 40px;
     }
 }
 
@@ -1973,7 +1985,7 @@ body,
 .rst-content li,
 .rst-content dd {
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 .rst-content h1 { font-size: 36px; line-height: 1.12; }
@@ -2805,7 +2817,7 @@ img.aimms-page-header-mark {
 
 /* --- topic tiles: compact, title on the left, a short note on the right --- */
 .rst-content .aimms-home-topics .sd-card {
-    border-radius: 14px;
+    border-radius: 16px;
 }
 
 .rst-content .aimms-home-topics .sd-card-body {
@@ -2876,9 +2888,9 @@ img.aimms-page-header-mark {
     justify-content: space-between;
     gap: 20px 24px;
     margin: 56px 0 8px;
-    padding: 28px 32px;
-    border-radius: 22px;
-    background: var(--aimms-lime);
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .rst-content .aimms-help-band h2 {
@@ -2892,6 +2904,7 @@ img.aimms-page-header-mark {
 
 .rst-content .aimms-help-band p {
     margin: 0 !important;
+    color: var(--aimms-text-muted);
 }
 
 .aimms-help-band-actions {
@@ -3705,3 +3718,87 @@ a.aimms-support-write:hover {
 .aimms-page-header:not(.aimms-page-header-home) .aimms-page-meta {
     margin-top: -2px;
 }
+
+
+/* ==========================================================================
+   1.2.0: details from www.aimms.com
+   ========================================================================== */
+
+/* path cards: white circle with a spark blue arrow at the bottom right */
+.rst-content .aimms-home-paths .sd-card.aimms-path {
+    position: relative;
+    border-radius: var(--aimms-radius-card);
+}
+
+.rst-content .aimms-home-paths .sd-card.aimms-path .sd-card-body {
+    padding-bottom: 76px !important;
+}
+
+.rst-content .aimms-home-paths .sd-card.aimms-path:after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--aimms-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11L11 5M6 5h5v5' fill='none' stroke='%232B37C9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+    pointer-events: none;
+    transition: transform 0.18s ease;
+}
+
+.rst-content .aimms-home-paths .sd-card.aimms-path:hover:after {
+    transform: translate(2px, -2px);
+}
+
+/* legacy home boxes: the same arrow, also at the bottom right */
+.box_home_page:after {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    content: '';
+    background: var(--aimms-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11L11 5M6 5h5v5' fill='none' stroke='%232B37C9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+/* eyebrow: small outlined pill above a heading (.. rst-class:: aimms-eyebrow) */
+.rst-content .aimms-eyebrow,
+.rst-content p.aimms-eyebrow {
+    display: inline-block;
+    margin: 0 0 12px !important;
+    padding: 5px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 11px !important;
+    font-weight: 700;
+    line-height: 1.4 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* home page: section titles bigger and tighter, as on www.aimms.com */
+.aimms-is-home .rst-content h2 {
+    font-size: 42px;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin-top: 56px;
+}
+
+@media (max-width: 768px) {
+    .aimms-is-home .rst-content h2 {
+        font-size: 30px;
+    }
+}
+
+/* the help band keeps its own, smaller title on the home page */
+.aimms-is-home .rst-content .aimms-help-band h2 {
+    font-size: 26px;
+    margin-top: 0;
+}
+
+/* help band: black pill for the main action */
+.rst-content .aimms-help-band-actions a.aimms-help-band-primary {
+    border-color: var(--aimms-black);
+}
+
