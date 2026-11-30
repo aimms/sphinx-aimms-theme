@@ -38,6 +38,8 @@ def setup(app):
     menus.setup(app)
     from . import latest
     latest.setup(app)
+    from . import pdf
+    pdf.setup(app)
     logger.info('AIMMS Domain added')
     
     # Make current_time() function accessible in the template (see https://www.sphinx-doc.org/en/master/development/theming.html#defining-custom-template-functions)
