@@ -32,7 +32,10 @@ setup(
         'static/aimms_css/*.*',
         'static/*.*',
         'static/icons/*.*',
-        'icons/*.svg'
+        'icons/*.svg',
+        'ai_guidelines/*.md',
+        'ai_guidelines/*.txt',
+        'ai_guidelines/sites/*.md',
     ]},
     include_package_data=True,
 
