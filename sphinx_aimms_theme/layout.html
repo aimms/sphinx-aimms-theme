@@ -103,20 +103,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 {% endif %}
 
-{% if theme_display_community_embeddable %}
-
-<!-- Insided embeddable -->
-<script>
-    (function(w, d, s) {
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s);
-        j.async = true;
-        j.src = '//embeddable-widgets-euw1.insided.com/aimms-en.insided-conversational.js';
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script');
-</script>
-
-{% endif %} 
+{#- The inSided community widget ("Help" button) was removed: community.aimms.com is being retired.
+    display_community_embeddable is still accepted in conf.py, and ignored. #} 
 
 {% block algolia %}
 {#- Search: Algolia, run by aimms.js (top bar: all aimms help sites; home: this site first).

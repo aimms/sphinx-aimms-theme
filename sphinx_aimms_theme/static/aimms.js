@@ -245,7 +245,9 @@
             var isDownload = a.classList.contains('download') || a.querySelector('code.download');
             if (isDownload || FILE_RE.test(a.getAttribute('href') || '')) {
                 if (/^(https?:)?\/\/(www\.)?(youtube|youtu\.be|vimeo)/i.test(a.href)) { return; }
-                add(a, (a.textContent || '').trim() || fileName(a.href));
+                // an embedded PDF (.. aimms-pdf::): list it once, by its title, not by its button text
+                var pdf = a.closest('.aimms-pdf');
+                add(a, pdf ? (pdf.getAttribute('data-title') || fileName(a.href)) : ((a.textContent || '').trim() || fileName(a.href)));
             }
         });
         if (!items.length) { return; }
