@@ -283,9 +283,10 @@ docs repo shows it on its own staging after its `uv.lock` moves to the new versi
 .\scripts\build-all-local.ps1 -Sites how-to,webui  # only these
 ```
 
-**Dress rehearsal on TestPyPI (optional)**: run the manual `test-pypi` job on your branch
-(needs a `TEST_PYPI_TOKEN` CI/CD variable), then install that version in a docs project with
-`pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ sphinx-aimms-theme==<version>`.
+**In GitLab**: the `test` job runs on every branch and merge request. It builds the theme as
+the package that will be published and builds `tests/site` with it (Sphinx 8, `-W`: any warning
+fails the job). On `master` it runs before `deploy`, so a broken theme is never published.
+If you add a feature to the theme, use it in `tests/site` so the job checks it.
 
 Only a merge into `master` publishes to PyPI, so remember to bump `version` in `setup.py` first.
 
@@ -359,6 +360,6 @@ same pins for the test scripts.
 
 Order to release:
 
-1. Publish sphinx-aimms-theme 1.0.0 (test-pypi job first, then deploy).
+1. Publish sphinx-aimms-theme 1.0.0 (merge to `master`: `test`, then `deploy`).
 2. In each docs repo: `uv lock`, then commit `pyproject.toml` and `uv.lock` with the rest of the branch.
 3. When `uv.lock` is committed everywhere, the CI `uv sync --quiet` can become `uv sync --locked --quiet`.

@@ -97,3 +97,6 @@ Claude outputs/
 # Internal notes, kept local only (this repo is public)
 docs/release-1.0.md
 docs/search.md
+# CI test job (tests/site)
+.venv-test/
+_build/

@@ -1,5 +1,5 @@
 stages:
-  - test-release
+  - test
   - deploy
 
 .run_on_dockerhost: &run_on_dockerhost
@@ -7,23 +7,23 @@ stages:
     - docker20
   image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
 
-# Optional dress rehearsal of the release: uploads the package to TestPyPI.
-# Run it by hand from a branch pipeline. Needs the TEST_PYPI_TOKEN CI/CD variable.
-# Install it elsewhere with:
-#   pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ sphinx-aimms-theme==<version>
-test-pypi:
+# Builds the theme as the package that will be published and builds tests/site with it,
+# with the same Sphinx versions as the docs repos and -W (any warning fails the job).
+# Runs on every branch; on master it runs before deploy, so a broken theme is never published.
+test:
   <<: *run_on_dockerhost
-  stage: test-release
-  when: manual
-  except:
-    - master
-  variables:
-    TWINE_USERNAME: __token__
-    TWINE_PASSWORD: $TEST_PYPI_TOKEN
+  stage: test
   script:
-    - uv pip install build twine setuptools wheel
-    - python3 -m build --no-isolation
-    - twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+    - uv venv .venv-test
+    - uv build --wheel -o dist .
+    - uv pip install --python .venv-test -r requirements-prod.txt dist/*.whl
+    - .venv-test/bin/python -P -m sphinx -W --keep-going -b html tests/site _build/test
+  artifacts:
+    name: "theme-test-$CI_COMMIT_REF_SLUG"
+    expose_as: "Theme test site"
+    paths:
+      - _build/test/
+    expire_in: 2 weeks
 
 deploy:
   <<: *run_on_dockerhost
@@ -32,7 +32,6 @@ deploy:
     TWINE_USERNAME: $PYPI_USERNAME
     TWINE_PASSWORD: $PYPI_PASSWORD
   script:
-    # - apt-get install -y gcc musl-dev libffi-dev openssl libssl-dev cargo rustc
     - uv pip install build twine setuptools wheel
     - python3 -m build --no-isolation
     - twine upload dist/*
