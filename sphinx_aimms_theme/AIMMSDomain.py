@@ -123,7 +123,7 @@ class AIMMSObject(ObjectDescription):
                 self.state_machine.reporter.warning(
                     'duplicate object description of %s, ' % fullname +
                     'other instance in ' +
-                    self.env.doc2path(objects[fullname][0]),
+                    str(self.env.doc2path(objects[fullname][0])),
                     line=self.lineno)
             objects[fullname] = self.env.docname, self.objtype
 
@@ -538,14 +538,16 @@ class AIMMSDomain(Domain):
         'modules': {},  # mod_name -> docname
     }  # type: Dict[str, Dict[str, Tuple[str, str]]]
 
-    # def clear_doc(self, docname):
-        # # type: (str) -> None
-        # for fullname, (pkg_docname, _l) in list(self.data['objects'].items()):
-            # if pkg_docname == docname:
-                # del self.data['objects'][fullname]
-        # for mod_name, pkg_docname in list(self.data['modules'].items()):
-            # if pkg_docname == docname:
-                # del self.data['modules'][mod_name]
+    def clear_doc(self, docname):
+        # type: (str) -> None
+        # Forget the objects of a page before it is read again, so an incremental
+        # build does not report them as duplicates of themselves.
+        for fullname, (pkg_docname, _l) in list(self.data['objects'].items()):
+            if pkg_docname == docname:
+                del self.data['objects'][fullname]
+        for mod_name, pkg_docname in list(self.data['modules'].items()):
+            if pkg_docname == docname:
+                del self.data['modules'][mod_name]
 
     def merge_domaindata(self, docnames, otherdata):
         # type: (List[str], Dict) -> None
