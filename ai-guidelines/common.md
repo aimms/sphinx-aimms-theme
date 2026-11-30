@@ -93,7 +93,10 @@ Create a scenario
   sensitive on Linux (the pipeline) even when Windows builds pass.
 - **Links:** `:doc:` to pages in this repo, `:ref:` to labels (survives title changes), the
   intersphinx roles or full URLs for the other aimms sites, and aimms functions with
-  `:aimms:func:` (other aimms objects with their `:aimms:...:` role or `:any:`). Not plain
+  `:aimms:func:` (other aimms objects with their `:aimms:...:` role or `:any:`). Names that
+  are not documented on the aimms sites (a procedure of the article's example, a library
+  like DEX) get a `!` so they are shown but not linked: `` :aimms:procedure:`!pr_Solve` ``.
+  Names defined in the same page with `.. aimms:procedure::` link without it. Not plain
   HTML links like `` `text <page.html#anchor>`_ `` to pages of this site: the build cannot
   check those, so they break without anyone noticing. Existing HTML links may stay until
   the page is edited.
