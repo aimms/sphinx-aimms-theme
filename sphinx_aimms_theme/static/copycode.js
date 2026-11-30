@@ -2,21 +2,32 @@ function addCopyButtonToCode() {
     // get all code elements
     var allCodeBlocksElements = $("div.highlight pre");
 
-    // For each element, do the following steps
+    // For each element, add a copy button just after the code block
     allCodeBlocksElements.each(function (ii) {
-        // define a unique id for this element and add it
         var currentId = "codeblock" + (ii + 1);
         $(this).attr('id', currentId);
-
-        // create a button that's configured for clipboard.js
-        // point it to the text that's in this code block
-        // add the button just after the text in the code block w/ jquery
-        var clipButton = '<button class="btn copybtn" data-clipboard-target="#' + currentId + '"><img src="https://clipboardjs.com/assets/images/clippy.svg" width="13" alt="Copy to clipboard"></button>';
+        var clipButton = '<button class="btn copybtn" type="button" title="Copy to clipboard" aria-label="Copy to clipboard" data-clipboard-target="#' + currentId + '"><span class="fa fa-copy" aria-hidden="true"></span></button>';
         $(this).after(clipButton);
     });
 
-    // tell clipboard.js to look for clicks that match this query
-    new Clipboard('.btn');
+    // Copy with the browser's clipboard API. (This used to rely on clipboard.js
+    // from a CDN; when that failed to load, every script after it broke too.)
+    $(document).on('click', 'button.copybtn', function () {
+        var button = $(this);
+        var target = document.querySelector(button.attr('data-clipboard-target'));
+        if (!target || !navigator.clipboard) { return; }
+        // skip line numbers and the console prompt markers
+        var clone = target.cloneNode(true);
+        $(clone).find('.linenos, .gp').remove();
+        navigator.clipboard.writeText(clone.textContent).then(function () {
+            button.addClass('copied');
+            button.find('.fa').removeClass('fa-copy').addClass('fa-check');
+            setTimeout(function () {
+                button.removeClass('copied');
+                button.find('.fa').removeClass('fa-check').addClass('fa-copy');
+            }, 1500);
+        });
+    });
 }
 
 $(document).ready(function () {
@@ -32,27 +43,7 @@ $(document).ready(function () {
     }
 
 
-    var target = $('.localtoc')
-    target.after('<div class="affix" id="affix"></div>')
-
-    var affix = $('.affix')
-    affix.append(target.clone(true))
-
-    // Show affix on scroll.
-    var element = document.getElementById('affix')
-    if (element !== null) {
-        var position = target.position()
-        window.addEventListener('scroll', function () {
-            var height = $(window).scrollTop()
-            if (height > position.top - 30) {
-                target.css('visibility', 'hidden')
-                affix.css('display', 'block')
-            } else {
-                affix.css('display', 'none')
-                target.css('visibility', 'visible')
-            }
-        })
-    }
+    // The right column (.localtoc) follows the page from aimms.js (stickyLocalToc), and stops above the footer.
 
 
     // cache the navigation links

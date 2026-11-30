@@ -1,8 +1,29 @@
+stages:
+  - test-release
+  - deploy
 
 .run_on_dockerhost: &run_on_dockerhost
   tags:
     - docker20
   image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
+
+# Optional dress rehearsal of the release: uploads the package to TestPyPI.
+# Run it by hand from a branch pipeline. Needs the TEST_PYPI_TOKEN CI/CD variable.
+# Install it elsewhere with:
+#   pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ sphinx-aimms-theme==<version>
+test-pypi:
+  <<: *run_on_dockerhost
+  stage: test-release
+  when: manual
+  except:
+    - master
+  variables:
+    TWINE_USERNAME: __token__
+    TWINE_PASSWORD: $TEST_PYPI_TOKEN
+  script:
+    - uv pip install build twine setuptools wheel
+    - python3 -m build --no-isolation
+    - twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 
 deploy:
   <<: *run_on_dockerhost

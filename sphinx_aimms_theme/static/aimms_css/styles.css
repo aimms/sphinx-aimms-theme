@@ -1,416 +1,159 @@
-@import url('https://www.aimms.com/wp-content/themes/aimms/css/aimms-avenir-fonts.css');
+/* ==========================================================================
+   sphinx_aimms_theme: aimms brand identity (round 3, Nov 2026)
+   Builds on top of sphinx_rtd_theme. Raleway is the only typeface.
+   ========================================================================== */
+
+/* Raleway is loaded with a <link> in layout.html (faster than @import). */
 @import url('../css/theme.css');
 
 :root {
-    --theme-primary: #1847c9;
-    --theme-primary-dark: #133a9f;
-    --theme-med: #009dd9;
-    --theme-bg-lite: #f5f6fa;
+    /* Brand palette */
+    --aimms-blue: #2B37C9;        /* spark blue: lead colour, large surfaces */
+    --aimms-lime: #BCEC48;        /* accent: highlights, CTA, active states */
+    --aimms-black: #000000;
+    --aimms-text: #0B0B0C;
+    --aimms-white: #FFFFFF;
+    --aimms-beige: #E6DCD3;       /* warm page background */
+    --aimms-beige-light: #F4EFEA; /* cards, panels and light sections */
+
+    /* Supporting tints (derived from the palette) */
+    --aimms-beige-line: #D8CCC1;  /* hairlines on light beige / white */
+    --aimms-text-muted: #4A4643;
+
+    --aimms-radius-panel: 24px;
+    --aimms-radius-card: 16px;
+    --aimms-radius-small: 8px;
+
+    --aimms-font: 'Raleway', 'Segoe UI', Arial, sans-serif;
+    --aimms-mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', Menlo, monospace;
+    --aimms-sidebar-width: 300px;
 }
 
-.document {
-    width: 65%;
-}
-
-b,
-strong {
-    font-family: Aimms-Avenir-Medium;
-    font-weight: normal;
-}
-
-i,
-em {
-    font-family: Aimms-Avenir-It;
-    font-style: normal;
-}
-
-b i,
-strong i,
-b em,
-strong em {
-    font-family: Aimms-Avenir-MediumIt;
-    font-weight: normal;
-    font-style: normal;
-}
-
-@media (max-width: 1300px) {
-    .document {
-        width: 100%;
-    }
-}
-
-/*---------------------- Sphinx Directives -----------------------------*/
-/*Color any Topic block */
-.topic {
-    padding: 10px 10px 0 10px;
-    border: 1px solid lightgrey;
-    background: #fafafa;
-}
-
-.topic.contents {
-    background: inherit;
-}
-
-.code-block-caption .caption-text {
-    font-family: courier new;
-}
-
-/*Color + trophy icon for congrats blocks*/
-.congrats {
-    background: none;
-    border: 1px solid green;
-    margin-bottom: 10px;
-}
-
-.congrats .topic-title:before {
-    content: '\f091';
-    font-family: FontAwesome;
-    font-style: normal;
-    font-weight: normal;
-    text-decoration: inherit;
-    color: darkgreen;
-    font-size: 18px;
-    padding-right: 0.5em;
-}
-
-.technical {
-    border: 1px solid grey;
-    margin-bottom: 10px;
-}
-
-.technical .topic-title:before {
-    content: '\f085';
-    font-family: FontAwesome;
-    font-style: normal;
-    font-weight: normal;
-    text-decoration: inherit;
-    color: darkgreen;
-    font-size: 18px;
-    padding-right: 0.5em;
-}
-
-/* --------------    Styling for AIMMS Syntax highlighter -------------------------------- */
-.highlight-aimms .highlight {
-    background-color: #fff;
-}
-
-.highlight-aimms .highlight .kr {
-    color: blue;
-}
-
-.highlight-aimms .highlight .nb {
-    color: brown;
-}
-
-.highlight-aimms .highlight .na {
-    color: #585858;
-    font-weight: bold;
-}
-
-.highlight-aimms .highlight .o,
-.highlight-aimms .highlight .p {
-    color: black;
-    font-weight: bold;
-}
-
-.highlight-aimms .highlight .cm,
-.highlight-aimms .highlight .c1,
-.highlight-aimms .highlight .c2 {
-    color: green;
-    font-style: italic;
-}
-
-.highlight-aimms .highlight .s1,
-.highlight-aimms .highlight .s2 {
-    color: gray;
-    font-style: italic;
-}
-
-.highlight-aimms .highlight .kd {
-    color: black;
-    font-weight: bold;
-}
-
-.highlight-aimms .highlight .nv {
-    color: #c88200;
-}
-
-.highlight-aimms .highlight .n.n-Set {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-Parameter {
-    color: DarkCyan;
-}
-
-.highlight-aimms .highlight .n.n-ElementParameter {
-    color: DarkCyan;
-}
-
-.highlight-aimms .highlight .n.n-Variable {
-    color: PaleVioletRed;
-}
-
-.highlight-aimms .highlight .n.n-Constraint {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-MathematicalProgram {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-StringParameter {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-UnitParameter {
-    color: purple;
-}
-
-.highlight-aimms .highlight .n.n-Quantity {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-DatabaseTable {
-    color: purple;
-}
-
-.highlight-aimms .highlight .n.n-Calendar {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-Index {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-Procedure {
-    color: black;
-}
-
-.highlight-aimms .highlight .n.n-Convention {
-    color: black;
-}
-
-/* --------------    Styling for AIMMS Domain declarations -------------------------------- */
-
-dl.librarymodule em.property {
-    background-image: url('../icons/librarymodule.png');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.procedure em.property {
-    background-image: url('../icons/ProcedureIcon.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.externalprocedure em.property {
-    background-image: url('../icons/externalprocedure.png');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 3px;
-}
-
-dl.function em.property {
-    background-image: url('../icons/FunctionIcon.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.parameter em.property {
-    background-image: url('../icons/MEDeclPar.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.elementparameter em.property {
-    background-image: url('../icons/MEDeclElemPar.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.stringparameter em.property {
-    background-image: url('../icons/MEDeclStringPar.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.unitparameter em.property {
-    background-image: url('../icons/MEDeclUnitPar.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.set em.property {
-    background-image: url('../icons/MEDeclSet.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.index em.property {
-    background-image: url('../icons/MEDeclIndex.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.variable em.property {
-    background-image: url('../icons/MEDeclVar.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.constraint em.property {
-    background-image: url('../icons/MEDeclCon.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.mathematicalprogram em.property {
-    background-image: url('../icons/MEDeclMP.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.quantity em.property {
-    background-image: url('../icons/MEDeclQnt.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.databasetable em.property {
-    background-image: url('../icons/MEDeclDatabaseTable.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.calendar em.property {
-    background-image: url('../icons/MEDeclCal.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.file em.property {
-    background-image: url('../icons/MEDeclFile.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-dl.handle em.property {
-    background-image: url('../icons/MEDeclHandle.PNG');
-    background-position: left center;
-    background-repeat: no-repeat;
-    padding-left: 20px;
-    padding-top: 2px;
-}
-
-/* --------------    Styling for intersphinx references -------------------------------- */
-a[title='(in AIMMS Function Reference)'] .pre {
-    color: brown;
+::selection {
+    background: var(--aimms-lime);
+    color: var(--aimms-black);
 }
 
 /* --------------    Global document styling -------------------------------- */
 
-h1,
-h2,
-.rst-content .toctree-wrapper p.caption,
-h3,
-h4,
-h5,
-h6,
-legend,
-p {
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
+html,
+body {
+    background: var(--aimms-beige);
 }
 
-/* This .btn styling is kept for buttons inside the body content, if any. */
-.btn {
-    padding: 0.9rem 1rem 0.8rem;
-    border: none;
-    border-radius: 1rem 1rem 0.8rem;
-    font-size: 1rem;
-    font-family: Aimms-Avenir-Medium, 'futura-pt', sans-serif;
-    transition: none;
-    background-color: var(--theme-primary) !important;
-    letter-spacing: 0.03em;
-    color: #fff;
-}
-
-.btn:active {
-    padding: 1rem;
-}
-
-.btn.btn-neutral {
-    background-color: #fff !important;
-    background-color: var(--theme-primary) !important;
-    color: #fff !important;
-}
-
-.btn.btn-neutral:hover {
-    background-color: var(--theme-primary-dark) !important;
-    border-color: #009dd9;
-    color: #fff !important;
-    text-decoration: none;
-}
-
-.wy-nav-content {
-    max-width: 100%;
-    padding: 25px 50px;
-}
-
-.wy-nav-content a {
-    color: var(--theme-primary) !important;
-}
-
-.wy-nav-content-wrap {
-    background: none;
-}
-
-a {
-    color: var(--theme-primary);
-}
-
-a:hover {
-    text-decoration: underline;
-    color: var(--theme-primary);
+body,
+h1, h2, h3, h4, h5, h6,
+legend, p,
+.rst-content .toctree-wrapper > p.caption,
+.wy-menu-vertical,
+.btn,
+input, button, select, textarea {
+    font-family: var(--aimms-font) !important;
 }
 
 body {
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif !important;
+    color: var(--aimms-text);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--aimms-text);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.rst-content h1 { font-size: 40px; margin-bottom: 28px; }
+.rst-content h2 { font-size: 30px; margin-top: 40px; }
+.rst-content h3 { font-size: 22px; margin-top: 28px; }
+.rst-content h4 { font-size: 18px; }
+.rst-content h5,
+.rst-content h6 { font-size: 16px; }
+
+p, li, dd, td {
+    line-height: 1.55;
+}
+
+.rst-content p,
+.rst-content li {
+    font-size: 16px;
+}
+
+b, strong {
+    font-weight: 700;
+}
+
+i, em {
+    font-style: italic;
+}
+
+/* Links: black text with a lime underline, lime highlight on hover.
+   (Brand rule: links are never blue.) */
+a,
+a:visited,
+.wy-nav-content a,
+.wy-nav-content a:visited {
+    color: var(--aimms-text);
+}
+
+.rst-content a {
+    text-decoration: underline;
+    text-decoration-color: var(--aimms-lime);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+    transition: background-color 0.15s ease;
+}
+
+.rst-content a:hover,
+.rst-content a:focus {
+    color: var(--aimms-black);
+    background-color: var(--aimms-lime);
+    text-decoration-color: var(--aimms-lime);
+}
+
+/* Links that carry a Font Awesome icon (class="fa ..."): keep the text in
+   Raleway and keep the underline off the icon */
+.rst-content a.fa,
+.wy-breadcrumbs a.fa,
+.localtoc a.fa {
+    font-family: var(--aimms-font);
+    font-size: inherit;
+}
+
+.rst-content a.fa:before,
+.wy-breadcrumbs a.fa:before,
+.localtoc a.fa:before {
+    display: inline-block;
+    font-family: FontAwesome;
+    margin-right: 6px;
+    text-decoration: none;
+}
+
+/* Header anchors and links that wrap images should not get the underline */
+.rst-content a.headerlink,
+.rst-content a.image-reference,
+.rst-content a.box_home_page,
+.rst-content .rst-footer-buttons a,
+.rst-content a.fn-backref,
+.rst-content a.footnote-reference {
+    text-decoration: none;
+}
+
+.rst-content a.headerlink:hover {
+    background: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--aimms-blue);
+    outline-offset: 2px;
+}
+
+hr {
+    border-top: 1px solid var(--aimms-beige-line);
 }
 
 .icones {
@@ -423,105 +166,23 @@ body {
     margin-right: 10px;
 }
 
-.wy-table-responsive table td {
-    white-space: normal;
-}
-
-@media screen and (min-width: 767px) {
-    .wy-table-responsive {
-        overflow: visible;
-    }
-}
-
-/* code highlights */
-code,
-.rst-content tt,
-.rst-content code {
-    white-space: nowrap;
-    max-width: 100%;
-    background: #eaeaea;
-    border: solid 1px #fafafa;
-    font-size: 75%;
-    padding: 0 5px;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    color: #000;
-    overflow-x: auto;
-}
-
-.rst-content tt.literal,
-.rst-content code.literal {
-    color: #5e5e5e;
-    font-family: 'Courier New';
-}
-
-.rst-content .highlighted {
-    background-color: #d5dbdc;
-}
-
-.rst-content code {
-    background: #fff;
-    border: solid 1px lightgrey;
-    padding: 5px;
-}
-
-.rst-content code.download {
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    color: var(--theme-primary);
-}
-
-.rst-content code.download:hover {
-    color: #919baf;
-}
-
-.rst-content .note {
-    background: #e5f5fb;
-}
-
-.rst-content .note .admonition-title {
-    background: var(--theme-primary);
-}
-
-.rst-content .warning {
-    background: #fcedeb;
-}
-
-.rst-content .warning .admonition-title {
-    background: #ef8a80;
-}
-
-.rst-content .tip {
-    background: #fff8e5;
-}
-
-.rst-content .tip .admonition-title {
-    background: #ffd659;
-}
-
-.rst-content .hint {
-    background: var(--theme-bg-lite);
-}
-
-.rst-content .hint .admonition-title {
-    background: var(--theme-primary);
-}
-
-/* override theme to work better with Avenir */
-.rst-content .admonition-title,
-.wy-alert-title {
-    padding: 8px 12px 6px;
-}
-
-li {
-    line-height: 1.5em;
-}
-
-.menuselection {
-    font-style: italic;
+.menuselection,
+.guilabel,
+.rst-content .menuselection,
+.rst-content .guilabel {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 90%;
+    color: var(--aimms-text);
+    background: var(--aimms-beige-light);
+    border: 1px solid var(--aimms-beige-line);
+    border-radius: 6px;
+    padding: 1px 6px;
 }
 
 h1.thanks {
     font-size: 200%;
-    font-weight: bold;
+    font-weight: 700;
     text-align: center;
 }
 
@@ -530,387 +191,163 @@ h3.helpfull {
     margin-right: 20px;
 }
 
-/* Copy buttons */
-button.copybtn {
-    webkit-transition: opacity 0.3s ease-in-out;
-    -o-transition: opacity 0.3s ease-in-out;
-    transition: opacity 0.3s ease-in-out;
-    opacity: 0;
-    padding: 2px 6px;
-    position: absolute;
-    right: 1px;
-    top: 1px;
-    background: #fff;
+/* --------------    Page layout -------------------------------- */
+
+.wy-body-for-nav {
+    background: var(--aimms-beige);
 }
 
-button.copybtn:hover {
-    background: #009dd9;
-    opacity: 1;
+.wy-nav-content-wrap {
+    background: var(--aimms-beige);
 }
 
-div.highlight:hover .copybtn,
-div.highlight .copybtn:focus {
-    opacity: 0.3;
+/* The reading area is a white rounded panel on the beige page */
+.wy-nav-content {
+    max-width: 100%;
+    min-height: calc(100vh - 32px);
+    margin: 16px 16px 16px 16px;
+    padding: 28px 48px;
+    background: var(--aimms-white);
+    border-radius: var(--aimms-radius-panel);
 }
 
-div.highlight {
-    position: relative;
+/* full width; narrower only when the right column (On this page / Used on this page) is shown.
+   copycode.js adds .document-toc when that column is visible. */
+.document {
+    width: 100%;
 }
+
+.document.document-toc {
+    width: 65%;
+}
+
+@media (max-width: 1300px) {
+    .document {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .wy-nav-content {
+        margin: 8px;
+        padding: 20px 18px;
+        border-radius: var(--aimms-radius-card);
+    }
+}
+
+/* Mobile top bar */
+.wy-nav-top {
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+    font-weight: 700;
+}
+
+.wy-nav-top a,
+.wy-nav-top a:visited,
+.wy-nav-top i {
+    color: var(--aimms-white);
+}
+
+/* --------------    Header: logo and breadcrumbs -------------------------------- */
 
 .main-menu {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     padding-bottom: 20px;
 }
 
 .main-menu .logo {
     flex: 1;
-}
-
-.main-menu .logo img {
-    max-width: 220px;
-}
-
-.main-menu > ul {
-    flex: 2;
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-}
-
-.main-menu > ul > li {
-    padding: 0 15px;
-    position: relative;
-}
-
-.main-menu > ul > li:hover > ul {
-    display: inherit;
-}
-
-.main-menu > ul > li:last-child {
-    padding-right: 0;
-}
-
-.main-menu > ul > li > a {
-    -webkit-font-smoothing: antialiased;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    color: #909aae;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    height: 30px;
-    display: block;
-}
-
-.main-menu > ul > li > a:hover {
-    color: #009dd9;
-}
-
-.main-menu > ul > li > a:visited {
-    color: #909aae;
-}
-
-.main-menu > ul > li > a:after {
-    content: '\f078';
-    font-family: 'FontAwesome';
-    margin-left: 5px;
-}
-
-.main-menu > ul > li > a:only-child:after {
-    content: '';
-}
-
-.main-menu > ul ul {
-    display: none;
-    position: absolute;
-    top: 30px;
-    background: #f4f4f4;
-    z-index: 10;
-}
-
-.main-menu > ul ul li {
-    width: 200px;
-    display: list-item;
-}
-
-.main-menu > ul ul li > a {
-    display: block;
-    border-bottom: 1px solid #ccc;
-    padding: 3px 10px;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    color: #909aae;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.main-menu > ul ul li > a:hover {
-    color: #009dd9;
-}
-
-.main-menu > ul ul li:last-child > a {
-    border-bottom: none;
-}
-
-@media (max-width: 1200px) {
-    .main-menu .logo {
-        text-align: center;
-        margin-bottom: 30px;
-        flex: 0 0 100%;
-    }
-
-    .main-menu ul {
-        justify-content: center;
-    }
-
-    .main-menu ul li:last-child {
-        padding-right: 15px;
-    }
-}
-
-@media (max-width: 500px) {
-    .wy-nav-top a {
-        color: #fff;
-    }
-}
-
-.wy-breadcrumbs {
-    border-bottom: 1px solid #e1e4e5;
-    margin-bottom: 25px;
-    padding-bottom: 25px;
-}
-
-/* ==========================================================================
-   FOOTER STYLES
-   ========================================================================== */
-
-footer {
-    color: #000;
-    padding: 30px 0 20px 0;
-    width: 100%;
-    margin-top: 50px;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-}
-
-/* Separator Line */
-.footer-separator {
-    border: 0;
-    border-top: 1px solid #e1e4e5;
-    margin-bottom: 30px;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    width: 90%;
-}
-
-/* Flex Container */
-.footer-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    flex-wrap: wrap;
-}
-
-/* Left: Logo */
-.footer-left .footer-logo {
-    max-height: 65px; 
-    width: auto;
-    margin-bottom: 0;
-}
-
-/* Center: Social Icons */
-.footer-center .social-icons {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.footer-center .social-icons li {
-    display: inline-block;
-    margin: 0; 
-}
-
-.footer-center .social-icons a {
-    color: #000;
-    font-size: 18px;
     text-decoration: none;
-    transition: all 0.2s ease-in-out;
-}
-
-.footer-center .social-icons a:hover {
-    color: var(--theme-primary-dark); /* Primary dark on hover */
-    opacity: 1;
-}
-
-/* Right: Legal Links & Copyright */
-.footer-right {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    font-size: 12px; /* Set to 12px */
-    color: #404040; /* Set color */
-}
-
-.footer-right a {
-    color: #404040 !important; /* Set link color */
-    text-decoration: none;
-    font-family: Aimms-Avenir-Medium, Arial, sans-serif;
-}
-
-/* NO STYLE CHANGE ON HOVER */
-.footer-right a:hover {
-    text-decoration: none;
-    color: #404040 !important; /* Keep same color on hover */
-    cursor: pointer;
-}
-
-.footer-right .copyright {
-    color: #404040; /* Set copyright color */
-    margin-left: 10px;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 900px) {
-    .footer-container {
-        flex-direction: column;
-        gap: 25px;
-        text-align: center;
-    }
-    
-    .footer-right {
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .footer-right .copyright {
-        margin-left: 0;
-        margin-top: 5px;
-    }
-}
-
-/* ==========================================================================
-   END FOOTER STYLES
-   ========================================================================== */
-
-.wy-nav-side {
-    background: #f5f5f5 !important;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-}
-
-.wy-side-nav-search h3 {
-    font-weight: bold;
-    font-size: 1.5rem;
-    margin: 0 0 15px;
-}
-
-.wy-side-nav-search h3 a,
-.wy-side-nav-search h3 a:visited {
-    color: #575757;
-}
-
-.wy-menu-vertical a {
-    color: #909aae;
-}
-
-.wy-menu-vertical a:visited {
-    color: #909aae;
-}
-
-.wy-menu-vertical a:hover,
-.wy-menu-vertical a:active {
-    color: var(--theme-primary) !important;
-}
-
-.wy-menu-vertical a:hover {
-    color: var(--theme-primary);
-    background-color: #f2f2f2 !important;
-}
-
-.wy-menu-vertical a:hover span.toctree-expand {
-    color: var(--theme-primary);
-}
-
-.wy-menu-vertical li.current {
-    background: none;
-}
-
-.wy-menu-vertical li.current > a {
-    color: var(--theme-primary) !important;
-}
-
-.wy-menu-vertical li.current > a,
-.wy-menu-vertical li.on a {
-    font-weight: normal;
-}
-
-.wy-menu-vertical li.current > a:hover {
-    background: none;
-    color: var(--theme-primary);
-}
-
-.wy-menu-vertical li.toctree-l1 > a {
-    text-transform: uppercase !important;
-    letter-spacing: inherit;
-    text-transform: none;
-    font-family: Aimms-Avenir-Medium;
-    font-weight: normal;
-    font-size: 1rem;
-    color: var(--theme-med) !important;
-}
-
-.wy-menu-vertical li.toctree-l1.current > a {
-    box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.06);
-    border: none;
-}
-
-.wy-menu-vertical li.toctree-l2.current > a {
-    background: none;
-    color: var(--theme-primary) !important;
-}
-
-.wy-menu-vertical li.toctree-l2 a,
-.wy-menu-vertical li.toctree-l3 a,
-.wy-menu-vertical li.toctree-l4 a {
-    color: var(--theme-primary-dark);
     background: none !important;
 }
 
-.wy-menu-vertical li.toctree-l2 a.current,
-.wy-menu-vertical li.toctree-l3 a.current,
-.wy-menu-vertical li.toctree-l4 a.current {
+.main-menu .logo img {
+    height: 28px;
+    width: auto;
+    max-width: 220px;
+    display: block;
+}
+
+.wy-breadcrumbs {
+    font-size: 14px;
+    color: var(--aimms-text-muted);
+    border-bottom: 1px solid var(--aimms-beige-line);
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+}
+
+.wy-breadcrumbs li {
+    line-height: 1.6;
+}
+
+.wy-breadcrumbs a,
+.wy-breadcrumbs a:visited {
+    color: var(--aimms-text) !important;
+    text-decoration: none;
+}
+
+.wy-breadcrumbs a:hover {
+    background: var(--aimms-lime);
+}
+
+.wy-breadcrumbs li.side-rate-review a {
     font-weight: 600;
 }
 
-.wy-menu-vertical li.toctree-l4 a {
-    font-size: 12px;
+/* --------------    Sidebar (spark blue) -------------------------------- */
+
+.wy-nav-side {
+    background: var(--aimms-blue) !important;
+    font-family: var(--aimms-font);
 }
 
-/* makes concise tree (line height) */
-li.toctree-l2 span.link-wrapper a.reference.internal {
-    padding-bottom: 5px;
-    padding-top: 5px;
+.wy-side-scroll {
+    background: var(--aimms-blue);
 }
 
 .wy-side-nav-search {
-    background-color: #f5f5f5;
+    background-color: var(--aimms-blue);
+    padding: 28px 20px 20px;
+    text-align: left;
+}
+
+.wy-side-nav-search h3 {
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.15;
+    margin: 0 0 18px;
+}
+
+.wy-side-nav-search h3 a,
+.wy-side-nav-search h3 a:visited,
+.wy-side-nav-search h3 a:hover {
+    color: var(--aimms-white);
+    text-decoration: none;
 }
 
 .wy-side-nav-search input[type='text'] {
-    background-color: white;
-    border-radius: 10px;
+    background-color: var(--aimms-white);
+    color: var(--aimms-text);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 15px;
+    box-shadow: none;
     -webkit-font-smoothing: antialiased;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
+}
+
+.wy-side-nav-search input[type='text']::placeholder {
+    color: var(--aimms-text-muted);
 }
 
 .wy-side-nav-search > a img.logo {
     display: none;
+}
+
+.wy-side-nav-search > div.version {
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .wy-side-nav-search img {
@@ -921,88 +358,754 @@ li.toctree-l2 span.link-wrapper a.reference.internal {
     margin: 0;
 }
 
+/* Section captions in the menu */
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    color: var(--aimms-white);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 20px;
+    margin-top: 18px;
+    opacity: 0.85;
+}
+
+.wy-menu-vertical {
+    width: var(--aimms-sidebar-width);
+    padding-bottom: 24px;
+}
+
+.wy-menu-vertical a,
+.wy-menu-vertical a:visited {
+    color: var(--aimms-white);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.current ul,
+.wy-menu-vertical li.on a,
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a,
+.wy-menu-vertical li.current a {
+    background: transparent;
+    border: none;
+}
+
+.wy-menu-vertical li.current a {
+    color: var(--aimms-white);
+    border-right: none;
+}
+
+/* Every level: white text, rounded hover */
+.wy-menu-vertical li.toctree-l1 > a,
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a,
+.wy-menu-vertical li.toctree-l5 a {
+    color: var(--aimms-white) !important;
+    margin: 1px 12px;
+    border-radius: 10px;
+    text-transform: none;
+}
+
+.wy-menu-vertical li.toctree-l1 > a {
+    font-weight: 600;
+    font-size: 15px;
+    padding: 9px 12px 9px 32px;
+}
+
+.wy-menu-vertical li.toctree-l2 a { padding: 7px 12px 7px 46px; }
+.wy-menu-vertical li.toctree-l3 a { padding: 6px 12px 6px 60px; font-size: 14px; }
+.wy-menu-vertical li.toctree-l4 a { padding: 6px 12px 6px 74px; font-size: 13px; }
+.wy-menu-vertical li.toctree-l5 a { padding: 6px 12px 6px 88px; font-size: 13px; }
+
+.wy-menu-vertical a,
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on a {
+    border: none !important;
+}
+
+/* expand / collapse toggle sits inside the rounded item */
+.wy-menu-vertical li button.toctree-expand {
+    margin-left: -20px;
+    margin-right: 6px;
+    width: 14px;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+/* ancestors of the current page */
+.wy-menu-vertical li.current > a {
+    font-weight: 700;
+}
+
+.wy-menu-vertical a:hover,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.toctree-l2.current > a:hover,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: var(--aimms-white) !important;
+}
+
+/* The page you are on: white pill with black text */
+.wy-menu-vertical li.current > a.current,
+.wy-menu-vertical a.current,
+.wy-menu-vertical a.current:hover {
+    background: var(--aimms-white) !important;
+    color: var(--aimms-text) !important;
+    font-weight: 700;
+}
+
+.wy-menu-vertical li.current > a.current button.toctree-expand,
+.wy-menu-vertical a.current button.toctree-expand {
+    color: var(--aimms-text);
+}
+
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li.on a button.toctree-expand {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.wy-menu-vertical a:hover button.toctree-expand {
+    color: var(--aimms-white);
+}
+
+/* --------------    Buttons -------------------------------- */
+
+.btn,
+.btn.btn-neutral,
+.btn.btn-neutral:visited {
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--aimms-black) !important;
+    color: var(--aimms-white) !important;
+    box-shadow: none;
+    letter-spacing: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover,
+.btn.btn-neutral:hover {
+    background-color: var(--aimms-lime) !important;
+    color: var(--aimms-black) !important;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    padding: 12px 22px;
+    transform: none;
+}
+
+.rst-footer-buttons {
+    margin-top: 32px;
+}
+
+/* --------------    Inline code and code blocks -------------------------------- */
+
+code,
+.rst-content tt,
+.rst-content code {
+    white-space: nowrap;
+    max-width: 100%;
+    background: var(--aimms-beige-light);
+    border: none;
+    border-radius: 6px;
+    font-size: 85%;
+    padding: 2px 6px;
+    font-family: var(--aimms-mono);
+    color: var(--aimms-text);
+    overflow-x: auto;
+}
+
+.rst-content tt.literal,
+.rst-content code.literal {
+    color: var(--aimms-text);
+    font-family: var(--aimms-mono);
+}
+
+.rst-content a code.literal,
+.rst-content a tt.literal {
+    background: transparent;
+    padding: 0;
+}
+
+.rst-content code.download {
+    font-family: var(--aimms-font);
+    background: transparent;
+    padding: 0;
+    font-weight: 600;
+}
+
+.rst-content div[class^='highlight'],
+.rst-content pre.literal-block {
+    border: none;
+    border-radius: var(--aimms-radius-card);
+    background: var(--aimms-beige-light);
+    overflow: hidden;
+}
+
+.rst-content div[class^='highlight'] pre,
+.rst-content pre.literal-block {
+    font-family: var(--aimms-mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+    padding: 16px 18px;
+}
+
+.highlight {
+    background: var(--aimms-beige-light);
+}
+
+.rst-content .linenodiv pre,
+.rst-content div[class^='highlight'] .linenos {
+    color: #8C8178;
+}
+
+.highlight .hll {
+    background-color: rgba(188, 236, 72, 0.45);
+}
+
+/* search term highlight */
+.rst-content .highlighted {
+    background-color: var(--aimms-lime);
+    box-shadow: 0 0 0 2px var(--aimms-lime);
+    border-radius: 2px;
+}
+
+.rst-content .code-block-caption,
+.code-block-caption {
+    font-weight: 600;
+    font-style: normal;
+    text-align: left;
+    font-size: 14px;
+    padding: 0 0 8px;
+}
+
+.code-block-caption .caption-text {
+    font-family: var(--aimms-font);
+}
+
+/* Copy buttons */
+div.highlight {
+    position: relative;
+}
+
+button.copybtn {
+    transition: opacity 0.2s ease-in-out;
+    opacity: 0;
+    padding: 6px 8px;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    border-radius: var(--aimms-radius-small);
+    background: var(--aimms-white) !important;
+    line-height: 1;
+}
+
+button.copybtn,
+button.copybtn .fa {
+    color: var(--aimms-black) !important;
+    font-size: 13px;
+}
+
+button.copybtn.copied {
+    background: var(--aimms-lime) !important;
+    opacity: 1;
+}
+
+button.copybtn:hover {
+    background: var(--aimms-lime) !important;
+    opacity: 1;
+    transform: none;
+}
+
+div.highlight:hover .copybtn,
+div.highlight .copybtn:focus {
+    opacity: 0.9;
+}
+
+/* --------------    Styling for AIMMS Syntax highlighter -------------------------------- */
+/* Functional colours for code readability; these are not brand colours. */
+.highlight-aimms .highlight {
+    background-color: var(--aimms-beige-light);
+}
+
+.highlight-aimms .highlight .kr { color: #000000; font-weight: bold; }
+.highlight-aimms .highlight .nb { color: #8A4B2A; }
+.highlight-aimms .highlight .na { color: #4A4643; font-weight: bold; }
+.highlight-aimms .highlight .o,
+.highlight-aimms .highlight .p { color: black; font-weight: bold; }
+.highlight-aimms .highlight .cm,
+.highlight-aimms .highlight .c1,
+.highlight-aimms .highlight .c2 { color: #3D7A2B; font-style: italic; }
+.highlight-aimms .highlight .s1,
+.highlight-aimms .highlight .s2 { color: #6B635C; font-style: italic; }
+.highlight-aimms .highlight .kd { color: black; font-weight: bold; }
+.highlight-aimms .highlight .nv { color: #A86A00; }
+.highlight-aimms .highlight .n.n-Set { color: black; }
+.highlight-aimms .highlight .n.n-Parameter { color: #00797A; }
+.highlight-aimms .highlight .n.n-ElementParameter { color: #00797A; }
+.highlight-aimms .highlight .n.n-Variable { color: #B0406A; }
+.highlight-aimms .highlight .n.n-Constraint { color: black; }
+.highlight-aimms .highlight .n.n-MathematicalProgram { color: black; }
+.highlight-aimms .highlight .n.n-StringParameter { color: black; }
+.highlight-aimms .highlight .n.n-UnitParameter { color: #7A3E9D; }
+.highlight-aimms .highlight .n.n-Quantity { color: black; }
+.highlight-aimms .highlight .n.n-DatabaseTable { color: #7A3E9D; }
+.highlight-aimms .highlight .n.n-Calendar { color: black; }
+.highlight-aimms .highlight .n.n-Index { color: black; }
+.highlight-aimms .highlight .n.n-Procedure { color: black; }
+.highlight-aimms .highlight .n.n-Convention { color: black; }
+
+/* --------------    Admonitions -------------------------------- */
+
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .important,
+.rst-content .seealso,
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    background: var(--aimms-beige-light);
+    border-radius: var(--aimms-radius-card);
+    padding: 0 20px 4px;
+    overflow: hidden;
+}
+
+.rst-content .admonition-title,
+.wy-alert-title {
+    margin: 0 -20px 14px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+/* Informational: spark blue bar, white text */
+.rst-content .note .admonition-title,
+.rst-content .important .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .admonition .admonition-title {
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+}
+
+/* Helpful: lime bar, black text */
+.rst-content .tip .admonition-title,
+.rst-content .hint .admonition-title {
+    background: var(--aimms-lime);
+    color: var(--aimms-black);
+}
+
+/* Take care: black bar, white text */
+.rst-content .warning .admonition-title,
+.rst-content .caution .admonition-title,
+.rst-content .attention .admonition-title {
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+/* Danger and error: black bar with a lime icon so it stands out */
+.rst-content .danger .admonition-title,
+.rst-content .error .admonition-title {
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+.rst-content .danger .admonition-title:before,
+.rst-content .error .admonition-title:before {
+    color: var(--aimms-lime);
+}
+
+.rst-content .admonition p:last-child {
+    margin-bottom: 14px;
+}
+
+/*---------------------- Topics, sidebars, tables -----------------------------*/
+
+.topic {
+    padding: 16px 20px 4px;
+    border: 1px solid var(--aimms-beige-line);
+    border-radius: var(--aimms-radius-card);
+    background: var(--aimms-white);
+    margin-bottom: 24px;
+}
+
+.topic.contents {
+    background: inherit;
+}
+
+.rst-content .topic-title {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.congrats {
+    background: var(--aimms-beige-light);
+    border: none;
+    border-left: 8px solid var(--aimms-lime);
+}
+
+.congrats .topic-title:before {
+    content: '\f091';
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    color: var(--aimms-black);
+    font-size: 18px;
+    padding-right: 0.5em;
+}
+
+.technical {
+    background: var(--aimms-beige-light);
+    border: none;
+    border-left: 8px solid var(--aimms-blue);
+}
+
+.technical .topic-title:before {
+    content: '\f085';
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    color: var(--aimms-black);
+    font-size: 18px;
+    padding-right: 0.5em;
+}
+
+.rst-content .sidebar {
+    background: var(--aimms-beige-light);
+    border: none;
+    border-radius: var(--aimms-radius-card);
+}
+
+.rst-content .sidebar .sidebar-title {
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+    font-weight: 700;
+}
+
+.wy-table-responsive table td {
+    white-space: normal;
+}
+
+@media screen and (min-width: 767px) {
+    .wy-table-responsive {
+        overflow: visible;
+    }
+}
+
+.rst-content table.docutils,
+.wy-table-bordered-all {
+    border: 1px solid var(--aimms-beige-line);
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.rst-content table.docutils thead th,
+.rst-content table.docutils thead {
+    background: var(--aimms-beige-light);
+    color: var(--aimms-text);
+    font-weight: 700;
+    border-color: var(--aimms-beige-line);
+}
+
+.rst-content table.docutils td,
+.rst-content table.docutils th {
+    border-color: var(--aimms-beige-line);
+}
+
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.wy-table-striped tr:nth-child(2n-1) td {
+    background-color: var(--aimms-white);
+}
+
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n) td {
+    background-color: #FAF7F4;
+}
+
+.rst-content table.docutils caption,
+.rst-content table > caption {
+    font-weight: 700;
+    font-style: normal;
+    font-size: 15px;
+    padding-bottom: 8px;
+    text-align: left;
+    color: var(--aimms-text);
+}
+
+/* --------------    Styling for AIMMS Domain declarations -------------------------------- */
+
+/* every API signature (aimms, js, py, ... domains), rtd 1.x and 2+ selectors */
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
+.rst-content dl.aimms > dt {
+    background: var(--aimms-beige-light) !important;
+    color: var(--aimms-text) !important;
+    border: none !important;
+    border-left: 6px solid var(--aimms-blue) !important;
+    border-radius: 0 var(--aimms-radius-small) var(--aimms-radius-small) 0;
+    padding: 8px 12px !important;
+    font-family: var(--aimms-mono);
+}
+
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descname,
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descclassname,
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-name,
+.rst-content dl.aimms > dt .sig-name,
+.rst-content dl.aimms > dt .descname {
+    color: var(--aimms-text);
+    font-weight: 700;
+}
+
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-paren,
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-param,
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .optional,
+.rst-content dl[class]:not(.field-list):not(.simple) > dt em,
+.rst-content dl[class]:not(.field-list):not(.simple) > dt .sig-param,
+.rst-content dl.aimms > dt em.property,
+.rst-content dl.aimms > dt .sig-paren,
+.rst-content dl.aimms > dt .sig-param,
+.rst-content dl.aimms > dt .optional {
+    color: var(--aimms-text-muted) !important;
+}
+
+.rst-content dl.aimms > dt em.property {
+    font-family: var(--aimms-font);
+    font-style: normal;
+    font-weight: 600;
+}
+
+.rst-content dl.field-list > dt {
+    font-weight: 700;
+}
+
+dl.librarymodule em.property,
+dl.procedure em.property,
+dl.externalprocedure em.property,
+dl.function em.property,
+dl.parameter em.property,
+dl.elementparameter em.property,
+dl.stringparameter em.property,
+dl.unitparameter em.property,
+dl.set em.property,
+dl.index em.property,
+dl.variable em.property,
+dl.constraint em.property,
+dl.mathematicalprogram em.property,
+dl.quantity em.property,
+dl.databasetable em.property,
+dl.calendar em.property,
+dl.file em.property,
+dl.handle em.property {
+    background-position: left center;
+    background-repeat: no-repeat;
+    padding-left: 20px;
+    padding-top: 2px;
+}
+
+dl.librarymodule em.property { background-image: url('../icons/librarymodule.png'); }
+dl.procedure em.property { background-image: url('../icons/ProcedureIcon.PNG'); }
+dl.externalprocedure em.property { background-image: url('../icons/externalprocedure.png'); padding-top: 3px; }
+dl.function em.property { background-image: url('../icons/FunctionIcon.PNG'); }
+dl.parameter em.property { background-image: url('../icons/MEDeclPar.PNG'); }
+dl.elementparameter em.property { background-image: url('../icons/MEDeclElemPar.PNG'); }
+dl.stringparameter em.property { background-image: url('../icons/MEDeclStringPar.PNG'); }
+dl.unitparameter em.property { background-image: url('../icons/MEDeclUnitPar.PNG'); }
+dl.set em.property { background-image: url('../icons/MEDeclSet.PNG'); }
+dl.index em.property { background-image: url('../icons/MEDeclIndex.PNG'); }
+dl.variable em.property { background-image: url('../icons/MEDeclVar.PNG'); }
+dl.constraint em.property { background-image: url('../icons/MEDeclCon.PNG'); }
+dl.mathematicalprogram em.property { background-image: url('../icons/MEDeclMP.PNG'); }
+dl.quantity em.property { background-image: url('../icons/MEDeclQnt.PNG'); }
+dl.databasetable em.property { background-image: url('../icons/MEDeclDatabaseTable.PNG'); }
+dl.calendar em.property { background-image: url('../icons/MEDeclCal.PNG'); }
+dl.file em.property { background-image: url('../icons/MEDeclFile.PNG'); }
+dl.handle em.property { background-image: url('../icons/MEDeclHandle.PNG'); }
+
+/* Links to the Function Reference (intersphinx) */
+a[title='(in AIMMS Function Reference)'] .pre {
+    font-weight: 600;
+}
+
+/* --------------    Home page -------------------------------- */
+
 .home_header {
-    text-align: center;
-    margin-top: 30px;
+    text-align: left;
+    font-size: 48px !important;
+    line-height: 1.05;
+    margin: 12px 0 20px;
+    text-transform: none;
 }
 
 #content_home_page {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
 #content_home_page p {
-    text-align: justify;
+    text-align: left;
+    font-size: 18px;
+    max-width: 780px;
 }
 
 #content_home_page .boxes {
     display: flex;
     flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
 }
 
 .box_home_page {
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    background-color: #fff;
-    border-radius: 5px;
-    margin: 10px 10px 50px;
-    flex: 1 1 31%;
-    box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.06);
-    text-align: center;
-    padding: 20px 10px;
+    position: relative;
+    display: block;
+    background-color: var(--aimms-beige-light);
+    border-radius: 22px;
+    flex: 1 1 calc(33.333% - 16px);
+    min-width: 220px;
+    padding: 26px 24px 28px;
+    text-align: left;
+    text-decoration: none !important;
+    color: var(--aimms-text) !important;
     cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
 .box_home_page:hover {
-    opacity: 0.7;
-    transition: all 0.2s ease-in-out;
+    transform: translateY(-3px);
+    background-color: var(--aimms-lime) !important;
 }
 
-.box_home_page:hover h1 {
-    opacity: 1;
+.box_home_page img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 18px;
 }
 
 .box_home_page h1 {
-    color: #000;
-    font-size: 22px;
-    font-family: Aimms-Avenir, 'futura-pt', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    margin-left: 10px !important;
-    margin-right: 10px !important;
-    margin-bottom: 25px !important;
+    color: var(--aimms-text);
+    font-size: 22px !important;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 44px 10px 0 !important;
     border: none !important;
-    padding-top: 5px;
-}
-
-.box_home_page h1:hover {
-    color: #009dd9;
+    padding: 0;
 }
 
 .box_home_page > div {
-    color: #000;
-    font-style: italic;
+    color: var(--aimms-text);
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* white circle button with a spark blue arrow, as on the website cards */
+.box_home_page:after {
+    content: '\f061';
+    font-family: FontAwesome;
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--aimms-white);
+    color: var(--aimms-blue);
+    font-size: 14px;
+    line-height: 34px;
+    text-align: center;
 }
 
 @media (max-width: 900px) {
     .box_home_page {
-        flex: 1 1 48%;
-    }
-}
-
-@media (max-width: 767px) {
-    .box_home_page {
-        flex: 1 1 31%;
+        flex: 1 1 calc(50% - 16px);
     }
 }
 
 @media (max-width: 500px) {
     .box_home_page {
-        flex: 1 1 90%;
+        flex: 1 1 100%;
+    }
+
+    .home_header {
+        font-size: 34px !important;
     }
 }
 
+/* --------------    Help & feedback block -------------------------------- */
+
+.rst-content .help-feedback {
+    overflow: hidden;
+    background: var(--aimms-beige-light);
+    border-radius: var(--aimms-radius-card);
+    padding: 0 24px 8px;
+    margin: 32px 0 16px;
+}
+
+.rst-content .help-feedback .admonition-title {
+    margin: 0 -24px 18px;
+    padding: 12px 24px;
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+.help-feedback .flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.help-feedback .container-help-feedback.left {
+    flex: 3 1 260px;
+}
+
+.help-feedback .container-help-feedback.right {
+    flex: 1 1 220px;
+}
+
+@media (min-width: 768px) {
+    .help-feedback .container-help-feedback.right {
+        padding-left: 24px;
+        border-left: 1px solid var(--aimms-beige-line);
+    }
+}
+
+.help-feedback h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.last-updated {
+    margin-top: 24px;
+    margin-bottom: 1em;
+    font-size: 14px;
+    color: var(--aimms-text-muted);
+}
+
+/* --------------    Local table of contents (right column) -------------------------------- */
+
 .localtoc {
-    font-size: 0.75rem;
+    font-size: 13px;
     position: absolute;
     right: 0;
     width: calc(35% - 140px);
@@ -1011,4 +1114,2514 @@ li.toctree-l2 span.link-wrapper a.reference.internal {
 }
 
 .localtoc .caption {
-    font-size: 0.9rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.localtoc .caption a {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    color: var(--aimms-text);
+    text-decoration: none;
+}
+
+.localtoc ul > li > a {
+    display: none;
+    padding: 5px 0 5px 12px;
+    line-height: 1.3;
+    color: var(--aimms-text-muted);
+    border-left: 3px solid var(--aimms-beige-line);
+    text-decoration: none;
+}
+
+.localtoc ul > li > a:hover,
+.localtoc ul > li > a:focus,
+.localtoc ul > li > a:focus-within {
+    color: var(--aimms-text);
+    border-left-color: var(--aimms-text);
+}
+
+.localtoc ul > li > a.active {
+    border-left-color: var(--aimms-lime);
+    font-weight: 700;
+    color: var(--aimms-text);
+}
+
+.localtoc ul > li > ul > li > a {
+    display: block;
+}
+
+@media (max-width: 1300px) {
+    .localtoc {
+        display: none;
+    }
+}
+
+.affix {
+    position: fixed;
+    top: 0;
+    right: 16px;
+    width: 100%;
+    z-index: 9999;
+    display: none;
+    pointer-events: none;
+}
+
+.affix .localtoc {
+    top: 40px;
+    pointer-events: auto;
+}
+
+/* Add a "student cap" icon before every academy.aimms.com link */
+.rst-content a.reference.external[href*='academy.aimms']:before {
+    font-family: FontAwesome;
+    content: '\f19d';
+    display: inline-block;
+    color: var(--aimms-text);
+    font-size: 100%;
+    margin: 0 0.25em 0 0.1em;
+}
+
+.rst-content a.reference.external[href*='academy.aimms']:after {
+    content: '';
+}
+
+/* --------------    Footer (black) -------------------------------- */
+
+footer {
+    color: var(--aimms-white);
+    background: var(--aimms-black);
+    border-radius: var(--aimms-radius-panel);
+    padding: 36px 32px 28px;
+    width: 100%;
+    margin-top: 48px;
+    font-family: var(--aimms-font);
+}
+
+.footer-separator {
+    display: none;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-left a {
+    background: none !important;
+}
+
+.footer-left .footer-logo {
+    height: 26px;
+    width: auto;
+    display: block;
+    margin: 0;
+}
+
+.footer-center .social-icons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-center .social-icons li {
+    display: inline-block;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-center .social-icons a,
+.footer-center .social-icons a:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--aimms-white) !important;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-center .social-icons a:hover {
+    background: var(--aimms-lime) !important;
+    border-color: var(--aimms-lime);
+    color: var(--aimms-black) !important;
+}
+
+.footer-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--aimms-white);
+}
+
+.footer-right a,
+.footer-right a:visited {
+    color: var(--aimms-white) !important;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.footer-right a:hover {
+    color: var(--aimms-black) !important;
+    background: var(--aimms-lime);
+}
+
+.footer-right .copyright {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 900px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+/* --------------    Search results -------------------------------- */
+
+.rst-content #search-results .context {
+    color: var(--aimms-text-muted);
+}
+
+.rst-content #search-results ul li {
+    border-top-color: var(--aimms-beige-line);
+}
+
+/* --------------    Algolia (optional) -------------------------------- */
+
+.algolia-autocomplete .ds-dropdown-menu {
+    border-radius: var(--aimms-radius-card);
+    font-family: var(--aimms-font);
+}
+
+/* --------------    Styling for MathJax display engine -------------------------------- */
+mjx-container[display='true'] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* --------------    Reduced motion -------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   help.aimms.com shell: top bar, panels under it, page tools
+   ========================================================================== */
+
+:root {
+    --aimms-topbar-h: 68px;
+    --aimms-gap: 16px;
+}
+
+.aimms-visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- Top bar --- */
+.aimms-topbar {
+    position: fixed;
+    z-index: 300;
+    top: var(--aimms-gap);
+    left: var(--aimms-gap);
+    right: var(--aimms-gap);
+    height: var(--aimms-topbar-h);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 16px 0 24px;
+    background: var(--aimms-white);
+    border-radius: 20px;
+    font-family: var(--aimms-font);
+}
+
+/* a solid strip behind the bar so content does not show through the gap while scrolling */
+.aimms-topbar:before {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    top: 0; left: 0; right: 0;
+    height: calc(var(--aimms-topbar-h) + 2 * var(--aimms-gap));
+    background: var(--aimms-beige);
+}
+
+.aimms-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    color: var(--aimms-text) !important;
+    flex: 0 0 auto;
+}
+
+.aimms-topbar-home {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.aimms-topbar-site {
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.aimms-topbar-site:hover {
+    text-decoration: underline !important;
+    text-decoration-color: var(--aimms-lime) !important;
+    text-underline-offset: 4px;
+}
+
+.aimms-topbar-logo {
+    height: 22px;
+    width: auto;
+    display: block;
+}
+
+.aimms-topbar-icon {
+    display: none;
+    height: 22px;
+    width: auto;
+}
+
+.aimms-topbar-label {
+    font-size: 16px;
+    font-weight: 600;
+    padding-left: 12px;
+    border-left: 1px solid var(--aimms-beige-line);
+    line-height: 22px;
+}
+
+.aimms-topbar-search {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.aimms-topbar-search [role='search'] {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* sites that override searchbox.html may print a title there: not needed in the bar */
+.aimms-topbar-search [role='search'] h3 {
+    display: none;
+}
+
+.aimms-topbar-search input[type='text'] {
+    width: 100%;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px 0 42px;
+    border: none;
+    border-radius: 999px;
+    background: var(--aimms-beige-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center;
+    box-shadow: none;
+    font-family: var(--aimms-font);
+    font-size: 15px;
+    color: var(--aimms-text);
+}
+
+.aimms-topbar-search input[type='text']::placeholder {
+    color: var(--aimms-text-muted);
+}
+
+.aimms-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.aimms-topbar-link,
+.aimms-topbar-link:visited {
+    color: var(--aimms-text) !important;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.aimms-topbar-link:hover {
+    background: var(--aimms-lime);
+    border-radius: 8px;
+}
+
+.aimms-topbar-cta,
+.aimms-topbar-cta:visited {
+    color: var(--aimms-black) !important;
+    background: var(--aimms-lime);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.aimms-topbar-cta:hover {
+    background: var(--aimms-black);
+    color: var(--aimms-white) !important;
+}
+
+.aimms-topbar-menu {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* rtd's own mobile bar is replaced by the top bar */
+.wy-nav-top {
+    display: none !important;
+}
+
+/* --- Panels under the bar --- */
+.wy-nav-side {
+    top: calc(var(--aimms-topbar-h) + 2 * var(--aimms-gap));
+    left: var(--aimms-gap);
+    bottom: var(--aimms-gap);
+    min-height: 0;
+    height: auto;
+    padding-bottom: 0;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.wy-side-scroll {
+    height: 100%;
+    border-radius: 24px;
+}
+
+.wy-nav-content-wrap {
+    margin-left: calc(300px + 2 * var(--aimms-gap));
+    padding-top: calc(var(--aimms-topbar-h) + var(--aimms-gap));
+}
+
+.wy-nav-content {
+    margin: var(--aimms-gap) var(--aimms-gap) var(--aimms-gap) 0;
+    min-height: calc(100vh - var(--aimms-topbar-h) - 3 * var(--aimms-gap));
+    box-sizing: border-box;
+}
+
+/* --- Sidebar: site label instead of the old search box --- */
+.wy-side-nav-search {
+    padding: 24px 20px 12px;
+    margin-bottom: 0;
+}
+
+.aimms-site-label,
+.aimms-site-label:visited {
+    display: block;
+    color: var(--aimms-white) !important;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: left;
+}
+
+.aimms-site-label:hover {
+    text-decoration: underline;
+}
+
+.aimms-mobile-links {
+    display: none;
+}
+
+/* --- Breadcrumbs --- */
+.wy-breadcrumbs {
+    border-bottom: none;
+    margin-bottom: 12px;
+    padding-bottom: 0;
+}
+
+.wy-breadcrumbs li {
+    display: inline;
+}
+
+.aimms-crumb-sep {
+    padding: 0 4px;
+    color: var(--aimms-text-muted);
+}
+
+/* --- Page tools row (moved under the title by aimms.js) --- */
+.aimms-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 13.5px;
+    color: var(--aimms-text-muted);
+    margin: 0 0 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--aimms-beige-line);
+}
+
+.aimms-page-meta-spacer {
+    flex: 1 1 auto;
+}
+
+.aimms-pill-button {
+    font-family: var(--aimms-font);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--aimms-text);
+    background: var(--aimms-beige-light);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 38px;
+    cursor: pointer;
+}
+
+.aimms-pill-button:hover,
+.aimms-pill-button.copied {
+    background: var(--aimms-lime);
+}
+
+a.aimms-outline-button,
+a.aimms-outline-button:visited {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--aimms-text) !important;
+    text-decoration: none;
+    border: 1.5px solid var(--aimms-text);
+    border-radius: 999px;
+    padding: 7px 13px;
+    white-space: nowrap;
+    background: none;
+}
+
+a.aimms-outline-button:hover {
+    background: var(--aimms-lime);
+    border-color: var(--aimms-lime);
+}
+
+/* --- Right column: On this page + Used on this page --- */
+.localtoc {
+    right: 24px;
+    top: calc(var(--aimms-topbar-h) + 3 * var(--aimms-gap) + 120px);
+}
+
+.affix .localtoc {
+    top: calc(var(--aimms-topbar-h) + 3 * var(--aimms-gap) + 24px);
+}
+
+.aimms-used-on-page {
+    margin-top: 24px;
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.aimms-used-on-page[hidden] {
+    display: none;
+}
+
+.aimms-used-on-page-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.aimms-used-on-page ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.aimms-used-on-page li {
+    margin: 0 0 6px;
+}
+
+.localtoc .aimms-used-on-page a,
+.localtoc .aimms-used-on-page a:visited {
+    display: block;
+    color: var(--aimms-white) !important;
+    background: rgba(255, 255, 255, 0.12);
+    border-left: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: var(--aimms-mono);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.localtoc .aimms-used-on-page a:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* --- Phones and small tablets --- */
+@media (max-width: 768px) {
+    :root {
+        --aimms-topbar-h: 60px;
+        --aimms-gap: 8px;
+    }
+
+    .aimms-topbar {
+        gap: 8px;
+        padding: 0 8px 0 16px;
+        border-radius: 18px;
+    }
+
+    .aimms-topbar-label {
+        font-size: 14px;
+        padding-left: 8px;
+    }
+
+    .aimms-topbar-links {
+        display: none;
+    }
+
+    .aimms-topbar-search [role='search'] {
+        max-width: none;
+    }
+
+    .aimms-topbar-search input[type='text'] {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .aimms-topbar-menu {
+        display: block;
+    }
+
+    .aimms-mobile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .aimms-mobile-links a,
+    .aimms-mobile-links a:visited {
+        color: var(--aimms-white) !important;
+        border: 1.5px solid var(--aimms-white);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .aimms-mobile-links a.aimms-mobile-cta {
+        background: var(--aimms-white);
+        color: var(--aimms-black) !important;
+    }
+
+    .wy-nav-side {
+        left: -320px;
+        width: 300px;
+        z-index: 250;
+    }
+
+    .wy-nav-side.shift {
+        left: var(--aimms-gap);
+        width: calc(100% - 2 * var(--aimms-gap));
+        max-width: 360px;
+    }
+
+    .wy-nav-content-wrap,
+    .wy-nav-content-wrap.shift {
+        margin-left: 0;
+        position: static;
+        left: auto;
+        min-width: 0;
+        height: auto;
+        overflow: visible;
+    }
+
+    .wy-nav-content {
+        margin: var(--aimms-gap);
+    }
+}
+
+@media (max-width: 480px) {
+    .aimms-topbar-logo,
+    .aimms-topbar-home .aimms-topbar-label {
+        display: none;
+    }
+
+    .aimms-topbar-icon {
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   sphinx_design components in the brand (cards, dropdowns, tabs)
+   ========================================================================== */
+
+.sd-card {
+    background: var(--aimms-beige-light) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.sd-card.sd-card-hover:hover {
+    transform: translateY(-3px);
+    background: var(--aimms-lime) !important;
+    border-color: transparent !important;
+}
+
+.rst-content .sd-shadow-sm,
+.rst-content .sd-shadow-md,
+.rst-content .sd-shadow-lg,
+.rst-content .sd-card {
+    box-shadow: none !important;
+}
+
+.rst-content .sd-card img.sd-card-img-top,
+.sd-card-img-top {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    padding: 24px 24px 0;
+    width: auto !important;
+    max-height: 72px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* animated previews (GIF) are content, not icons: show them full width */
+.rst-content .sd-card img.sd-card-img-top[src$=".gif"],
+.sd-card-img-top[src$=".gif"] {
+    padding: 0;
+    width: 100% !important;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 22px 22px 0 0;
+}
+
+.sd-card-body {
+    padding: 18px 24px 24px !important;
+}
+
+.sd-card-title {
+    font-family: var(--aimms-font);
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.2;
+    color: var(--aimms-text);
+    margin-bottom: 8px !important;
+}
+
+.sd-card-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--aimms-text);
+}
+
+.sd-card-header,
+.sd-card-footer {
+    background: transparent !important;
+    border-color: var(--aimms-beige-line) !important;
+}
+
+/* the external-link marker rtd adds to a card's stretched link */
+.sd-card a.sd-stretched-link:after,
+.sd-card .sd-stretched-link.external:after {
+    content: '' !important;
+}
+
+/* dropdowns */
+details.sd-dropdown {
+    border: 1px solid var(--aimms-beige-line) !important;
+    border-radius: var(--aimms-radius-card) !important;
+    box-shadow: none !important;
+    background: var(--aimms-white);
+    overflow: hidden;
+}
+
+details.sd-dropdown summary.sd-summary-title {
+    font-family: var(--aimms-font);
+    font-weight: 700 !important;
+    font-size: 16px;
+    color: var(--aimms-text) !important;
+    background: var(--aimms-white) !important;
+    border: none !important;
+    padding: 14px 20px !important;
+}
+
+details.sd-dropdown[open] summary.sd-summary-title {
+    border-bottom: 1px solid var(--aimms-beige-line) !important;
+}
+
+details.sd-dropdown .sd-summary-content {
+    padding: 14px 20px !important;
+}
+
+details.sd-dropdown .sd-summary-up,
+details.sd-dropdown .sd-summary-down,
+details.sd-dropdown .sd-octicon {
+    color: var(--aimms-text);
+}
+
+/* tabs */
+.sd-tab-set {
+    border-bottom: none;
+}
+
+.sd-tab-set > label {
+    font-family: var(--aimms-font);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--aimms-text-muted) !important;
+    border-bottom: 3px solid transparent !important;
+    padding: 10px 14px !important;
+}
+
+.sd-tab-set > input:checked + label {
+    font-weight: 700;
+    color: var(--aimms-text) !important;
+    border-bottom-color: var(--aimms-lime) !important;
+}
+
+.sd-tab-set > label:hover {
+    color: var(--aimms-text) !important;
+    border-bottom-color: var(--aimms-beige-line) !important;
+}
+
+.sd-tab-content {
+    box-shadow: 0 -1px var(--aimms-beige-line) !important;
+    padding-top: 16px !important;
+}
+
+/* sphinx_design buttons */
+.sd-btn {
+    font-family: var(--aimms-font);
+    font-weight: 700;
+    border-radius: 999px !important;
+}
+
+.sd-btn-primary,
+.sd-btn-primary:visited {
+    background: var(--aimms-black) !important;
+    border-color: var(--aimms-black) !important;
+    color: var(--aimms-white) !important;
+}
+
+.sd-btn-primary:hover {
+    background: var(--aimms-lime) !important;
+    border-color: var(--aimms-lime) !important;
+    color: var(--aimms-black) !important;
+}
+
+/* ==========================================================================
+   Calm reading: brand colours as accents, not as large surfaces.
+   Documentation is read for a long time, so the reading area stays quiet.
+   ========================================================================== */
+
+/* Raleway's default figures are old-style ("2o26"); docs need lining figures */
+body,
+.rst-content,
+.wy-menu-vertical,
+.aimms-topbar {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+}
+
+.rst-content p,
+.rst-content li,
+.rst-content dd {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.rst-content h1 { font-size: 36px; line-height: 1.12; }
+.rst-content h2 { font-size: 26px; margin-top: 44px; }
+.rst-content h3 { font-size: 20px; }
+
+/* links: a thinner lime underline */
+.rst-content a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* --- Sidebar: light beige panel, black text --- */
+.wy-nav-side,
+.wy-side-scroll,
+.wy-side-nav-search {
+    background: var(--aimms-beige-light) !important;
+}
+
+.aimms-site-label,
+.aimms-site-label:visited {
+    color: var(--aimms-text) !important;
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    color: var(--aimms-text-muted);
+    opacity: 1;
+}
+
+.wy-menu-vertical a,
+.wy-menu-vertical a:visited,
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.toctree-l1 > a,
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a,
+.wy-menu-vertical li.toctree-l5 a {
+    color: var(--aimms-text) !important;
+}
+
+.wy-menu-vertical li.toctree-l1 > a {
+    font-weight: 600;
+}
+
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a {
+    font-weight: 400;
+}
+
+.wy-menu-vertical a:hover,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.toctree-l2.current > a:hover,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a:hover {
+    background: var(--aimms-white) !important;
+    color: var(--aimms-text) !important;
+}
+
+/* the page you are on: white pill, bold, a lime marker */
+.wy-menu-vertical li.current > a.current,
+.wy-menu-vertical a.current,
+.wy-menu-vertical a.current:hover {
+    background: var(--aimms-white) !important;
+    color: var(--aimms-text) !important;
+    font-weight: 700;
+    box-shadow: inset 4px 0 0 var(--aimms-lime);
+}
+
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li.on a button.toctree-expand,
+.wy-menu-vertical a:hover button.toctree-expand {
+    color: var(--aimms-text-muted);
+}
+
+@media (max-width: 768px) {
+    .aimms-mobile-links a,
+    .aimms-mobile-links a:visited {
+        color: var(--aimms-text) !important;
+        border-color: var(--aimms-text);
+    }
+
+    .aimms-mobile-links a.aimms-mobile-cta {
+        background: var(--aimms-lime);
+        border-color: var(--aimms-lime);
+        color: var(--aimms-black) !important;
+    }
+}
+
+/* --- Admonitions: quiet panel, a small brand block marks the kind --- */
+.rst-content .admonition-title,
+.rst-content .note .admonition-title,
+.rst-content .important .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .admonition .admonition-title,
+.rst-content .tip .admonition-title,
+.rst-content .hint .admonition-title,
+.rst-content .warning .admonition-title,
+.rst-content .caution .admonition-title,
+.rst-content .attention .admonition-title,
+.rst-content .danger .admonition-title,
+.rst-content .error .admonition-title {
+    background: transparent;
+    color: var(--aimms-text);
+    margin: 0 0 6px;
+    padding: 16px 0 0;
+    font-size: 15px;
+}
+
+.rst-content .admonition-title:before {
+    content: '' !important;
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 10px;
+    border-radius: 3px;
+    vertical-align: 0;
+    background: var(--aimms-blue);
+}
+
+.rst-content .tip .admonition-title:before,
+.rst-content .hint .admonition-title:before {
+    background: var(--aimms-lime);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.rst-content .warning .admonition-title:before,
+.rst-content .caution .admonition-title:before,
+.rst-content .attention .admonition-title:before,
+.rst-content .danger .admonition-title:before,
+.rst-content .error .admonition-title:before {
+    background: var(--aimms-black);
+}
+
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .important,
+.rst-content .seealso,
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    padding: 0 20px 4px;
+}
+
+/* warnings get a little more weight than notes */
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    box-shadow: inset 4px 0 0 var(--aimms-black);
+}
+
+/* --- Used on this page: quiet card --- */
+.aimms-used-on-page {
+    background: var(--aimms-beige-light);
+    color: var(--aimms-text);
+}
+
+.localtoc .aimms-used-on-page a,
+.localtoc .aimms-used-on-page a:visited {
+    color: var(--aimms-text) !important;
+    background: var(--aimms-white);
+}
+
+.localtoc .aimms-used-on-page a:hover {
+    background: var(--aimms-lime);
+}
+
+/* API signatures: a black marker instead of the blue one */
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
+.rst-content dl.aimms > dt {
+    border-left-color: var(--aimms-text) !important;
+}
+
+/* ==========================================================================
+   Admonitions (B7): the whole panel carries the colour of its kind.
+   blue = note / important / see also, lime = tip / hint,
+   black = warning / caution / attention / danger / error.
+   ========================================================================== */
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .important,
+.rst-content .seealso,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    background: var(--aimms-blue) !important;
+    color: var(--aimms-white);
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 22px 6px !important;
+}
+
+.rst-content .admonition .admonition-title {
+    color: inherit !important;
+    background: transparent !important;
+    padding: 18px 0 0 !important;
+}
+
+.rst-content .admonition-title:before {
+    display: none !important;
+}
+
+.rst-content .admonition p,
+.rst-content .admonition li,
+.rst-content .admonition dd,
+.rst-content .admonition strong {
+    color: inherit !important;
+}
+
+/* links: never lime on blue, so white on blue, black on lime, lime on black */
+.rst-content .admonition a,
+.rst-content .admonition a:visited {
+    color: inherit !important;
+    text-decoration-color: currentColor !important;
+}
+
+.rst-content .admonition a:hover {
+    opacity: 0.8;
+}
+
+.rst-content .admonition code.literal,
+.rst-content .admonition code.xref {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: transparent !important;
+    color: inherit !important;
+}
+
+.rst-content .admonition div[class^="highlight"] {
+    border: none;
+}
+
+/* tip / hint: lime */
+.rst-content .tip,
+.rst-content .hint {
+    background: var(--aimms-lime) !important;
+    color: var(--aimms-text);
+}
+
+.rst-content .tip code.literal,
+.rst-content .hint code.literal {
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* warnings: black, links in lime */
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    background: var(--aimms-black) !important;
+    color: var(--aimms-white);
+}
+
+.rst-content .warning a,
+.rst-content .caution a,
+.rst-content .attention a,
+.rst-content .danger a,
+.rst-content .error a {
+    text-decoration-color: var(--aimms-lime) !important;
+}
+
+/* ==========================================================================
+   Cards with an animated preview (C9): the GIF sits in a coloured frame
+   that cycles blue, lime, black across the grid. Body stays light beige.
+   Icon cards keep their own style.
+   ========================================================================== */
+.rst-content .sd-card:has(img.sd-card-img-top[src$=".gif"]) {
+    overflow: hidden;
+}
+
+.rst-content .sd-card img.sd-card-img-top[src$=".gif"] {
+    box-sizing: border-box;
+    padding: 18px 18px 0 !important;
+    background: var(--aimms-blue) !important;
+    border-radius: 22px 22px 0 0;
+    object-fit: cover;
+}
+
+.rst-content .sd-col:nth-child(3n+2) img.sd-card-img-top[src$=".gif"] {
+    background: var(--aimms-lime) !important;
+}
+
+.rst-content .sd-col:nth-child(3n) img.sd-card-img-top[src$=".gif"] {
+    background: var(--aimms-black) !important;
+}
+
+.rst-content .sd-card:has(img.sd-card-img-top[src$=".gif"]):hover {
+    background: var(--aimms-beige) !important;
+}
+
+/* ==========================================================================
+   Article look (v10): black top bar, blue page header, blue accents.
+   The menu stays light beige.
+   ========================================================================== */
+
+/* --- Top bar: black, full width --- */
+.aimms-topbar:before {
+    background: var(--aimms-black);
+}
+
+.aimms-topbar {
+    background: transparent;
+}
+
+.aimms-topbar-label {
+    color: var(--aimms-white) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.aimms-topbar-search input[type='text'] {
+    background-color: var(--aimms-white);
+}
+
+.aimms-topbar-link,
+.aimms-topbar-link:visited,
+.aimms-topbar-menu {
+    color: var(--aimms-white) !important;
+    border-color: var(--aimms-white) !important;
+}
+
+/* lime on black is fine: the support button keeps its lime */
+
+/* --- Page header: blue band at the top of the reading panel --- */
+.wy-nav-content {
+    overflow: hidden;
+}
+
+.aimms-page-header {
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+    margin: -28px -48px 36px;
+    padding: 30px 48px 30px;
+}
+
+.aimms-page-header .wy-breadcrumbs {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+}
+
+.aimms-page-header .wy-breadcrumbs li,
+.aimms-page-header .wy-breadcrumbs a,
+.aimms-page-header .wy-breadcrumbs a:visited,
+.aimms-page-header .aimms-crumb-sep {
+    color: rgba(255, 255, 255, 0.78) !important;
+    text-decoration: none;
+}
+
+.aimms-page-header .wy-breadcrumbs a:hover {
+    color: var(--aimms-white) !important;
+    text-decoration: underline;
+}
+
+.aimms-page-header .wy-breadcrumbs li[aria-current] {
+    color: var(--aimms-white) !important;
+}
+
+.rst-content .aimms-page-header h1 {
+    color: var(--aimms-white);
+    margin: 0 0 20px;
+    max-width: 920px;
+}
+
+/* the paragraph mark is a white bar on blue: show it only on hover */
+.rst-content .aimms-page-header h1 .headerlink {
+    color: var(--aimms-white) !important;
+    visibility: hidden;
+}
+
+.rst-content .aimms-page-header h1:hover .headerlink {
+    visibility: visible;
+}
+
+.aimms-page-header .aimms-page-meta {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    justify-content: flex-start;
+}
+
+.aimms-page-header .aimms-page-meta-spacer {
+    display: none;
+}
+
+.aimms-page-header .aimms-pill-button {
+    background: var(--aimms-white);
+    color: var(--aimms-text);
+}
+
+.aimms-page-header .aimms-pill-button:hover,
+.aimms-page-header .aimms-pill-button.copied {
+    background: var(--aimms-beige-light);
+}
+
+.aimms-page-header .aimms-outline-button,
+.aimms-page-header .aimms-outline-button:visited {
+    color: var(--aimms-white) !important;
+    border-color: var(--aimms-white) !important;
+    background: transparent;
+}
+
+.aimms-page-header .aimms-outline-button:hover {
+    background: var(--aimms-white);
+    color: var(--aimms-text) !important;
+}
+
+/* right column follows the header height (set by aimms.js) */
+.aimms-has-page-header .localtoc {
+    top: var(--aimms-localtoc-top, calc(var(--aimms-topbar-h) + 3 * var(--aimms-gap) + 240px));
+}
+
+/* --- Blue accents in the text --- */
+.rst-content .section > h2:before,
+.rst-content section > h2:before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--aimms-blue);
+    margin-right: 14px;
+    vertical-align: 3px;
+}
+
+.localtoc ul > li > a.active {
+    border-left-color: var(--aimms-blue);
+}
+
+@media (max-width: 768px) {
+    .aimms-has-page-header .wy-nav-content {
+        padding: 20px 18px;
+    }
+
+    .aimms-page-header {
+        margin: -20px -18px 28px;
+        padding: 22px 18px 24px;
+    }
+
+    .rst-content .aimms-page-header h1 {
+        font-size: 28px;
+    }
+}
+
+/* --- Page header: one-liner and facts (from the page's meta description and its badges) --- */
+.rst-content .aimms-page-header h1 {
+    margin-bottom: 12px;
+}
+
+.aimms-page-lede {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    max-width: 760px;
+    margin: 0 0 20px !important;
+}
+
+.aimms-page-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+.aimms-fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--aimms-white);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.aimms-fact-label {
+    font-weight: 700;
+}
+
+/* the download is the main action; the other buttons step back to outlines */
+.aimms-page-header .aimms-badge-link .fa {
+    margin-right: 4px;
+}
+
+.aimms-page-header .aimms-badge-primary,
+.aimms-page-header .aimms-badge-primary:visited {
+    background: var(--aimms-white) !important;
+    color: var(--aimms-text) !important;
+    border-color: var(--aimms-white) !important;
+}
+
+.aimms-page-header .aimms-has-downloads .aimms-pill-button {
+    background: transparent;
+    color: var(--aimms-white);
+    border: 1.5px solid var(--aimms-white);
+    padding: 7px 13px;
+    min-height: 0;
+}
+
+.aimms-page-header .aimms-has-downloads .aimms-pill-button:hover {
+    background: var(--aimms-white);
+    color: var(--aimms-text);
+}
+
+@media (max-width: 768px) {
+    .aimms-page-lede {
+        font-size: 16px !important;
+    }
+}
+
+/* ==========================================================================
+   Fixes after review
+   ========================================================================== */
+
+/* the blue header never touches the black bar: a beige gap between them */
+.wy-nav-content-wrap {
+    padding-top: calc(var(--aimms-topbar-h) + 2 * var(--aimms-gap));
+}
+
+.wy-nav-side {
+    top: calc(var(--aimms-topbar-h) + 3 * var(--aimms-gap));
+}
+
+/* secondary page tools: quiet text links with an icon, after the main actions */
+.aimms-page-header .aimms-page-meta .aimms-pill-button,
+.aimms-page-header .aimms-has-downloads .aimms-pill-button,
+.aimms-page-header .aimms-page-meta a.aimms-outline-button:not(.aimms-badge-link),
+.aimms-page-header .aimms-page-meta a.aimms-outline-button:not(.aimms-badge-link):visited {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 600;
+    padding: 6px 4px !important;
+    min-height: 0;
+}
+
+.aimms-page-header .aimms-page-meta .aimms-pill-button:hover,
+.aimms-page-header .aimms-page-meta .aimms-pill-button.copied,
+.aimms-page-header .aimms-page-meta a.aimms-outline-button:not(.aimms-badge-link):hover {
+    background: transparent !important;
+    color: var(--aimms-white) !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.aimms-page-header .aimms-copy-markdown:before,
+.aimms-page-header .aimms-page-meta a.aimms-outline-button:not(.aimms-badge-link):before {
+    font-family: FontAwesome;
+    font-weight: normal;
+    margin-right: 7px;
+}
+
+.aimms-page-header .aimms-copy-markdown:before {
+    content: "\f0c5";
+}
+
+.aimms-page-header .aimms-page-meta a.aimms-outline-button:not(.aimms-badge-link):before {
+    content: "\f040";
+}
+
+/* quiet links sit on the right, the main buttons on the left */
+.aimms-page-header .aimms-page-meta-spacer {
+    display: block;
+    flex: 1 1 auto;
+}
+
+/* admonitions: room under the last line */
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .important,
+.rst-content .seealso,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .attention,
+.rst-content .danger,
+.rst-content .error {
+    padding-bottom: 18px !important;
+}
+
+.rst-content .admonition > :last-child,
+.rst-content .admonition > :last-child > li:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* API signatures: lime block */
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
+.rst-content dl.aimms > dt {
+    background: var(--aimms-lime) !important;
+    border-left: none !important;
+    border-radius: var(--aimms-radius-small) !important;
+    padding: 10px 14px !important;
+}
+
+.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
+.rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt em,
+.rst-content dl.aimms > dt .sig-param,
+.rst-content dl.aimms > dt .sig-paren,
+.rst-content dl.aimms > dt .optional,
+.rst-content dl.aimms > dt em.property {
+    color: rgba(11, 11, 12, 0.72) !important;
+}
+
+/* keep the beige gap under the black bar while the page scrolls */
+.aimms-topbar:before {
+    height: calc(var(--aimms-topbar-h) + 3 * var(--aimms-gap));
+    background: linear-gradient(to bottom,
+        var(--aimms-black) 0,
+        var(--aimms-black) calc(var(--aimms-topbar-h) + 2 * var(--aimms-gap)),
+        var(--aimms-beige) calc(var(--aimms-topbar-h) + 2 * var(--aimms-gap)));
+}
+
+/* --- Home pages: taller header with the aimms icon --- */
+.aimms-page-header-home {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 300px;
+    box-sizing: border-box;
+}
+
+.rst-content .aimms-page-header-home h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    margin: 0;
+}
+
+img.aimms-page-header-mark {
+    position: absolute;
+    right: 64px;
+    top: 50%;
+    height: 132px !important;
+    max-width: none !important;
+    width: auto !important;
+    transform: translateY(-50%);
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .aimms-page-header-home {
+        min-height: 0;
+        padding-right: 18px;
+    }
+
+    .rst-content .aimms-page-header-home h1 {
+        font-size: 34px;
+    }
+
+    img.aimms-page-header-mark {
+        position: static;
+        transform: none;
+        height: 56px !important;
+        align-self: flex-start;
+        margin-top: 18px;
+    }
+}
+
+.aimms-page-header-home .aimms-page-lede {
+    margin: 14px 0 0 !important;
+}
+
+/* card grids: one column on phones, two on small tablets, whatever the source asks for */
+@media (max-width: 600px) {
+    .rst-content .sd-row > .sd-col {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .rst-content .sd-row > .sd-col {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+}
+
+/* ==========================================================================
+   Home page (master_doc): blue header with search and white building blocks,
+   entry paths, topic tiles, recently added, help band.
+   Use the classes from the rst with sphinx-design (see README).
+   ========================================================================== */
+.aimms-page-header-home {
+    overflow: hidden;
+    min-height: 460px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+    padding-right: 460px;
+    justify-content: center;
+}
+
+.aimms-page-header-home img.aimms-page-header-mark {
+    display: none;
+}
+
+.rst-content .aimms-page-header-home h1 {
+    font-size: 56px;
+}
+
+.aimms-page-header-home .aimms-page-lede {
+    margin: 14px 0 0 !important;
+}
+
+/* building blocks bleed off the top and right edge, like windows in the panel */
+.aimms-home-blocks {
+    position: absolute;
+    right: -60px;
+    top: -70px;
+    width: 480px;
+    height: 480px;
+    fill: var(--aimms-white);
+    pointer-events: none;
+}
+
+.aimms-home-search {
+    display: flex;
+    gap: 8px;
+    max-width: 560px;
+    margin: 26px 0 14px;
+}
+
+.aimms-home-search input[type='text'] {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 52px;
+    box-sizing: border-box;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 0 22px !important;
+    font-family: var(--aimms-font) !important;
+    font-size: 16px !important;
+    color: var(--aimms-text) !important;
+    background: var(--aimms-white) !important;
+    box-shadow: none !important;
+}
+
+.aimms-home-search button {
+    height: 52px;
+    border: none;
+    border-radius: 999px;
+    padding: 0 24px;
+    background: var(--aimms-black);
+    color: var(--aimms-white) !important;
+    font-family: var(--aimms-font);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aimms-home-search button:hover {
+    background: var(--aimms-white);
+    color: var(--aimms-text) !important;
+}
+
+.aimms-home-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 600px;
+    font-size: 13px;
+}
+
+.aimms-home-suggestions span {
+    color: rgba(255, 255, 255, 0.75) !important;
+    margin-right: 4px;
+}
+
+.rst-content .aimms-home-suggestions a,
+.rst-content .aimms-home-suggestions a:visited {
+    color: var(--aimms-white) !important;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-weight: 600;
+}
+
+.rst-content .aimms-home-suggestions a:hover {
+    background: var(--aimms-white);
+    color: var(--aimms-text) !important;
+}
+
+/* --- entry paths: three big cards, lime / light beige / black --- */
+.rst-content .aimms-home-paths .sd-card.aimms-path {
+    min-height: 150px;
+    border-radius: 22px;
+}
+
+.rst-content .aimms-home-paths .sd-card.aimms-path .sd-card-title {
+    font-size: 24px !important;
+}
+
+.rst-content .sd-card.aimms-path-lime { background: var(--aimms-lime) !important; }
+.rst-content .sd-card.aimms-path-beige { background: var(--aimms-beige-light) !important; }
+.rst-content .sd-card.aimms-path-black { background: var(--aimms-black) !important; }
+
+.rst-content .sd-card.aimms-path-black .sd-card-title,
+.rst-content .sd-card.aimms-path-black .sd-card-text,
+.rst-content .sd-card.aimms-path-black p {
+    color: var(--aimms-white) !important;
+}
+
+.rst-content .sd-card.aimms-path:hover {
+    transform: translateY(-3px);
+}
+
+.rst-content .sd-card.aimms-path-lime:hover { background: var(--aimms-lime) !important; }
+.rst-content .sd-card.aimms-path-beige:hover { background: var(--aimms-beige) !important; }
+.rst-content .sd-card.aimms-path-black:hover { background: var(--aimms-black) !important; }
+
+/* --- topic tiles: compact, title on the left, a short note on the right --- */
+.rst-content .aimms-home-topics .sd-card {
+    border-radius: 14px;
+}
+
+.rst-content .aimms-home-topics .sd-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px !important;
+}
+
+.rst-content .aimms-home-topics .sd-card-title {
+    font-size: 16px !important;
+    margin: 0 !important;
+}
+
+.rst-content .aimms-home-topics .sd-card-text,
+.rst-content .aimms-home-topics .sd-card-body > p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: var(--aimms-text-muted);
+    white-space: nowrap;
+}
+
+/* --- recently added: two columns of title + one-liner --- */
+.rst-content .aimms-home-recent ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    list-style: none;
+    margin: 0 0 12px !important;
+    padding: 0;
+}
+
+.rst-content .aimms-home-recent ul li {
+    list-style: none;
+    margin: 0 !important;
+    padding: 16px 0;
+    border-top: 1px solid var(--aimms-beige);
+}
+
+.rst-content .aimms-home-recent ul li a {
+    display: block;
+    font-weight: 700;
+    color: var(--aimms-text) !important;
+    text-decoration-color: transparent;
+}
+
+.rst-content .aimms-home-recent ul li a:hover {
+    text-decoration-color: var(--aimms-lime);
+}
+
+.aimms-home-recent-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--aimms-text-muted);
+}
+
+/* --- help band at the end of the home page --- */
+.aimms-help-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 24px;
+    margin: 56px 0 8px;
+    padding: 28px 32px;
+    border-radius: 22px;
+    background: var(--aimms-lime);
+}
+
+.rst-content .aimms-help-band h2 {
+    margin: 0 0 4px !important;
+    font-size: 22px;
+}
+
+.rst-content .aimms-help-band h2:before {
+    display: none !important;
+}
+
+.rst-content .aimms-help-band p {
+    margin: 0 !important;
+}
+
+.aimms-help-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rst-content .aimms-help-band-actions a,
+.rst-content .aimms-help-band-actions a:visited {
+    border: 1.5px solid var(--aimms-black);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 700;
+    color: var(--aimms-text) !important;
+    text-decoration: none;
+}
+
+.rst-content .aimms-help-band-actions a.aimms-help-band-primary,
+.rst-content .aimms-help-band-actions a:hover {
+    background: var(--aimms-black);
+    color: var(--aimms-white) !important;
+}
+
+@media (max-width: 1100px) {
+    .aimms-page-header-home {
+        padding-right: 48px;
+        padding-bottom: 240px;
+    }
+
+    .aimms-home-blocks {
+        top: auto;
+        bottom: -120px;
+        right: -80px;
+        width: 330px;
+        height: 330px;
+    }
+}
+
+@media (max-width: 768px) {
+    .aimms-page-header-home {
+        min-height: 0;
+        padding: 24px 18px 220px;
+    }
+
+    .rst-content .aimms-page-header-home h1 {
+        font-size: 36px;
+    }
+
+    .aimms-home-blocks {
+        bottom: -110px;
+        right: -90px;
+        width: 300px;
+        height: 300px;
+    }
+
+    .aimms-home-search button,
+    .aimms-home-suggestions span {
+        display: none;
+    }
+
+    .rst-content .aimms-home-recent ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rst-content .aimms-home-paths {
+    margin-bottom: 40px !important;
+}
+
+/* no previous / next buttons on a home page */
+.aimms-is-home .rst-footer-buttons {
+    display: none;
+}
+
+.rst-content .aimms-home-recent ul li p {
+    margin: 0 !important;
+}
+
+/* --- More in <section>: the pages next to this one, under On this page --- */
+.aimms-more-in {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--aimms-beige-light);
+}
+
+.aimms-more-in-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--aimms-text);
+}
+
+.localtoc .aimms-more-in-title a,
+.localtoc .aimms-more-in-title a:visited {
+    color: var(--aimms-text) !important;
+    text-decoration: underline;
+    text-decoration-color: var(--aimms-lime);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    border: none !important;
+    padding: 0 !important;
+    display: inline !important;
+}
+
+.localtoc .aimms-more-in ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+}
+
+.localtoc .aimms-more-in li {
+    margin: 0;
+}
+
+.localtoc .aimms-more-in li a,
+.localtoc .aimms-more-in li a:visited {
+    display: block;
+    padding: 7px 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--aimms-beige) !important;
+    color: var(--aimms-text) !important;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.localtoc .aimms-more-in li:first-child a {
+    border-top: none !important;
+}
+
+.localtoc .aimms-more-in li a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--aimms-lime);
+    text-decoration-thickness: 2px;
+}
+
+/* help band at the end of articles: a little less space than on the home page */
+.aimms-has-page-header:not(.aimms-is-home) .aimms-help-band {
+    margin-top: 48px;
+}
+
+/* right column: moved by aimms.js while scrolling (stickyLocalToc); scrolls inside itself when taller than the screen */
+.localtoc {
+    max-height: calc(100vh - var(--aimms-topbar-h) - 3 * var(--aimms-gap) - 24px);
+    overflow-y: auto;
+    will-change: transform;
+}
+
+.affix {
+    display: none !important;
+}
+
+/* the text column makes room for the right column from the first paint, not after aimms.js runs */
+@media (min-width: 1301px) {
+    .rst-content:has(.localtoc:not(.aimms-toc-empty)) .document {
+        width: 65%;
+    }
+}
+
+/* --- Right column cards: Downloads (black) and Related pages (beige) --- */
+.aimms-side-card {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--aimms-beige-light);
+    color: var(--aimms-text);
+}
+
+.aimms-side-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.localtoc .aimms-side-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+}
+
+.localtoc .aimms-side-card li {
+    margin: 0;
+}
+
+.localtoc .aimms-side-card li a,
+.localtoc .aimms-side-card li a:visited {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0 !important;
+    border: none !important;
+    border-top: 1px solid var(--aimms-beige) !important;
+    color: var(--aimms-text) !important;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.localtoc .aimms-side-card li:first-child a {
+    border-top: none !important;
+}
+
+.localtoc .aimms-side-card li a:hover .aimms-side-card-label {
+    text-decoration: underline;
+    text-decoration-color: var(--aimms-lime);
+    text-decoration-thickness: 2px;
+}
+
+.aimms-side-card-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.aimms-side-card .fa {
+    flex: 0 0 auto;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.aimms-side-card-meta {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--aimms-beige);
+}
+
+/* Downloads: the one black card, so files stand out */
+.aimms-downloads {
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+.localtoc .aimms-downloads li a,
+.localtoc .aimms-downloads li a:visited {
+    color: var(--aimms-white) !important;
+    border-top-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.aimms-downloads .fa {
+    color: var(--aimms-lime);
+    opacity: 1;
+}
+
+.aimms-downloads .aimms-side-card-meta {
+    background: var(--aimms-lime);
+    color: var(--aimms-black);
+}
+
+/* topic tiles with a one-liner: title on top, the line under it */
+.rst-content .aimms-home-topics .sd-card-body:has(.sd-card-text) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.rst-content .aimms-home-topics .sd-card-body:has(.sd-card-text) .sd-card-text {
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.rst-content .aimms-home-topics .sd-card {
+    height: 100%;
+}
+
+/* --- Section icon: a small white tile next to the page title --- */
+.rst-content .aimms-page-header h1:has(.aimms-title-icon) {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.aimms-title-icon {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--aimms-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.rst-content .aimms-title-icon img {
+    width: 46px !important;
+    height: 46px !important;
+    max-width: none !important;
+    object-fit: contain;
+    margin: 0 !important;
+}
+
+/* --- Topic tiles with an icon: icon on the left, title and line next to it --- */
+.rst-content .aimms-home-topics .sd-card-body:has(.aimms-card-icon) {
+    display: grid !important;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+}
+
+.rst-content .aimms-home-topics .sd-card-body:has(.aimms-card-icon) .sd-card-title {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+}
+
+.rst-content .aimms-home-topics .sd-card-body:has(.aimms-card-icon) .sd-card-text,
+.rst-content .aimms-home-topics .sd-card-body:has(.aimms-card-icon) > p {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.rst-content .aimms-home-topics .sd-card-body:has(.aimms-card-icon):not(:has(.sd-card-text)) .sd-card-title {
+    grid-row: 1 / 3;
+    align-self: center;
+}
+
+.rst-content img.aimms-card-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 44px !important;
+    height: 44px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: var(--aimms-white);
+    object-fit: contain;
+    overflow: hidden;
+}
+
+/* --- Section icons (sphinx_aimms_theme/icons): black and lime on light, white on spark blue --- */
+.aimms-icon .p { fill: var(--aimms-text); }
+.aimms-icon .a { fill: var(--aimms-lime); }
+.aimms-icon .ps { stroke: var(--aimms-text); fill: none; }
+.aimms-icon .as { stroke: var(--aimms-lime); fill: none; }
+
+.aimms-page-header .aimms-icon .p,
+.aimms-page-header .aimms-icon .a { fill: var(--aimms-white); }
+.aimms-page-header .aimms-icon .ps,
+.aimms-page-header .aimms-icon .as { stroke: var(--aimms-white); }
+
+/* in the header: no tile, the icon sits on the blue */
+.aimms-title-icon.aimms-title-icon-svg {
+    background: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 0;
+}
+
+.aimms-title-icon-svg svg {
+    width: 52px;
+    height: 52px;
+}
+
+/* on the home page topic cards */
+.rst-content svg.aimms-card-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 38px;
+    height: 38px;
+    align-self: center;
+}
+
+/* --- Home header: the blocks are clipped by their wrapper, the header itself does not
+       clip, so the Algolia dropdown of the home search can open below the header --- */
+.aimms-page-header-home {
+    overflow: visible;
+    z-index: 3;
+}
+
+.aimms-home-blocks-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* --- Search results (Algolia, aimms.js): one dropdown for the top bar and the home search --- */
+.aimms-search-form {
+    position: relative;
+}
+
+.aimms-search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 1000;
+    width: max(100%, 520px);
+    max-width: min(640px, calc(100vw - 32px));
+    max-height: 70vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px;
+    background: var(--aimms-white);
+    color: var(--aimms-text);
+    border-radius: 16px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+    text-align: left;
+    font-family: var(--aimms-font);
+}
+
+.aimms-search-results[hidden] {
+    display: none;
+}
+
+.aimms-search-top {
+    right: 0;
+    left: auto;
+}
+
+.aimms-search-group {
+    margin: 10px 10px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aimms-text);
+}
+
+.aimms-search-group:first-child {
+    margin-top: 4px;
+}
+
+a.aimms-search-hit,
+a.aimms-search-hit:visited {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 10px;
+    color: var(--aimms-text) !important;
+    text-decoration: none !important;
+}
+
+a.aimms-search-hit:hover,
+a.aimms-search-hit.active {
+    background: var(--aimms-beige-light);
+}
+
+.aimms-search-page {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.aimms-search-section {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.aimms-search-snippet {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--aimms-text-muted, #555);
+}
+
+.aimms-search-results mark {
+    font-style: normal;
+    font-weight: inherit;
+    background: var(--aimms-lime);
+    color: var(--aimms-black);
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+.aimms-search-empty {
+    padding: 12px 10px;
+    font-size: 14px;
+}
+
+a.aimms-search-all,
+a.aimms-search-all:visited {
+    display: block;
+    margin-top: 6px;
+    padding: 10px 10px 4px;
+    border-top: 1px solid var(--aimms-beige);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aimms-text) !important;
+}
+
+/* --- Topic cards turn lime on hover: then the whole icon is black --- */
+.rst-content .sd-card.sd-card-hover:hover .aimms-icon .a { fill: var(--aimms-text); }
+.rst-content .sd-card.sd-card-hover:hover .aimms-icon .as { stroke: var(--aimms-text); }
+
+/* --- Contact support dialog --- */
+.aimms-support-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.aimms-support {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 2001;
+    transform: translate(-50%, -50%);
+    width: min(680px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    overflow: auto;
+    background: var(--aimms-white);
+    color: var(--aimms-text);
+    border-radius: 24px;
+    font-family: var(--aimms-font);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+}
+
+.aimms-support[hidden],
+.aimms-support-scrim[hidden] {
+    display: none;
+}
+
+.aimms-support-open,
+.aimms-support-open body {
+    overflow: hidden;
+}
+
+.aimms-support-head {
+    background: var(--aimms-blue);
+    color: var(--aimms-white);
+    padding: 26px 30px;
+}
+
+.aimms-support-head h2 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--aimms-white);
+}
+
+.aimms-support-head p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.aimms-support-close {
+    float: right;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--aimms-white);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.aimms-support-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.aimms-support-body {
+    padding: 22px 30px 28px;
+}
+
+.aimms-support-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 2px dotted var(--aimms-beige);
+}
+
+.aimms-support-step:first-child {
+    border-top: none;
+    padding-top: 4px;
+}
+
+.aimms-support-n {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--aimms-lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.aimms-support-step b {
+    display: block;
+    margin: 2px 0 4px;
+    font-size: 17px;
+}
+
+.aimms-support-step p,
+.aimms-support-step ul {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #5d5953;
+}
+
+.aimms-support-step ul {
+    margin-top: 6px;
+    padding-left: 18px;
+}
+
+.aimms-support-step ul li {
+    list-style: disc;
+}
+
+.aimms-support-mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.aimms-support-mail code {
+    font-family: var(--aimms-font);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--aimms-text);
+    background: var(--aimms-beige-light);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.aimms-support-copy,
+a.aimms-support-write,
+a.aimms-support-write:visited {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: var(--aimms-font);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.aimms-support-copy {
+    background: var(--aimms-black);
+    color: var(--aimms-white);
+}
+
+a.aimms-support-write,
+a.aimms-support-write:visited {
+    background: transparent;
+    color: var(--aimms-text) !important;
+    box-shadow: inset 0 0 0 1.5px var(--aimms-text);
+}
+
+a.aimms-support-write:hover {
+    background: var(--aimms-text);
+    color: var(--aimms-white) !important;
+}
+
+/* --- What's new on a home page (aimms-latest): the newest release of each release notes page --- */
+.rst-content .aimms-home-latest {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.rst-content .aimms-home-latest-item {
+    background: var(--aimms-beige-light);
+    border-radius: 18px;
+    padding: 18px 20px;
+}
+
+.rst-content .aimms-home-latest-item p {
+    margin: 0 !important;
+}
+
+.rst-content .aimms-home-latest-page {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px !important;
+}
+
+.rst-content .aimms-home-latest-page a,
+.rst-content .aimms-home-latest-page a:visited {
+    color: var(--aimms-text) !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+.rst-content .aimms-home-latest-release a,
+.rst-content .aimms-home-latest-release a:visited {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--aimms-text) !important;
+}
+
+.rst-content .aimms-home-latest-all {
+    margin-top: 10px !important;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .rst-content .aimms-home-latest {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- One tree: this manual inside the parent's menu --- */
+.wy-menu-vertical li.aimms-this-site > a {
+    font-weight: 700;
+}

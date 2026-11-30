@@ -88,3 +88,12 @@ ENV/
 
 # Rope project settings
 .ropeproject
+
+# Local test builds (scripts/build-all-local.ps1 writes to demo/_build/local)
+demo/
+.venv-prod/
+# Local scratch, not part of the theme
+Claude outputs/
+# Internal notes, kept local only (this repo is public)
+docs/release-1.0.md
+docs/search.md

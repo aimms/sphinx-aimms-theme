@@ -1,58 +1,150 @@
 {# Support for Sphinx 1.3+ page_source_suffix, but don't break old builds. #} {% if page_source_suffix %} {% set suffix = page_source_suffix %} {% else %} {% set suffix = source_suffix %} {% endif %}
 
-
-<div role="navigation" aria-label="breadcrumbs navigation">
-    {% block menu %} 
-    <nav class="main-menu">
-        <a href="https://aimms.com/" class="logo"><img src="{{ pathto('_static/AIMMS_logo_H_RGB.png', 1) }}" alt="AIMMS Logo" title="AIMMS Help &amp; Support"></a>
-    </nav>
-    {% endblock %}
+{%- set aimms_server_header = theme_page_header|tobool and aimms_title %}
+<div role="navigation" aria-label="breadcrumbs navigation"{% if theme_page_header|tobool %} data-aimms-page-header="1"{% endif %}>
+    {%- if aimms_server_header %}
+    {#- The page header is built here (title moved out of the body by page.py), so nothing moves when the page opens. #}
+    <header class="aimms-page-header{% if pagename == master_doc %} aimms-page-header-home{% endif %}">
+    {%- endif %}
+    {#- The logo moved to the top bar (topbar.html); this block stays for sites that override it. #}
+    {% block menu %}{% endblock %}
     {% block OSlink %}
-    {% if pagename != master_doc %}
+        {%- if not (aimms_server_header and pagename == master_doc) %}
         <ul class="wy-breadcrumbs">
             {% block breadcrumbs %}
-            <li><a href="{{ pathto(master_doc) }}">{{ theme_doc_title }}</a> &raquo;</li>
-            {% for doc in parents %}
-            <li><a href="{{ doc.link|e }}">{{ doc.title }}</a> &raquo;</li>
-            {% endfor %}
-            <li>{{ title }}</li>
-            {% endblock %} 
-            <li class="side-rate-review" style="float:right;">
-            {% if theme_display_help_and_feedback %}
-            {% if theme_is_github %}
-              <a class="fa fa-github" href="{{ theme_repo_url }}/tree/{{ "master" }}/{{ conf_py_path }}{{ pagename }}{{ ".rst" }}"> Edit on Github</a>
-            {% elif theme_is_gitlab %}
-              <a class="fa fa-gitlab" href="{{ theme_repo_url }}/-/blob/{{ "master" }}/{{ conf_py_path }}{{ pagename }}{{ ".rst" }}"> Edit on Gitlab</a>
-            {% endif %}
-            {% endif %}
-            </li>
+            {%- if theme_help_breadcrumbs and theme_help_breadcrumbs is not string %}
+            {%- for crumb_title, crumb_url in theme_help_breadcrumbs %}
+            <li><a href="{{ crumb_url }}">{{ crumb_title }}</a> <span class="aimms-crumb-sep" aria-hidden="true">&rsaquo;</span></li>
+            {%- endfor %}
+            {%- endif %}
+            {%- if pagename != master_doc %}
+            <li><a href="{{ pathto(master_doc) }}">{{ theme_doc_title }}</a> <span class="aimms-crumb-sep" aria-hidden="true">&rsaquo;</span></li>
+            {%- for doc in parents %}
+            <li><a href="{{ doc.link|e }}">{{ doc.title }}</a> <span class="aimms-crumb-sep" aria-hidden="true">&rsaquo;</span></li>
+            {%- endfor %}
+            <li aria-current="page">{{ title }}</li>
+            {%- else %}
+            <li aria-current="page">{{ theme_doc_title }}</li>
+            {%- endif %}
+            {% endblock %}
         </ul>
+        {%- endif %}
+        {%- if aimms_server_header %}
+        <h1>{%- if aimms_icon %}<span class="aimms-title-icon{% if aimms_icon_svg %} aimms-title-icon-svg{% endif %}">{{ aimms_icon }}</span>{% endif %}{{ aimms_title }}</h1>
+        {%- if aimms_lede %}<p class="aimms-page-lede">{{ aimms_lede|e }}</p>{% endif %}
+        {%- if pagename == master_doc %}
+        {%- if theme_home_search|tobool %}
+        <form class="aimms-home-search" action="{{ pathto('search') }}" method="get" role="search">
+            <label for="aimms-home-search-input" class="aimms-visually-hidden">{{ _('Search') }} {{ theme_doc_title }}</label>
+            <input id="aimms-home-search-input" type="text" name="q" placeholder="{{ _('Search') }} {{ theme_doc_title }}">
+            <input type="hidden" name="check_keywords" value="yes">
+            <input type="hidden" name="area" value="default">
+            <button type="submit">{{ _('Search') }}</button>
+        </form>
+        {%- set suggestions = (theme_home_search_suggestions or '').split(',') | map('trim') | select | list %}
+        {%- if suggestions %}
+        <div class="aimms-home-suggestions">
+            <span>{{ _('Try') }}</span>
+            {%- for q in suggestions %}
+            <a href="{{ pathto('search') }}?q={{ q|urlencode }}&check_keywords=yes&area=default">{{ q }}</a>
+            {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- endif %}
+        {{ aimms_blocks }}
+        {%- endif %}
+        {%- endif %}
 
-        {% if (theme_prev_next_buttons_location == 'top' or theme_prev_next_buttons_location == 'both') and (next or prev) %}
+        {%- if pagename != master_doc %}
+        {#- Page tools. aimms.js moves this row right under the page title. #}
+        {%- set tested_with = meta.get('tested-with') or meta.get('tested_with') if meta else None %}
+        <div class="aimms-page-meta">
+            {%- if tested_with %}<span class="aimms-page-meta-item">{{ _('Tested with aimms') }} {{ tested_with }}</span>{% endif %}
+            {%- if last_updated %}<span class="aimms-page-meta-item">{{ _('Updated') }} {{ last_updated }}</span>{% endif %}
+            <span class="aimms-page-meta-spacer"></span>
+            {%- if theme_show_copy_markdown|tobool %}
+            <button type="button" class="aimms-pill-button aimms-copy-markdown">{{ _('Copy page as Markdown') }}</button>
+            {%- endif %}
+            {%- if theme_is_github %}
+            <a class="aimms-outline-button" href="{{ theme_repo_url }}/blob/master/{{ conf_py_path }}{{ pagename }}.rst" target="_blank" rel="noopener">{{ _('Edit on GitHub') }}</a>
+            {%- elif theme_is_gitlab %}
+            <a class="aimms-outline-button" href="{{ theme_repo_url }}/-/blob/master/{{ conf_py_path }}{{ pagename }}.rst" target="_blank" rel="noopener">{{ _('Edit on GitLab') }}</a>
+            {%- endif %}
+        </div>
+        {%- endif %}
+        {%- if aimms_server_header %}
+    </header>
+    <script>document.body.classList.add('aimms-has-page-header'{% if pagename == master_doc %}, 'aimms-is-home'{% endif %});</script>
+        {%- endif %}
+
+        {% if pagename != master_doc and (theme_prev_next_buttons_location == 'top' or theme_prev_next_buttons_location == 'both') and (next or prev) %}
         <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="breadcrumb navigation">
             {% if next %}
-            <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n">Next <span class="fa fa-arrow-circle-right"></span></a> {% endif %} {% if prev %}
-            <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}" accesskey="p"><span class="fa fa-arrow-circle-left"></span> Previous</a> {% endif %}
+            <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n">Next <span class="fa fa-arrow-right" aria-hidden="true"></span></a> {% endif %} {% if prev %}
+            <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}" accesskey="p"><span class="fa fa-arrow-left" aria-hidden="true"></span> Previous</a> {% endif %}
         </div>
         {% endif %}
-    {% endif %}
     {% endblock %}
 </div>
 
 {% block right_side_panel %}
 {% if pagename == master_doc or not theme_display_local_toc %} {% set display_toc = False %} {% endif %}
 
-{% if display_toc %}
+{% if pagename != master_doc and (display_toc or theme_show_used_on_page|tobool) %}
 <div class="localtoc">
     {% block local_toc %}
-    <div class="caption"> 
-      {% if theme_display_help_and_feedback %}
-      <a class="fa fa-exclamation-circle" href="#help-&-feedback" > Help & feedback</a>
-      <br><br>
-      {% endif %}
-      {{ _('Table Of Contents') }}</div>
+    {% if display_toc %}
+    <div class="caption">{{ _('On this page') }}</div>
     {{ toc }}
+    {% endif %}
     {% endblock %}
+    {%- if theme_show_used_on_page|tobool %}
+    {#- Filled by aimms.js with the aimms functions and references linked on this page; hidden when there are none. #}
+    <div class="aimms-used-on-page" hidden>
+        <div class="aimms-used-on-page-title">{{ _('Used on this page') }}</div>
+        <ul></ul>
+    </div>
+    {%- endif %}
 </div>
-{% endif %} 
+{%- if aimms_server_header %}
+<script>(function(){var t=document.querySelector('.localtoc'),h=document.querySelector('.aimms-page-header');if(!t||!h||!t.offsetParent)return;t.style.setProperty('--aimms-localtoc-top',(h.getBoundingClientRect().bottom-t.offsetParent.getBoundingClientRect().top+32)+'px');})();</script>
+{%- endif %}
+{% endif %}
 {% endblock %}
+
+{#- Page extras. aimms.js moves the home search into the header and the help band to the end of every page. #}
+{%- if theme_page_header|tobool %}
+<div class="aimms-home-extras" hidden>
+    {%- if pagename == master_doc and theme_home_search|tobool and not aimms_server_header %}
+    <form class="aimms-home-search" action="{{ pathto('search') }}" method="get" role="search">
+        <label for="aimms-home-search-input" class="aimms-visually-hidden">{{ _('Search') }} {{ theme_doc_title }}</label>
+        <input id="aimms-home-search-input" type="text" name="q" placeholder="{{ _('Search') }} {{ theme_doc_title }}">
+        <input type="hidden" name="check_keywords" value="yes">
+        <input type="hidden" name="area" value="default">
+        <button type="submit">{{ _('Search') }}</button>
+    </form>
+    {%- set suggestions = (theme_home_search_suggestions or '').split(',') | map('trim') | select | list %}
+    {%- if suggestions %}
+    <div class="aimms-home-suggestions">
+        <span>{{ _('Try') }}</span>
+        {%- for q in suggestions %}
+        <a href="{{ pathto('search') }}?q={{ q|urlencode }}&check_keywords=yes&area=default">{{ q }}</a>
+        {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- endif %}
+    {%- if theme_home_help_band|tobool and (theme_support_url or theme_ideas_url or theme_elearning_url) %}
+    <aside class="aimms-help-band">
+        <div>
+            <h2>{{ _("Can't find what you need?") }}</h2>
+            <p>{{ _('Ask our support team, or suggest a topic for a new article.') }}</p>
+        </div>
+        <div class="aimms-help-band-actions">
+            {%- if theme_support_url %}<a class="aimms-help-band-primary" href="{{ theme_support_url }}" data-aimms-support>{{ _('Contact support') }}</a>{% endif %}
+            {%- if theme_ideas_url %}<a href="{{ theme_ideas_url }}">{{ _('Vote on ideas') }}</a>{% endif %}
+            {%- if theme_elearning_url %}<a href="{{ theme_elearning_url }}">{{ _('Courses on eLearning') }}</a>{% endif %}
+        </div>
+    </aside>
+    {%- endif %}
+</div>
+{%- endif %}

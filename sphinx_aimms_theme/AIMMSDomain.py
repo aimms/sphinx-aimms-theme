@@ -15,7 +15,12 @@ from docutils.parsers.rst import directives
 from sphinx import addnodes
 from sphinx.directives import ObjectDescription
 from sphinx.domains import Domain, ObjType
-from sphinx.domains.python import _pseudo_parse_arglist
+try:  # Sphinx < 7.2
+    from sphinx.domains.python import _pseudo_parse_arglist
+except ImportError:  # Sphinx >= 7.2 moved it (and later added a required env argument)
+    from sphinx.domains.python._annotations import _pseudo_parse_arglist
+import inspect
+_PSEUDO_PARSE_NEEDS_ENV = 'env' in inspect.signature(_pseudo_parse_arglist).parameters
 from sphinx.locale import _
 from sphinx.roles import XRefRole
 from sphinx.util.docfields import Field, GroupedField, TypedField
@@ -98,7 +103,10 @@ class AIMMSObject(ObjectDescription):
             if not arglist:
                 pass #signode += addnodes.desc_parameterlist()
             else:
-                _pseudo_parse_arglist(signode, arglist)
+                if _PSEUDO_PARSE_NEEDS_ENV:
+                    _pseudo_parse_arglist(signode, arglist, env=self.env)
+                else:
+                    _pseudo_parse_arglist(signode, arglist)
         return fullname, prefix
 
     def add_target_and_index(self, name_obj, sig, signode):
