@@ -30,6 +30,11 @@
 - **Plain and short.** Short sentences, active voice, "you" for the reader. One idea per
   paragraph. Explain the goal before the steps.
 - **Sentence case for headings:** "Create a scenario", not "Create A Scenario".
+- **Page titles: 60 characters at most** (spaces included), so the title fits on one line in
+  the page header, in the menu, in the browser tab and in search results. Say what the reader
+  does or gets, and leave out what the breadcrumb already says: "Migrate the PRO server to a
+  new machine", not "Migrate aimms PRO On-Premise Server to Another Machine". Section headings
+  inside a page: 50 characters at most.
 - **No em dashes** (—). Use a comma, a colon, parentheses or two sentences.
 - **No filler:** no "simply", "just", "easily", "please note that".
 - **Anything you click or choose in the software** (menus, menu paths, buttons, tabs,
