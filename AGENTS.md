@@ -10,20 +10,31 @@ one source for all of them:
 
 | File | Holds |
 |---|---|
-| `ai-guidelines/common.md` | The rules for all aimms help sites (plan first, writing, aimms in lowercase, meta block, RST, links, icons, build) |
-| `ai-guidelines/sites/<site>.md` | Name, URL, audience and the rules of one site (they win where they differ from common) |
-| `ai-guidelines/icons.txt` | The section icons and what each shows |
+| `sphinx_aimms_theme/ai_guidelines/common.md` | The rules for all aimms help sites (plan first, writing, aimms in lowercase, meta block, RST, links, icons, build) |
+| `sphinx_aimms_theme/ai_guidelines/sites/<site>.md` | Name, URL, audience and the rules of one site (they win where they differ from common) |
+| `sphinx_aimms_theme/ai_guidelines/icons.txt` | The section icons and what each shows |
 
-Each repo's icons and quick searches are read from its `conf.py`. To change a guideline, edit
-here and run (from this folder):
+Each repo's icons and quick searches are read from its `conf.py`. The guidelines ship inside
+the package, so a docs repo gets the rules of the theme version in its `uv.lock`.
+
+Flow when a guideline changes:
+
+1. Edit `sphinx_aimms_theme/ai_guidelines/`, bump the version in `setup.py`, merge (publishes).
+2. In each docs repo, move `uv.lock` to the new version (`scripts\lock-all.ps1`).
+3. The `ai-guidelines` job in the docs repo's pipeline now warns (yellow, does not block)
+   that `AGENTS.md` is out of date.
+4. In that repo run `uv run python -m sphinx_aimms_theme.guidelines` and commit
+   `AGENTS.md` and `CLAUDE.md` with the `uv.lock`.
+
+To regenerate all repos at once from this folder (before a release, to review the result):
 
 ```
-python scripts\sync-ai-guidelines.py ..\how-to ..\documentation ..\function-reference ..\user-guide ..\language-reference ..\scn-manual ..\webui\webui\documentation ..\aimmspy\documentation
+python sphinx_aimms_theme\guidelines.py ..\how-to ..\documentation ..\function-reference ..\user-guide ..\language-reference ..\scn-manual ..\webui\webui\documentation ..\aimmspy\documentation
 ```
 
-`--check` only reports which repos are out of date. Never edit `AGENTS.md` or `CLAUDE.md`
-in a docs repo by hand: the next sync overwrites them. A new site needs a
-`ai-guidelines/sites/<site>.md` whose `url` is the site's `html_baseurl`.
+`--check` only reports. Never edit `AGENTS.md` or `CLAUDE.md` in a docs repo by hand: the
+next run overwrites them. A new site needs a `ai_guidelines/sites/<site>.md` whose `url` is
+the site's `html_baseurl`.
 
 ## What this repo is
 
@@ -40,7 +51,7 @@ change is checked on real sites before it is released.
   lime; no blue text except figures; building blocks are the only graphic element; the logo
   is the v2 master SVG, white or black only; **aimms is always lowercase**.
 - No em dashes in any text the theme shows or in the docs.
-- Content conventions (meta block, writing rules, headings) are in `ai-guidelines/`; keep
+- Content conventions (meta block, writing rules, headings) are in `sphinx_aimms_theme/ai_guidelines/`; keep
   them in line when the theme changes what it reads from the pages, and sync the repos.
 
 ## Where things are
@@ -57,7 +68,7 @@ change is checked on real sites before it is released.
 | Home page pattern | `docs/home-page-example.rst` |
 | Try the theme on a real repo | `scripts/build-all-local.ps1` (`-Sites`) |
 | Content checks | `scripts/check-meta.py` (meta blocks) |
-| Guidelines for AI in the docs repos | `ai-guidelines/`, `scripts/sync-ai-guidelines.py` |
+| Guidelines for AI in the docs repos | `sphinx_aimms_theme/ai_guidelines/`, `sphinx_aimms_theme/guidelines.py` |
 
 Server-side first: anything that changes the layout of the page is rendered in the
 templates or `page.py`, not moved around by JavaScript after the page loads (no flicker).
@@ -70,7 +81,7 @@ home page (on light beige). Each docs repo maps pages to icon names in its conf.
 
 ### Making a new icon
 
-1. **Check first** that none of the existing icons fits (`ai-guidelines/icons.txt`).
+1. **Check first** that none of the existing icons fits (`sphinx_aimms_theme/ai_guidelines/icons.txt`).
    Reuse beats a new icon.
 2. **Draw it** as `sphinx_aimms_theme/icons/<name>.svg`, name lowercase, one word:
 
@@ -93,8 +104,8 @@ home page (on light beige). Each docs repo maps pages to icon names in its conf.
 3. **Check it** in both colorings, next to the other icons: build a site that uses it
    (`scripts/build-all-local.ps1 -Sites how-to`) and look at the home card and the section header. It must read
    at 38 px.
-4. **Describe it** in `ai-guidelines/icons.txt` (name and what it shows) and run
-   `scripts/sync-ai-guidelines.py` so every repo's icon list has it.
+4. **Describe it** in `sphinx_aimms_theme/ai_guidelines/icons.txt` (name and what it shows) and release the theme;
+   the docs repos get the new icon list with their next `uv.lock` update.
 5. Release the theme; then map it in the docs repo's `section_icons` and sync that repo.
 
 Colored product logos (the SC Navigator app logos) are not theme icons: the docs repo puts

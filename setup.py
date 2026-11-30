@@ -5,7 +5,7 @@ import sys
 setup(
     
     name = "sphinx_aimms_theme",
-    version = '1.0.1',
+    version = '1.0.2',
     license = "MIT",
     packages= ['sphinx_aimms_theme'],
     url = "https://github.com/aimms/sphinx-aimms-theme",
@@ -32,7 +32,10 @@ setup(
         'static/aimms_css/*.*',
         'static/*.*',
         'static/icons/*.*',
-        'icons/*.svg'
+        'icons/*.svg',
+        'ai_guidelines/*.md',
+        'ai_guidelines/*.txt',
+        'ai_guidelines/sites/*.md',
     ]},
     include_package_data=True,
 
