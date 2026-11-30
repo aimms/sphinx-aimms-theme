@@ -8,9 +8,9 @@ audience: everyone who builds with aimms: modelers, app developers, administrato
 - **One folder per article:** `Articles/<number>/<number>-<slug>.rst`, with its images in
   `Articles/<number>/images/` and any downloadable model in `Articles/<number>/model/`.
   Use the next free number; related articles and projects share the number (`711-...`).
-- **Add a new article** to the toctree of its topic (`<topic>/index.rst`) and at the top of
-  `Recently_added.rst`. The home page shows the newest ones from that list.
-  `Recently_added.rst` is not in the menu (it is `:orphan:`): keep it out of the toctree.
+- **Add a new article** to the toctree of its topic (`<topic>/index.rst`). The home page
+  lists the newest articles by itself (the date the file was added to git), with their meta
+  description, so a new article needs a good meta block and nothing else.
 - **Downloads and repositories** are shields.io badges right after the meta block. The theme
   turns them into buttons in the page header and lists the files in the Downloads card:
 
