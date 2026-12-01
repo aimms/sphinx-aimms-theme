@@ -13,8 +13,10 @@ theme option ``parent_site``: its sidebar then shows the parent's menu, with thi
 inside it at its own place, and the parent comes first in the breadcrumbs. One tree for
 all of documentation.aimms.com, although every manual is built on its own.
 
-The menus are read when the site is built (the pipeline has internet), so the pages need no
-script for it. An unreachable menu just leaves the entry as a plain link. For a local test,
+The menus are read when the site is built (the pipeline has internet), so the pages work
+without a script. An unreachable menu just leaves the entry as a plain link. On
+documentation.aimms.com aimms.js reads the same aimms-menu.json files again in the browser
+(data-aimms-menu), so a menu change on one site shows up on the others without rebuilding them. For a local test,
 the environment variable AIMMS_MENU_SOURCES can map a site URL to a local aimms-menu.json:
 ``{"https://documentation.aimms.com/webui/": "../review/webui/aimms-menu.json"}``.
 """
@@ -98,9 +100,9 @@ def add_external_menus(html):
                        % (_html.escape(site + it['url'], quote=True), _html.escape(it['title']))
                        for it in menu['items'])
         # the theme's script adds the expand button to items with a sub list
-        return ('<li class="toctree-l1 aimms-external-menu"><a class="reference external" href="%s">'
-                '%s</a><ul>%s</ul></li>'
-                % (href, title, subs))
+        return ('<li class="toctree-l1 aimms-external-menu" data-aimms-menu="%s">'
+                '<a class="reference external" href="%s">%s</a><ul>%s</ul></li>'
+                % (_html.escape(site + 'aimms-menu.json', quote=True), href, title, subs))
     return EXTERNAL_L1.sub(repl, html)
 
 
@@ -132,12 +134,15 @@ def unify(html, context, site, home_uri):
         url = it['url'] if '://' in it['url'] else parent + it['url']
         title = _html.escape(it['title'])
         if _site_of(url) == site:
-            out.append('<li class="toctree-l1 current aimms-this-site"><a class="reference internal" href="%s">%s</a>%s</li>'
-                       % (home_uri, title, own))
+            out.append('<li class="toctree-l1 current aimms-this-site" data-aimms-site="%s"><a class="reference internal" href="%s">%s</a>%s</li>'
+                       % (_html.escape(site, quote=True), home_uri, title, own))
         else:
             out.append('<li class="toctree-l1"><a class="reference external" href="%s">%s</a></li>'
                        % (_html.escape(url, quote=True), title))
-    return '<ul class="current">%s</ul>' % ''.join(out)
+    # aimms.js reads the parent's menu again in the browser, so a change there shows up here
+    # without a rebuild of this site (see refreshMenus in aimms.js)
+    return '<ul class="current" data-aimms-menu="%s" data-aimms-parent="%s">%s</ul>' % (
+        _html.escape(parent + 'aimms-menu.json', quote=True), _html.escape(parent, quote=True), ''.join(out))
 
 
 def setup(app):

@@ -930,6 +930,137 @@
         } else if (copy) { copy.hidden = true; }
     }
 
+    // The parts of the sidebar that come from other sites (the documentation tree in a manual,
+    // the sections of each manual on documentation.aimms.com) are built from their
+    // aimms-menu.json when the site is built. Read them again here, so a menu change on one
+    // site shows up on the others without rebuilding them. Only on the same origin: the
+    // staging sites on GitLab Pages keep the menu of their build. See menus.py.
+    function menuJsonUrl(url) {
+        var u;
+        try { u = new URL(url, location.href); } catch (e) { return null; }
+        if (u.origin !== location.origin) { return null; }
+        // a new key every hour, in case a CDN keeps the file longer than the browser does
+        u.searchParams.set('v', String(Math.floor(Date.now() / 3600000)));
+        return u.href;
+    }
+
+    function loadMenu(url) {
+        var u = menuJsonUrl(url);
+        if (!u || !window.fetch) { return Promise.resolve(null); }
+        return fetch(u, { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (m) { return m && Array.isArray(m.items) && m.items.length ? m : null; })
+            .catch(function () { return null; });
+    }
+
+    function absoluteUrl(url, base) {
+        try { return new URL(url, base).href; } catch (e) { return url; }
+    }
+
+    function siteRootOf(url) {
+        var u = url.split('#')[0].replace(/index\.html$/, '');
+        return /\/$/.test(u) ? u : u + '/';
+    }
+
+    // the text of a menu link, without touching the expand button inside it
+    function linkTitle(a) {
+        return Array.prototype.filter.call(a.childNodes, function (n) { return n.nodeType === 3; })
+            .map(function (n) { return n.nodeValue; }).join('').trim();
+    }
+
+    function setLinkTitle(a, title) {
+        if (linkTitle(a) === title) { return; }
+        Array.prototype.forEach.call(a.childNodes, function (n) { if (n.nodeType === 3) { n.remove(); } });
+        a.appendChild(document.createTextNode(title));
+    }
+
+    function menuLink(url, title, level) {
+        var li = document.createElement('li');
+        li.className = 'toctree-l' + level;
+        var a = document.createElement('a');
+        a.className = 'reference external';
+        a.href = url;
+        a.appendChild(document.createTextNode(title));
+        li.appendChild(a);
+        return li;
+    }
+
+    function signature(list) {
+        return Array.prototype.map.call(list, function (li) {
+            var a = li.querySelector(':scope > a');
+            return a ? a.href + '|' + linkTitle(a) : '';
+        }).join('\n');
+    }
+
+    function refreshParentMenu() {
+        var ul = document.querySelector('.wy-menu-vertical ul[data-aimms-menu]');
+        if (!ul) { return; }
+        var parent = ul.getAttribute('data-aimms-parent') || '';
+        loadMenu(ul.getAttribute('data-aimms-menu')).then(function (menu) {
+            if (!menu) { return; }
+            var own = ul.querySelector(':scope > li.aimms-this-site');
+            var site = own ? own.getAttribute('data-aimms-site') : '';
+            var existing = {};
+            Array.prototype.forEach.call(ul.children, function (li) {
+                var a = li.querySelector(':scope > a');
+                if (a && li !== own) { existing[a.href] = li; }
+            });
+            var before = signature(ul.children);
+            var items = [];
+            menu.items.forEach(function (it) {
+                var url = absoluteUrl(it.url, parent);
+                if (own && siteRootOf(url) === site) {
+                    if (items.indexOf(own) < 0) { items.push(own); }
+                    return;
+                }
+                var li = existing[url];
+                if (!li) {
+                    li = menuLink(url, it.title, 1);
+                }
+                items.push(li);
+            });
+            // this site always stays in the tree, even if the parent dropped it
+            if (own && items.indexOf(own) < 0) { items.push(own); }
+            var titles = {};
+            menu.items.forEach(function (it) { titles[absoluteUrl(it.url, parent)] = it.title; });
+            var after = items.map(function (li) {
+                var a = li.querySelector(':scope > a');
+                var t = li === own ? linkTitle(a) : (titles[a.href] || linkTitle(a));
+                return a.href + '|' + t;
+            }).join('\n');
+            if (after === before) { return; }
+            items.forEach(function (li) {
+                var a = li.querySelector(':scope > a');
+                if (li !== own && titles[a.href]) { setLinkTitle(a, titles[a.href]); }
+                ul.appendChild(li);
+            });
+            Array.prototype.slice.call(ul.children).forEach(function (li) {
+                if (items.indexOf(li) < 0) { li.remove(); }
+            });
+        });
+    }
+
+    function refreshExternalMenus() {
+        document.querySelectorAll('.wy-menu-vertical li.aimms-external-menu[data-aimms-menu]').forEach(function (li) {
+            var src = li.getAttribute('data-aimms-menu');
+            var site = src.replace(/aimms-menu\.json$/, '');
+            loadMenu(src).then(function (menu) {
+                if (!menu) { return; }
+                var ul = li.querySelector(':scope > ul');
+                if (!ul) { return; }
+                var fresh = menu.items.map(function (it) { return menuLink(absoluteUrl(it.url, site), it.title, 2); });
+                if (signature(fresh) === signature(ul.children)) { return; }
+                ul.textContent = '';
+                fresh.forEach(function (n) { ul.appendChild(n); });
+            });
+        });
+    }
+
+    function refreshMenus() {
+        refreshParentMenu();
+        refreshExternalMenus();
+    }
+
     ready(function () {
         placePageMeta();
         buildPageHeader();
@@ -942,5 +1073,6 @@
         stickyLocalToc();
         setupSearch();
         setupSupport();
+        refreshMenus();
     });
 })();
