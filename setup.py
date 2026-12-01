@@ -5,7 +5,7 @@ import sys
 setup(
     
     name = "sphinx_aimms_theme",
-    version = '1.4.0',
+    version = '1.4.1',
     license = "MIT",
     packages= ['sphinx_aimms_theme'],
     url = "https://github.com/aimms/sphinx-aimms-theme",

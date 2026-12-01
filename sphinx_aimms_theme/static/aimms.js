@@ -992,6 +992,26 @@
         }).join('\n');
     }
 
+    // the expand button rtd's script adds at load; items built later need their own
+    function ensureExpand(li) {
+        var a = li.querySelector(':scope > a');
+        if (!a || !li.querySelector(':scope > ul') || a.querySelector('button.toctree-expand')) { return; }
+        var b = document.createElement('button');
+        b.className = 'toctree-expand';
+        b.setAttribute('title', 'Open/close menu');
+        b.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            li.classList.toggle('current');
+        });
+        a.insertBefore(b, a.firstChild);
+    }
+
+    function subSignature(li) {
+        var ul = li.querySelector(':scope > ul');
+        return ul ? signature(ul.children) : '';
+    }
+
     function refreshParentMenu() {
         var ul = document.querySelector('.wy-menu-vertical ul[data-aimms-menu]');
         if (!ul) { return; }
@@ -1005,35 +1025,47 @@
                 var a = li.querySelector(':scope > a');
                 if (a && li !== own) { existing[a.href] = li; }
             });
-            var before = signature(ul.children);
-            var items = [];
+            var before = Array.prototype.map.call(ul.children, function (li) {
+                return signature([li]) + '{' + (li === own ? '' : subSignature(li)) + '}';
+            }).join('\n');
+            var items = [], after = [];
             menu.items.forEach(function (it) {
                 var url = absoluteUrl(it.url, parent);
                 if (own && siteRootOf(url) === site) {
-                    if (items.indexOf(own) < 0) { items.push(own); }
+                    if (items.indexOf(own) < 0) {
+                        items.push(own);
+                        after.push(signature([own]) + '{}');
+                    }
                     return;
                 }
-                var li = existing[url];
-                if (!li) {
-                    li = menuLink(url, it.title, 1);
+                var subs = (it.items || []).map(function (c) { return menuLink(absoluteUrl(c.url, parent), c.title, 2); });
+                var li = existing[url] || menuLink(url, it.title, 1);
+                var a = li.querySelector(':scope > a');
+                setLinkTitle(a, it.title);
+                // another manual's sub list comes from that manual (build time), keep it
+                if (subs.length || !li.querySelector(':scope > ul') || li.classList.contains('aimms-parent-item')) {
+                    var old = li.querySelector(':scope > ul');
+                    if (subs.length) {
+                        if (!old || signature(old.children) !== signature(subs)) {
+                            var nu = document.createElement('ul');
+                            subs.forEach(function (n) { nu.appendChild(n); });
+                            if (old) { old.replaceWith(nu); } else { li.appendChild(nu); }
+                        }
+                    } else if (old) {
+                        old.remove();
+                        var btn = a.querySelector('button.toctree-expand');
+                        if (btn) { btn.remove(); }
+                    }
+                    li.classList.add('aimms-parent-item');
                 }
+                ensureExpand(li);
                 items.push(li);
+                after.push(signature([li]) + '{' + subSignature(li) + '}');
             });
             // this site always stays in the tree, even if the parent dropped it
-            if (own && items.indexOf(own) < 0) { items.push(own); }
-            var titles = {};
-            menu.items.forEach(function (it) { titles[absoluteUrl(it.url, parent)] = it.title; });
-            var after = items.map(function (li) {
-                var a = li.querySelector(':scope > a');
-                var t = li === own ? linkTitle(a) : (titles[a.href] || linkTitle(a));
-                return a.href + '|' + t;
-            }).join('\n');
-            if (after === before) { return; }
-            items.forEach(function (li) {
-                var a = li.querySelector(':scope > a');
-                if (li !== own && titles[a.href]) { setLinkTitle(a, titles[a.href]); }
-                ul.appendChild(li);
-            });
+            if (own && items.indexOf(own) < 0) { items.push(own); after.push(signature([own]) + '{}'); }
+            if (after.join('\n') === before) { return; }
+            items.forEach(function (li) { ul.appendChild(li); });
             Array.prototype.slice.call(ul.children).forEach(function (li) {
                 if (items.indexOf(li) < 0) { li.remove(); }
             });
