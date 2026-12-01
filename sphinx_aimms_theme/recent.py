@@ -18,8 +18,10 @@ site writes ``aimms-recent.json`` (its newest pages) next to its pages, and
 
     .. aimms-recent::
        :sites: https://documentation.aimms.com/functionreference/ https://documentation.aimms.com/webui/
+       :per-site: 2
 
-merges this site's newest pages with theirs. For local tests, AIMMS_MENU_SOURCES (see
+merges this site's newest pages with theirs, newest first, with at most ``:per-site:``
+pages (default 2) from each site so one busy site does not fill the whole list. For local tests, AIMMS_MENU_SOURCES (see
 menus.py) also points to the local ``aimms-recent.json`` next to each ``aimms-menu.json``.
 Which pages count: the theme options ``recent_include`` / ``recent_exclude`` (globs on the
 page name), or the directive's ``:include:`` / ``:exclude:``.
@@ -57,6 +59,7 @@ class AimmsRecent(Directive):
         'include': directives.unchanged,
         'exclude': directives.unchanged,
         'sites': directives.unchanged,
+        'per-site': directives.positive_int,
     }
 
     def run(self):
@@ -76,6 +79,7 @@ class AimmsRecent(Directive):
             node['include'] = _patterns(self.options.get('include'))
             node['exclude'] = _patterns(self.options.get('exclude'))
             node['sites'] = [u if u.endswith('/') else u + '/' for u in _patterns(self.options.get('sites'))]
+            node['per_site'] = self.options.get('per-site', 2)
             # the list changes whenever a page is added: rebuild this page every time
             if not hasattr(env, 'aimms_recent_docs'):
                 env.aimms_recent_docs = set()
@@ -261,7 +265,20 @@ def _entries(app, node, fromdocname):
             except (KeyError, TypeError, ValueError):
                 continue
     out.sort(key=lambda e: e[0], reverse=True)
-    return out[:node['limit']]
+    # one busy site must not fill the whole list: at most :per-site: entries from each site
+    # first (newest first), then the newest of the rest fill any slots still open
+    cap = node.get('per_site') or 2
+    picked, count, rest = [], {}, []
+    for e in out:
+        if count.get(e[4], 0) < cap:
+            picked.append(e)
+            count[e[4]] = count.get(e[4], 0) + 1
+        else:
+            rest.append(e)
+    picked = picked[:node['limit']]
+    picked += rest[:node['limit'] - len(picked)]
+    picked.sort(key=lambda e: e[0], reverse=True)
+    return picked
 
 
 def process_recent(app, doctree, fromdocname):

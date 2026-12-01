@@ -52,7 +52,12 @@ def write_menu(app, exception):
                     continue  # the link back to the parent site: the parent's tree has it
                 items.append({'title': title or ref, 'url': ref})
             elif ref in env.titles:
-                items.append({'title': title or env.titles[ref].astext(), 'url': app.builder.get_target_uri(ref)})
+                item = {'title': title or env.titles[ref].astext(), 'url': app.builder.get_target_uri(ref)}
+                subs = [{'title': env.titles[c].astext(), 'url': app.builder.get_target_uri(c)}
+                        for c in getattr(env, 'toctree_includes', {}).get(ref, []) if c in env.titles]
+                if subs:
+                    item['items'] = subs
+                items.append(item)
     opts = app.config.html_theme_options or {}
     menu = {'title': str(opts.get('doc_title') or app.config.project or ''), 'items': items}
     with open(os.path.join(app.outdir, 'aimms-menu.json'), 'w', encoding='utf-8') as f:
@@ -136,8 +141,18 @@ def unify(html, context, site, home_uri):
         if _site_of(url) == site:
             out.append('<li class="toctree-l1 current aimms-this-site" data-aimms-site="%s"><a class="reference internal" href="%s">%s</a>%s</li>'
                        % (_html.escape(site, quote=True), home_uri, title, own))
-        else:
+        elif it.get('items'):
+            subs = ''.join('<li class="toctree-l2"><a class="reference external" href="%s">%s</a></li>'
+                           % (_html.escape(c['url'] if '://' in c['url'] else parent + c['url'], quote=True),
+                              _html.escape(c['title'])) for c in it['items'])
+            out.append('<li class="toctree-l1 aimms-parent-item"><a class="reference external" href="%s">%s</a><ul>%s</ul></li>'
+                       % (_html.escape(url, quote=True), title, subs))
+        elif _site_of(url) != parent and '://' in it['url']:
+            # another manual: add_external_menus gives it that manual's sections
             out.append('<li class="toctree-l1"><a class="reference external" href="%s">%s</a></li>'
+                       % (_html.escape(url, quote=True), title))
+        else:
+            out.append('<li class="toctree-l1 aimms-parent-item"><a class="reference external" href="%s">%s</a></li>'
                        % (_html.escape(url, quote=True), title))
     # aimms.js reads the parent's menu again in the browser, so a change there shows up here
     # without a rebuild of this site (see refreshMenus in aimms.js)

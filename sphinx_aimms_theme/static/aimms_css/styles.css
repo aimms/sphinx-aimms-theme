@@ -3845,3 +3845,53 @@ a.aimms-support-write:hover {
     }
 }
 
+
+/* --- Hover on dark backgrounds: the text must change with the lime ---
+   The top bar and the footer set their links white with !important, so the
+   lime hover (top bar background, .rst-content a:hover in the footer) left
+   white text on lime. */
+.aimms-topbar-link:hover,
+.aimms-topbar-link:focus-visible {
+    color: var(--aimms-black) !important;
+    background: var(--aimms-lime);
+    border-radius: 8px;
+}
+
+footer a:hover,
+footer a:focus-visible,
+.rst-content footer a:hover,
+.rst-content footer a:focus-visible {
+    color: var(--aimms-lime) !important;
+    background: transparent !important;
+}
+
+/* --- Footer: LinkedIn and YouTube, round icons under the tagline --- */
+.footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+footer .footer-social a,
+footer .footer-social a:visited,
+.rst-content footer .footer-social a,
+.rst-content footer .footer-social a:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    font-size: 18px;
+    color: var(--aimms-white) !important;
+}
+
+footer .footer-social a:hover,
+footer .footer-social a:focus-visible,
+.rst-content footer .footer-social a:hover,
+.rst-content footer .footer-social a:focus-visible {
+    background: var(--aimms-lime) !important;
+    border-color: var(--aimms-lime);
+    color: var(--aimms-black) !important;
+}
