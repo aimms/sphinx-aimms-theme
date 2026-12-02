@@ -6,9 +6,10 @@ audience: app developers building a WebUI for their aimms applications (not the 
 ## WebUI specifics
 
 - **Documenting a feature** (new widget page or a change to existing pages): use the
-  `document-feature` skill (`.claude/skills/document-feature/`). It finds the ticket, works
+  `document-feature` skill (`.claude/skills/document-feature/` in the `webui/` folder, one level
+  above `documentation/`; the docs rules are in `.claude/rules/` there). It finds the ticket, works
   out which files change, presents the plan, and writes only after approval.
-- **Style reference:** the newest pages, `gantt-chart-v2-widget.rst` and
+- **Style reference:** the newest pages, `gantt-chart-widget.rst` and
   `selection-box-widget-v2.rst`. When an old page does something else, follow the newest.
 - **Layout:** flat folder, one `.rst` per widget or feature, media in `images/`. `index.rst`
   is the home page and the menu (Getting Started, App Development, WebUI Folder, System
@@ -44,7 +45,7 @@ audience: app developers building a WebUI for their aimms applications (not the 
 
 - **Version callouts:** "Starting with **WebUI 26.3**, ...". Experimental widgets open with
   an `.. important::` banner with the release, the feature flag name and any layout limits:
-  copy the banner of `gantt-chart-v2-widget.rst`.
+  copy the `.. important::` banner at the top of `gantt-chart-widget.rst`.
 - **Registration points for a new page:**
 
   | File | When | What |
