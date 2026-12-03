@@ -140,12 +140,14 @@ LEVEL = re.compile(r'toctree-l(\d+)')
 CAPTION = re.compile(r'<p class="caption[^"]*"[^>]*>.*?</p>', re.S)
 
 
-def _tree(items, base, level):
-    """Nested <li> of a menu from aimms-menu.json, the way Sphinx writes its own menu."""
+def _tree(items, base, level, depth=1):
+    """Nested <li> of a menu from aimms-menu.json, the way Sphinx writes its own menu, `depth`
+    levels deep. The pages get one level only: this menu is copied into every page of the site,
+    and aimms.js adds the deeper levels in the browser."""
     out = []
     for c in items:
         url = c['url'] if '://' in c['url'] else base + c['url']
-        kids = '<ul>%s</ul>' % _tree(c['items'], base, level + 1) if c.get('items') else ''
+        kids = '<ul>%s</ul>' % _tree(c['items'], base, level + 1, depth - 1) if c.get('items') and depth > 1 else ''
         out.append('<li class="toctree-l%d"><a class="reference external" href="%s">%s</a>%s</li>'
                    % (level, _html.escape(url, quote=True), _html.escape(c['title']), kids))
     return ''.join(out)

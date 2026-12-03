@@ -8,11 +8,11 @@ audience: SC Navigator users and administrators: setup, every screen of the apps
 - **Product names** keep their own spelling: SC Navigator, Data Navigator, Inventory
   Planning, Center of Gravity.
 - **App logos:** the four app sections (SC Navigator, Data Navigator, Inventory Planning,
-  System Configuration) use the colored app logos from `Images/app-icons/`, right under the
+  System Configuration) use the colored app logos from `images/app-icons/`, right under the
   title with `:class: aimms-section-icon` (they are product logos, not theme icons):
 
   ```rst
-  .. image:: ../Images/app-icons/AIMMS-SCNavigator-RoseSCN-110px.png
+  .. image:: ../images/app-icons/sc-navigator.png
       :alt:
       :class: aimms-section-icon
   ```

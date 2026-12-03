@@ -1,6 +1,7 @@
 stages:
   - test
   - deploy
+  - update
 
 .run_on_dockerhost: &run_on_dockerhost
   tags:
@@ -40,3 +41,17 @@ deploy:
     - twine upload dist/*
   only:
     - master
+
+# After a release: one merge request per docs repo that moves it to the new version (uv.lock
+# and AGENTS.md), so nobody has to update the repos by hand. See scripts/open-update-mrs.sh.
+# Runs only when the CI/CD variable DOCS_BOT_TOKEN exists (a token that may push to the docs
+# repos). Allowed to fail: the release itself is done once deploy is green.
+update_docs_repos:
+  <<: *run_on_dockerhost
+  stage: update
+  needs: [deploy]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master" && $DOCS_BOT_TOKEN
+  script:
+    - bash scripts/open-update-mrs.sh
+  allow_failure: true
