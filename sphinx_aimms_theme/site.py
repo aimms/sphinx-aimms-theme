@@ -66,6 +66,8 @@ OPTIONS = {
     'section_icons': "icons per section: {'getting-started/index': 'start'}",
     'search_scope': "'all' (default) or 'site'",
     'menu_depth': 'how many levels the menu shows (default 4)',
+    'menu_collapsed': 'the menu shows only the open branch, not the whole tree (default False). '
+                      'Needed for big manuals: the whole tree is copied into every page.',
     'numbered_figures': 'number the figures and tables (default False)',
     'repo_url': 'the repository, for the Edit button (GitHub or GitLab)',
     'repo_path': 'the folder of the docs in that repository, when it is not the root',
@@ -160,7 +162,7 @@ def site_config(**site):
         'logo_only': True,
         'prev_next_buttons_location': 'bottom',
         'style_external_links': True,
-        'collapse_navigation': False,
+        'collapse_navigation': bool(site.get('menu_collapsed', False)),
         'sticky_navigation': True,
         'navigation_depth': site.get('menu_depth', 4),
         'titles_only': True,

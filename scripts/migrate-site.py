@@ -49,6 +49,11 @@ def literal(v):
 def main(docs):
     docs = Path(docs).resolve()
     ns = old_conf(docs)
+    if not ns.get('html_baseurl'):
+        # several conf.py files set it only off Windows (if os.name != 'nt'): read it from the text
+        m = re.search(r'html_baseurl\s*=\s*[\'"]([^\'"]+)[\'"]', (docs / 'conf.py').read_text(encoding='utf-8'))
+        if m:
+            ns['html_baseurl'] = m.group(1)
     opts = ns.get('html_theme_options', {}) or {}
     site = {
         'title': opts.get('doc_title') or ns.get('project'),
@@ -60,6 +65,8 @@ def main(docs):
         'section_icons': opts.get('section_icons', {}),
         'search_scope': opts.get('search_scope', 'all'),
         'menu_depth': opts.get('navigation_depth', 4),
+        # rtd's default is a collapsed menu: keep it where the old conf.py did not say otherwise
+        'menu_collapsed': bool(opts.get('collapse_navigation', True)),
         'numbered_figures': bool(ns.get('numfig', False)),
         'repo_url': opts.get('repo_url', '') if (opts.get('is_github') or opts.get('is_gitlab')) else '',
         'repo_path': (ns.get('html_context') or {}).get('conf_py_path', '').strip('/'),
@@ -73,6 +80,7 @@ def main(docs):
         'recent_exclude': opts.get('recent_exclude', ''),
     }
     defaults = {'parent_site': '', 'section_icons': {}, 'search_scope': 'all', 'menu_depth': 4,
+                'menu_collapsed': False,
                 'numbered_figures': False, 'repo_url': '', 'repo_path': '', 'exclude': [],
                 'linkcheck_ignore': [], 'extra_files': [], 'bibtex_bibfiles': [], 'old_folders': {},
                 'recent_include': '', 'recent_exclude': ''}

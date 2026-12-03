@@ -595,6 +595,12 @@ def main(argv=None):
         try:
             added, changed = changes(docs, a.base)
         except Exception as e:
+            if os.environ.get('CI') == 'true':
+                # on the pipeline, a lint that cannot compare must not pass silently
+                print('aimms lint: cannot compare with %s (%s). Check that the job clones the '
+                      'whole history (GIT_DEPTH: "0") and trusts the checkout (git safe.directory).'
+                      % (a.base, e))
+                return 2
             print('aimms lint: cannot compare with %s (%s); reporting only.' % (a.base, e))
             a.report = True
 
@@ -608,7 +614,19 @@ def main(argv=None):
     def skip(rel):
         return any(rel == e or rel.startswith(e + '/') or fnmatch.fnmatch(rel, e) for e in excluded)
 
-    files = [(f, r) for f, r in walk(docs) if not skip(r)]
+    # files git ignores (local drafts, build output) are not part of the site: leave them out
+    ignored = set()
+    try:
+        out = git(docs, 'ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '--', '.')
+        # (paths relative to the docs folder: ls-files runs there, without --full-name)
+        ignored = {_unquote(p).rstrip('/') for p in out.splitlines() if p.strip()}
+    except Exception:
+        pass
+
+    def is_ignored(rel):
+        return any(rel == i or rel.startswith(i + '/') for i in ignored)
+
+    files = [(f, r) for f, r in walk(docs) if not skip(r) and not is_ignored(r)]
     texts, included, corpus = {}, set(), []
     for f, r in files:
         if f.suffix.lower() not in TEXT_EXT:

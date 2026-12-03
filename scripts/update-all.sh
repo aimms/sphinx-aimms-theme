@@ -22,15 +22,15 @@ NEW="feature/theme-$VERSION"
 
 THEME="$(cd "$(dirname "$0")/.." && pwd)"
 ROOT="$(dirname "$THEME")"
-# name|docs folder|commit prefix
-ALL="documentation|documentation|
-function-reference|function-reference|
-language-reference|language-reference|
-user-guide|user-guide|
-how-to|how-to|
-scn|scn-app/documentation|
-webui|webui/webui/documentation|[doc] 
-aimmspy|aimmspy/documentation|[doc] "
+# name|docs folder|target branch (the new branch always starts from it)|commit prefix
+ALL="documentation|documentation|master|
+function-reference|function-reference|master|
+language-reference|language-reference|master|
+user-guide|user-guide|master|
+how-to|how-to|master|
+scn|scn-app/documentation|main|
+webui|webui/webui/documentation|master|[doc] 
+aimmspy|aimmspy/documentation|main|[doc] "
 
 # 1. wait until PyPI serves the version (it can take a few minutes after the release)
 echo "Waiting for sphinx-aimms-theme $VERSION on PyPI..."
@@ -41,21 +41,28 @@ for i in $(seq 1 40); do
 done
 
 REPORT=""
-while IFS='|' read -r NAME DIR PREFIX; do
+while IFS='|' read -r NAME DIR TARGET PREFIX; do
   [ -z "$NAME" ] && continue
   if [ -n "${SITES:-}" ] && [[ " $SITES " != *" $NAME "* ]]; then continue; fi
   echo; echo "================ $NAME"
   cd "$ROOT/$DIR" 2>/dev/null || { REPORT+="$NAME: folder not found\n"; continue; }
-  FROM="$(git branch --show-current)"
-  if [ "$FROM" = "$NEW" ]; then
+  # always from the target branch as it is on GitLab; if fetching does not work here (ssh),
+  # from the local one: update it first (pull in Sourcetree)
+  # FROM_BRANCH=<branch> starts from another branch instead (an open MR that is not merged yet)
+  if [ -n "${FROM_BRANCH:-}" ]; then BASE="$FROM_BRANCH"
+  elif git fetch -q origin "$TARGET" 2>/dev/null; then BASE="origin/$TARGET"; else
+    BASE="$TARGET"; echo "could not fetch: starting from the local $TARGET, make sure it is up to date"
+  fi
+  if [ "$(git branch --show-current)" = "$NEW" ]; then
     echo "already on $NEW"
   elif git show-ref --verify --quiet "refs/heads/$NEW"; then
     git switch -q "$NEW" || { REPORT+="$NAME: could not switch to $NEW (local changes?)\n"; continue; }
     echo "switched to existing $NEW"
   else
-    git switch -q -c "$NEW" || { REPORT+="$NAME: could not create $NEW\n"; continue; }
-    echo "created $NEW from $FROM"
+    git switch -q -c "$NEW" "$BASE" || { REPORT+="$NAME: could not create $NEW from $BASE (local changes? commit or stash them)\n"; continue; }
+    echo "created $NEW from $BASE"
   fi
+  FROM="$BASE"
 
   # 1.5: conf.py becomes site_config and pyproject.toml lists only the theme (once per repo)
   MIGRATED=""
@@ -64,7 +71,8 @@ while IFS='|' read -r NAME DIR PREFIX; do
     rm -f conf.py.old
     MIGRATED=" (conf.py now site_config)"
   fi
-  uv lock --upgrade-package sphinx-aimms-theme --quiet || { REPORT+="$NAME: uv lock failed\n"; continue; }
+  # --refresh-package: uv may still have the index from before the release in its cache
+  uv lock --upgrade-package sphinx-aimms-theme --refresh-package sphinx-aimms-theme --quiet || { REPORT+="$NAME: uv lock failed\n"; continue; }
   GOT="$(grep -A1 'name = "sphinx-aimms-theme"' uv.lock | sed -n 's/version = "\(.*\)"/\1/p')"
   [ "$GOT" != "$VERSION" ] && { REPORT+="$NAME: lock has $GOT, not $VERSION\n"; continue; }
   uv sync --quiet || { REPORT+="$NAME: uv sync failed\n"; continue; }
