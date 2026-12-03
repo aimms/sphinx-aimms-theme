@@ -10,6 +10,8 @@ import os
 import sphinx
 from sphinx.util import logging
 
+from . import siteconf
+
 logger = logging.getLogger(__name__)
 
 REQUIRED = {
@@ -43,6 +45,12 @@ def check_config(app, config):
             _warn("remove html_theme_options['%s']: %s." % (key, why))
     if not config.language:
         _warn("set language = 'en' in conf.py.")
+    conf_py = os.path.join(app.confdir or '', 'conf.py')
+    if not config.aimms_site_config:
+        _warn('conf.py does not use site_config. ' + siteconf.FIX)
+    elif os.path.exists(conf_py):
+        for line, msg in siteconf.read(conf_py)[1]:
+            _warn('conf.py line %d: %s %s' % (line, msg, siteconf.FIX))
     if sphinx.version_info[0] < 8:
         _warn('built with Sphinx %s; the aimms help sites use Sphinx 8 (see pyproject.toml).' % sphinx.__version__)
 
@@ -61,5 +69,6 @@ def brand_latex_logo(app, config):
 
 
 def setup(app):
+    app.add_config_value('aimms_site_config', False, 'env')
     app.connect('config-inited', brand_latex_logo)
     app.connect('config-inited', check_config)

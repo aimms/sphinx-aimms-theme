@@ -52,6 +52,13 @@ def sites():
 
 
 def conf_values(conf):
+    try:
+        from . import siteconf
+    except ImportError:  # run as a script from the theme repo
+        import siteconf
+    if siteconf.is_new_style(conf):
+        opts, _ = siteconf.read(conf)
+        return opts.get('url', ''), opts.get('home_search_suggestions', ''), list(opts.get('section_icons', {}).items())
     text = conf.read_text(encoding='utf-8', errors='replace')
     base = re.search(r"html_baseurl\s*=\s*['\"]([^'\"]+)['\"]", text)
     sugg = re.search(r"['\"]home_search_suggestions['\"]\s*:\s*['\"]([^'\"]*)['\"]", text)

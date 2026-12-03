@@ -14,6 +14,9 @@ test:
   <<: *run_on_dockerhost
   stage: test
   script:
+    # the runner checks out as another user than the image runs as: without this, git refuses
+    # the checkout and the page dates (sphinx-last-updated-by-git) fail the -W build
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
     - uv venv .venv-test
     - uv build --wheel -o dist .
     - uv pip install --python .venv-test -r requirements-prod.txt dist/*.whl

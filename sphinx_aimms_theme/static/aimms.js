@@ -993,7 +993,15 @@
     }
 
     // the expand button rtd's script adds at load; items built later need their own
+    // rtd's script puts a + on every item that has a sub list when it starts (after the page
+    // has loaded). Before that, leave it to rtd: adding one here would give two.
+    function rtdStarted() {
+        var nav = window.SphinxRtdTheme && window.SphinxRtdTheme.Navigation;
+        return !nav || !!nav.navBar;
+    }
+
     function ensureExpand(li) {
+        if (!rtdStarted()) { return; }
         var a = li.querySelector(':scope > a');
         if (!a || !li.querySelector(':scope > ul') || a.querySelector('button.toctree-expand')) { return; }
         var b = document.createElement('button');
@@ -1007,9 +1015,31 @@
         a.insertBefore(b, a.firstChild);
     }
 
+    // the links of a list and of everything under it, to see whether a tree changed
+    function deepSignature(list) {
+        return Array.prototype.map.call(list, function (li) {
+            var ul = li.querySelector(':scope > ul');
+            return signature([li]) + (ul ? '[' + deepSignature(ul.children) + ']' : '');
+        }).join('\n');
+    }
+
     function subSignature(li) {
         var ul = li.querySelector(':scope > ul');
-        return ul ? signature(ul.children) : '';
+        return ul ? deepSignature(ul.children) : '';
+    }
+
+    // a whole tree from aimms-menu.json, the same at every level as Sphinx's own menu
+    function menuTree(items, base, level) {
+        return (items || []).map(function (it) {
+            var li = menuLink(absoluteUrl(it.url, base), it.title, level);
+            if (it.items && it.items.length) {
+                var ul = document.createElement('ul');
+                menuTree(it.items, base, level + 1).forEach(function (n) { ul.appendChild(n); });
+                li.appendChild(ul);
+                ensureExpand(li);
+            }
+            return li;
+        });
     }
 
     function refreshParentMenu() {
@@ -1038,7 +1068,7 @@
                     }
                     return;
                 }
-                var subs = (it.items || []).map(function (c) { return menuLink(absoluteUrl(c.url, parent), c.title, 2); });
+                var subs = menuTree(it.items, parent, 2);
                 var li = existing[url] || menuLink(url, it.title, 1);
                 var a = li.querySelector(':scope > a');
                 setLinkTitle(a, it.title);
@@ -1046,7 +1076,7 @@
                 if (subs.length || !li.querySelector(':scope > ul') || li.classList.contains('aimms-parent-item')) {
                     var old = li.querySelector(':scope > ul');
                     if (subs.length) {
-                        if (!old || signature(old.children) !== signature(subs)) {
+                        if (!old || deepSignature(old.children) !== deepSignature(subs)) {
                             var nu = document.createElement('ul');
                             subs.forEach(function (n) { nu.appendChild(n); });
                             if (old) { old.replaceWith(nu); } else { li.appendChild(nu); }
@@ -1058,6 +1088,14 @@
                     }
                     li.classList.add('aimms-parent-item');
                 }
+                // another manual (an absolute URL in the parent's menu) without sections of its own
+                // in the parent's menu: they come from that manual
+                if (!subs.length && it.url.indexOf('://') > 0 && !li.hasAttribute('data-aimms-menu')) {
+                    li.classList.remove('aimms-parent-item');
+                    li.classList.add('aimms-external-menu');
+                    li.setAttribute('data-aimms-menu', siteRootOf(url) + 'aimms-menu.json');
+                }
+                if (li.hasAttribute('data-aimms-menu')) { prepareExternal(li); }
                 ensureExpand(li);
                 items.push(li);
                 after.push(signature([li]) + '{' + subSignature(li) + '}');
@@ -1072,26 +1110,56 @@
         });
     }
 
-    function refreshExternalMenus() {
-        document.querySelectorAll('.wy-menu-vertical li.aimms-external-menu[data-aimms-menu]').forEach(function (li) {
-            var src = li.getAttribute('data-aimms-menu');
-            var site = src.replace(/aimms-menu\.json$/, '');
-            loadMenu(src).then(function (menu) {
-                if (!menu) { return; }
-                var ul = li.querySelector(':scope > ul');
-                if (!ul) { return; }
-                var fresh = menu.items.map(function (it) { return menuLink(absoluteUrl(it.url, site), it.title, 2); });
-                if (signature(fresh) === signature(ul.children)) { return; }
-                ul.textContent = '';
-                fresh.forEach(function (n) { ul.appendChild(n); });
-            });
+    // Another manual in the menu. Its tree comes from its own aimms-menu.json, which is only
+    // loaded when someone opens its + (a manual like the User's Guide has thousands of pages).
+    // It then shows exactly as that manual shows itself, from whichever site, and a change on
+    // that manual shows up everywhere without rebuilding the others.
+    function fillExternal(li, open) {
+        var src = li.getAttribute('data-aimms-menu');
+        if (!src || li.getAttribute('data-aimms-loaded')) { return; }
+        li.setAttribute('data-aimms-loaded', '1');
+        var site = src.replace(/aimms-menu\.json$/, '');
+        loadMenu(src).then(function (menu) {
+            if (!menu) { li.removeAttribute('data-aimms-loaded'); return; }
+            var fresh = menuTree(menu.items, site, 2);
+            var ul = li.querySelector(':scope > ul');
+            if (ul && deepSignature(fresh) === deepSignature(ul.children)) { return; }
+            if (!ul) { ul = document.createElement('ul'); li.appendChild(ul); }
+            ul.textContent = '';
+            fresh.forEach(function (n) { ul.appendChild(n); });
+            ensureExpand(li);
+            // the + of an empty list does nothing in rtd's script: open it once it is filled
+            if (open) {
+                li.classList.add('current');
+                li.setAttribute('aria-expanded', 'true');
+            }
         });
     }
 
-    function refreshMenus() {
-        refreshParentMenu();
-        refreshExternalMenus();
+    // every manual has sections: give it its + even when this site was built before that
+    // manual published its menu (the + then loads the tree)
+    function prepareExternal(li) {
+        if (!li.querySelector(':scope > ul')) {
+            // only where the browser can read that manual's menu (not on the staging sites)
+            if (!menuJsonUrl(li.getAttribute('data-aimms-menu') || '')) { return; }
+            li.appendChild(document.createElement('ul'));
+        }
+        ensureExpand(li);
+        if (li.classList.contains('current')) { fillExternal(li); }
     }
+
+    function refreshExternalMenus() {
+        document.querySelectorAll('.wy-menu-vertical li.aimms-external-menu[data-aimms-menu]').forEach(prepareExternal);
+    }
+
+    // one listener for all of them: rtd's own buttons and the ones added here
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.wy-menu-vertical li.aimms-external-menu > a > button.toctree-expand');
+        if (b) {
+            var li = b.closest('li');
+            fillExternal(li, !li.querySelector(':scope > ul > li'));
+        }
+    }, true);
 
     ready(function () {
         placePageMeta();
@@ -1105,6 +1173,7 @@
         stickyLocalToc();
         setupSearch();
         setupSupport();
-        refreshMenus();
+        refreshExternalMenus();
+        refreshParentMenu();
     });
 })();
