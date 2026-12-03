@@ -88,7 +88,7 @@
 </div>
 
 {% block right_side_panel %}
-{% if pagename == master_doc or not theme_display_local_toc %} {% set display_toc = False %} {% endif %}
+{% if pagename == master_doc or not theme_display_local_toc or pagename.endswith('release-notes') %} {% set display_toc = False %} {% endif %}
 
 {% if pagename != master_doc and (display_toc or theme_show_used_on_page|tobool) %}
 <div class="localtoc">

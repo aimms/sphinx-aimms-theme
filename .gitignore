@@ -100,3 +100,7 @@ docs/search.md
 # CI test job (tests/site)
 .venv-test/
 _build/
+
+# debt dashboard output (scripts/debt-report.py)
+docs-debt.html
+docs-debt.json

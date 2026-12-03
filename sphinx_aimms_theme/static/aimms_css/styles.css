@@ -803,10 +803,17 @@ div.highlight .copybtn:focus {
     white-space: normal;
 }
 
-@media screen and (min-width: 767px) {
-    .wy-table-responsive {
-        overflow: visible;
-    }
+/* a table wider than the text column scrolls sideways instead of running under the
+   "On this page" panel */
+.wy-table-responsive,
+.rst-content .wy-table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    margin-bottom: 24px;
+}
+.wy-table-responsive > table {
+    margin-bottom: 0;
 }
 
 .rst-content table.docutils,
@@ -853,7 +860,7 @@ div.highlight .copybtn:focus {
 /* --------------    Styling for AIMMS Domain declarations -------------------------------- */
 
 /* every API signature (aimms, js, py, ... domains), rtd 1.x and 2+ selectors */
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
 .rst-content dl.aimms > dt {
     background: var(--aimms-beige-light) !important;
@@ -865,19 +872,19 @@ div.highlight .copybtn:focus {
     font-family: var(--aimms-mono);
 }
 
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descname,
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descclassname,
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-name,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descname,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .descclassname,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-name,
 .rst-content dl.aimms > dt .sig-name,
 .rst-content dl.aimms > dt .descname {
     color: var(--aimms-text);
     font-weight: 700;
 }
 
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-paren,
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-param,
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .optional,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-paren,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .sig-param,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt .optional,
 .rst-content dl[class]:not(.field-list):not(.simple) > dt em,
 .rst-content dl[class]:not(.field-list):not(.simple) > dt .sig-param,
 .rst-content dl.aimms > dt em.property,
@@ -2161,7 +2168,7 @@ body,
 }
 
 /* API signatures: a black marker instead of the blue one */
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
 .rst-content dl.aimms > dt {
     border-left-color: var(--aimms-text) !important;
@@ -2586,7 +2593,7 @@ body,
 }
 
 /* API signatures: lime block */
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt,
 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt,
 .rst-content dl.aimms > dt {
     background: var(--aimms-lime) !important;
@@ -2595,7 +2602,7 @@ body,
     padding: 10px 14px !important;
 }
 
-.rst-content dl:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
+.rst-content dl[class]:not(.docutils):not(.field-list):not(.simple):not(.glossary):not(.footnote):not(.citation):not(.option-list) > dt em,
 .rst-content dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.citation):not(.glossary):not(.simple) > dt em,
 .rst-content dl.aimms > dt .sig-param,
 .rst-content dl.aimms > dt .sig-paren,
@@ -3894,4 +3901,30 @@ footer .footer-social a:focus-visible,
     background: var(--aimms-lime) !important;
     border-color: var(--aimms-lime);
     color: var(--aimms-black) !important;
+}
+
+
+/* ---- Content helpers a page can use with .. container:: (were site CSS in SC Navigator) ---- */
+/* .. container:: vertically-centered  (in a sphinx-design grid item) */
+.vertically-centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+/* .. container:: attribute-info-box  around a field list of three fields: the third one
+   ("How it affects the model") takes the full width below the other two */
+.attribute-info-box dl.field-list {
+    border-left: 3px solid var(--aimms-lime);
+    background: none;
+    padding: 0.2em 0 0.2em 1em;
+    border-radius: 0;
+}
+.attribute-info-box dl.field-list > dt:nth-child(5),
+.attribute-info-box dl.field-list > dd:nth-child(6) {
+    grid-column: 1 / -1;
+}
+.attribute-info-box dl.field-list > dd:nth-child(6) {
+    margin-left: 0 !important;
+    padding-left: 1rem !important;
 }

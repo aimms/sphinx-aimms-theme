@@ -1,0 +1,89 @@
+# The docs jobs every aimms help site has. Copy them into the repo's .gitlab-ci.yml and
+# adapt the stage names and the image/runner template (see the ADR on self-contained repos:
+# copy-and-adapt, keep the provenance comment). The lint checks that these jobs are there.
+#
+# In a monorepo where the docs are a subfolder (webui, aimmspy, SC Navigator), run every
+# command in that folder: "cd documentation" first, and the report paths below get the
+# folder in front (documentation/gl-code-quality-report.json).
+
+# Adapted from sphinx-aimms-theme/ci/docs-jobs.yml
+variables:
+  # Full history: the home page lists the newest pages by the date they were added, the
+  # pages show their last update, and the lint compares the branch with the target branch.
+  GIT_DEPTH: "0"
+
+.docs: &docs
+  tags:
+    - docker20
+  image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
+  before_script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    # Sphinx and the theme come from uv.lock, not from the image
+    - uv sync --quiet
+
+# The rules of AGENTS.md that a machine can check. Fails the MR on problems in what the
+# branch changed (new files, changed pages, changed lines) and on any change to the shared
+# setup (conf.py, pyproject.toml, _templates, _static, these jobs). Old problems elsewhere
+# are listed but never block. The problems also show up on the lines of the MR diff.
+docs_lint:
+  <<: *docs
+  stage: doc_test
+  script:
+    - uv run python -m sphinx_aimms_theme.lint
+        --base "origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-$CI_DEFAULT_BRANCH}"
+        --codequality gl-code-quality-report.json
+        --summary docs-debt.json
+  artifacts:
+    when: always
+    expire_in: 3 months
+    reports:
+      codequality: gl-code-quality-report.json
+    paths:
+      - docs-debt.json
+
+# Two linkcheck runs: the gating one checks only the links inside the site, the other one
+# also checks external links and may fail (external sites rot and rate-limit on their own
+# schedule, and that must never block a merge).
+linkcheck:
+  <<: *docs
+  stage: doc_test
+  variables:
+    SPHINX_IGNORE_EXTERNAL_LINKS: "true"
+  script:
+    - uv run sphinx-build -W --keep-going -b linkcheck . _build/linkcheck
+
+linkcheck_external:
+  <<: *docs
+  stage: doc_test
+  script:
+    - uv run sphinx-build -W --keep-going -b linkcheck . _build/linkcheck
+  allow_failure: true
+
+spellcheck:
+  <<: *docs
+  stage: doc_test
+  script:
+    - uv run sphinx-build -W --keep-going -b spelling . _build/spelling
+
+build:
+  <<: *docs
+  stage: doc_test
+  script:
+    - uv run sphinx-build -W --keep-going -b html . _build/html
+
+# Optional, off until the project has the two CI/CD variables (masked, protected):
+#   ANTHROPIC_API_KEY      key of the aimms Anthropic account
+#   DOCS_REVIEW_TOKEN      project access token (role Reporter, scope api) that posts the note
+# Then every MR that changes pages gets one comment from Claude with what the lint cannot
+# check (clarity, tone, structure, whether the page explains what it should), against
+# AGENTS.md. Advice only: it never fails the pipeline.
+docs_ai_review:
+  <<: *docs
+  stage: doc_test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $ANTHROPIC_API_KEY && $DOCS_REVIEW_TOKEN
+      changes:
+        - "**/*.rst"
+  script:
+    - uv run python -m sphinx_aimms_theme.review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+  allow_failure: true

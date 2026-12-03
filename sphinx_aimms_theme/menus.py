@@ -4,7 +4,8 @@ The documentation site links to the manuals that are separate sites (Function Re
 User's Guide, Language Reference, WebUI, Python Bridge). To show their main sections in the
 sidebar, under the link to each of them:
 
-- every site writes ``aimms-menu.json`` (its title and its main sections) next to its pages;
+- every site writes ``aimms-menu.json`` (its title and its whole menu tree, as deep as its own
+  menu goes) next to its pages;
 - when a site is built, a sidebar entry that links to another site gets that site's main
   sections as sub items, read from ``<site>/aimms-menu.json``.
 
@@ -16,7 +17,9 @@ all of documentation.aimms.com, although every manual is built on its own.
 The menus are read when the site is built (the pipeline has internet), so the pages work
 without a script. An unreachable menu just leaves the entry as a plain link. On
 documentation.aimms.com aimms.js reads the same aimms-menu.json files again in the browser
-(data-aimms-menu), so a menu change on one site shows up on the others without rebuilding them. For a local test,
+(data-aimms-menu), so a menu change on one site shows up on the others without rebuilding them.
+The tree of another manual is loaded when someone opens its +, and then looks exactly like
+that manual's own menu, from whichever site. For a local test,
 the environment variable AIMMS_MENU_SOURCES can map a site URL to a local aimms-menu.json:
 ``{"https://documentation.aimms.com/webui/": "../review/webui/aimms-menu.json"}``.
 """
@@ -43,6 +46,25 @@ def write_menu(app, exception):
     items = []
     opts0 = app.config.html_theme_options or {}
     parent = str(opts0.get('parent_site') or '').strip()
+    # The whole tree, as deep as this site's own menu goes, so the other sites show this
+    # manual exactly as it shows itself (aimms.js loads it when someone opens its +).
+    depth = int(opts0.get('navigation_depth') or 4)
+    includes = getattr(env, 'toctree_includes', {})
+
+    def subtree(doc, level, seen):
+        if level > depth:
+            return []
+        out = []
+        for c in includes.get(doc, []):
+            if c not in env.titles or c in seen:
+                continue
+            it = {'title': env.titles[c].astext(), 'url': app.builder.get_target_uri(c)}
+            kids = subtree(c, level + 1, seen | {c})
+            if kids:
+                it['items'] = kids
+            out.append(it)
+        return out
+
     for toc in env.get_doctree(root).traverse(addnodes.toctree):
         for title, ref in toc['entries']:
             if ref == 'self':
@@ -53,15 +75,14 @@ def write_menu(app, exception):
                 items.append({'title': title or ref, 'url': ref})
             elif ref in env.titles:
                 item = {'title': title or env.titles[ref].astext(), 'url': app.builder.get_target_uri(ref)}
-                subs = [{'title': env.titles[c].astext(), 'url': app.builder.get_target_uri(c)}
-                        for c in getattr(env, 'toctree_includes', {}).get(ref, []) if c in env.titles]
+                subs = subtree(ref, 2, {root, ref})
                 if subs:
                     item['items'] = subs
                 items.append(item)
     opts = app.config.html_theme_options or {}
     menu = {'title': str(opts.get('doc_title') or app.config.project or ''), 'items': items}
     with open(os.path.join(app.outdir, 'aimms-menu.json'), 'w', encoding='utf-8') as f:
-        json.dump(menu, f, ensure_ascii=False, indent=1)
+        json.dump(menu, f, ensure_ascii=False, separators=(',', ':'))
 
 
 def _site_of(url):
@@ -99,20 +120,35 @@ def add_external_menus(html):
             return m.group(0)
         site = _site_of(href)
         menu = _load(site)
-        if not menu:
-            return m.group(0)
+        src = _html.escape(site + 'aimms-menu.json', quote=True)
+        if not menu or not menu.get('items'):
+            # that manual's menu is not there (yet): the theme's script loads it in the browser,
+            # so its sections and the + show up without rebuilding this site
+            return ('<li class="toctree-l1 aimms-external-menu" data-aimms-menu="%s">'
+                    '<a class="reference external" href="%s">%s</a></li>' % (src, href, title))
         subs = ''.join('<li class="toctree-l2"><a class="reference external" href="%s">%s</a></li>'
                        % (_html.escape(site + it['url'], quote=True), _html.escape(it['title']))
                        for it in menu['items'])
         # the theme's script adds the expand button to items with a sub list
         return ('<li class="toctree-l1 aimms-external-menu" data-aimms-menu="%s">'
                 '<a class="reference external" href="%s">%s</a><ul>%s</ul></li>'
-                % (_html.escape(site + 'aimms-menu.json', quote=True), href, title, subs))
+                % (src, href, title, subs))
     return EXTERNAL_L1.sub(repl, html)
 
 
 LEVEL = re.compile(r'toctree-l(\d+)')
 CAPTION = re.compile(r'<p class="caption[^"]*"[^>]*>.*?</p>', re.S)
+
+
+def _tree(items, base, level):
+    """Nested <li> of a menu from aimms-menu.json, the way Sphinx writes its own menu."""
+    out = []
+    for c in items:
+        url = c['url'] if '://' in c['url'] else base + c['url']
+        kids = '<ul>%s</ul>' % _tree(c['items'], base, level + 1) if c.get('items') else ''
+        out.append('<li class="toctree-l%d"><a class="reference external" href="%s">%s</a>%s</li>'
+                   % (level, _html.escape(url, quote=True), _html.escape(c['title']), kids))
+    return ''.join(out)
 
 
 def parent_menu(context):
@@ -142,11 +178,8 @@ def unify(html, context, site, home_uri):
             out.append('<li class="toctree-l1 current aimms-this-site" data-aimms-site="%s"><a class="reference internal" href="%s">%s</a>%s</li>'
                        % (_html.escape(site, quote=True), home_uri, title, own))
         elif it.get('items'):
-            subs = ''.join('<li class="toctree-l2"><a class="reference external" href="%s">%s</a></li>'
-                           % (_html.escape(c['url'] if '://' in c['url'] else parent + c['url'], quote=True),
-                              _html.escape(c['title'])) for c in it['items'])
             out.append('<li class="toctree-l1 aimms-parent-item"><a class="reference external" href="%s">%s</a><ul>%s</ul></li>'
-                       % (_html.escape(url, quote=True), title, subs))
+                       % (_html.escape(url, quote=True), title, _tree(it['items'], parent, 2)))
         elif _site_of(url) != parent and '://' in it['url']:
             # another manual: add_external_menus gives it that manual's sections
             out.append('<li class="toctree-l1"><a class="reference external" href="%s">%s</a></li>'
