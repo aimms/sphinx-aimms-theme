@@ -3928,3 +3928,30 @@ footer .footer-social a:focus-visible,
     margin-left: 0 !important;
     padding-left: 1rem !important;
 }
+
+/* ?embedded=1 (see layout.html): only the page content, for help pages shown inside an app
+   dialog (SC Navigator notifications). */
+html.embedded .aimms-topbar,
+html.embedded .wy-nav-side,
+html.embedded .wy-nav-top,
+html.embedded .rst-content > [role="navigation"],
+html.embedded .rst-content > footer,
+html.embedded .aimms-help-band,
+html.embedded .localtoc {
+    display: none;
+}
+html.embedded .wy-nav-content-wrap {
+    margin-left: 0;
+    padding-top: 0;
+}
+html.embedded .wy-nav-content {
+    margin: 0;
+    border-radius: 0;
+    padding: 0 1em 1em;
+}
+html.embedded [role="main"] section > section:first-of-type > h2 {
+    margin-top: 0.5em;
+}
+html.embedded .document {
+    width: 100% !important; /* the theme narrows it for the hidden right column */
+}
