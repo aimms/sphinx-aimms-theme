@@ -71,7 +71,8 @@ build:
   script:
     - uv run sphinx-build -W --keep-going -b html . _build/html
 
-# Optional, off until the project has the two CI/CD variables (masked, protected):
+# Optional, off until the project has the two CI/CD variables (masked, NOT protected:
+# MR pipelines run on feature branches, and protected variables only reach protected ones):
 #   ANTHROPIC_API_KEY      key of the aimms Anthropic account
 #   DOCS_REVIEW_TOKEN      project access token (role Reporter, scope api) that posts the note
 # Then every MR that changes pages gets one comment from Claude with what the lint cannot
