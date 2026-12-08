@@ -3920,6 +3920,13 @@ footer .footer-social a:focus-visible,
     padding: 0.2em 0 0.2em 1em;
     border-radius: 0;
 }
+/* sphinx-rtd-theme gives the second column of a field list at least 80% of the width
+   (minmax(80%, 95%)). With a long first label ("Sheets on which it appears") both columns
+   together are wider than the text, and the full-width third field ran under the
+   "On this page" panel (SC Navigator #7201). Here the second column takes what is left. */
+html.writer-html5 .rst-content .attribute-info-box dl.field-list {
+    grid-template-columns: max-content minmax(0, 1fr);
+}
 .attribute-info-box dl.field-list > dt:nth-child(5),
 .attribute-info-box dl.field-list > dd:nth-child(6) {
     grid-column: 1 / -1;
