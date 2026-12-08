@@ -216,6 +216,15 @@ uv run python -m sphinx_aimms_theme.lint --base origin/master --fix
 
 ```
 uv sync
+uv run python -m sphinx_aimms_theme.local
+```
+
+This runs the same checks as the pipeline, in order: the HTML build with `-W`, the docs lint
+(compared with `origin/main` or `origin/master`), the spell check and the check of the links inside
+the site. At the end it opens the site in the browser through a local web server; stop it with
+Ctrl+C. `--no-serve` runs only the checks. The single steps, when you need one:
+
+```
 uv run sphinx-build -W --keep-going -b html . _build/html
 uv run sphinx-build -W --keep-going -b spelling . _build/spelling
 uv run sphinx-build -W --keep-going -b linkcheck . _build/linkcheck
