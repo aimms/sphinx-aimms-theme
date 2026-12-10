@@ -1,16 +1,49 @@
+# Pipeline of sphinx-aimms-theme, following the R&D policies "Self-Contained Repositories:
+# Pinned, Automatically Updated Dependencies" and "Versioning and Releases for Shared
+# Artifacts (Conventional Commits + cocogitto)".
+#
+# - Merge requests: the theme test, a blocking Conventional Commits check and a preview of
+#   the next version.
+# - master: the theme test, then cog computes the next version from the commit messages,
+#   writes it to setup.py, commits that with [skip ci] and pushes the tag release-<version>.
+# - The tag pipeline: the theme test, the GitLab release with the changelog, and the upload
+#   to PyPI.
+# The docs repos get the new version from Renovate (renovate.json in each docs repo).
+#
+# Images: Renovate (docker:pinDigests, see renovate.json) pins them by digest.
+# Versioning jobs adapted from aimms/platform/hermetic/cog and the policy page above.
+# Check hermetic/cog's CHANGELOG.md before assuming this is still current practice.
+
+# One pipeline per push: the MR pipeline when the branch has an open MR, otherwise the
+# branch pipeline; and the tag pipeline for releases.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
 stages:
   - test
+  - release
   - deploy
-  - update
 
 .run_on_dockerhost: &run_on_dockerhost
   tags:
     - docker20
-  image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
+  image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:release-0.1.3-366"
+
+.cog: &cog
+  image:
+    name: "artifactory.platform.aimms.com/docker-stageing/cog:0.2.3"
+  variables:
+    GIT_DEPTH: "0"
 
 # Builds the theme as the package that will be published and builds tests/site with it,
 # with the same Sphinx versions as the docs repos and -W (any warning fails the job).
-# Runs on every branch; on master it runs before deploy, so a broken theme is never published.
+# Runs on every branch, on merge requests and on release tags, so a broken theme is never
+# published.
 test:
   <<: *run_on_dockerhost
   stage: test
@@ -29,29 +62,106 @@ test:
       - _build/test/
     expire_in: 2 weeks
 
+# Blocking: a commit message that does not follow Conventional Commits (feat:, fix:, docs:,
+# chore: ...) cannot be merged, because the next version is computed from these messages.
+conventional-commits-check:
+  <<: *cog
+  stage: test
+  script:
+    - git fetch --tags --force
+    - cog check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Shows the reviewer which version a merge of this MR will release.
+version-preview:
+  <<: *cog
+  stage: test
+  script:
+    - git fetch --tags --force
+    - cog bump --auto --dry-run
+  # Only informative: a MR with only ci:/docs:/chore: commits releases nothing, and then this
+  # dry run ends with an error. That must not block the merge.
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Needs the CI/CD variable GROUP_ACCESS_TOKEN (masked, protected): a token with the role
+# Maintainer and the scope write_repository, to push the version commit and the tag.
+version-bump:
+  <<: *cog
+  stage: release
+  needs: [test]
+  retry:
+    max: 2
+    when: script_failure
+  script:
+    - git config user.name "GitLab CI" && git config user.email "ci@aimms.com"
+    - git fetch --tags --force
+    - git checkout -B "$CI_COMMIT_BRANCH" "$CI_COMMIT_SHA"
+    - |
+      set +e; BUMP_OUTPUT=$(cog bump --auto 2>&1); BUMP_STATUS=$?; set -e
+      echo "$BUMP_OUTPUT"
+      if [ "$BUMP_STATUS" -ne 0 ]; then
+        if echo "$BUMP_OUTPUT" | grep -qi "no conventional commit"; then
+          echo "Nothing to release, skipping."; exit 0
+        fi
+        echo "cog bump failed, refusing to skip silently." >&2; exit 1
+      fi
+    - git push -o ci.skip "https://oauth2:${GROUP_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_BRANCH}"
+    - NEW_TAG=$(git describe --tags --abbrev=0)
+    - git push "https://oauth2:${GROUP_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$NEW_TAG"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+
+# The GitLab release of the tag, with the changelog that cog generated.
+create-gitlab-release:
+  <<: *cog
+  stage: deploy
+  needs: [test]
+  script:
+    - cog changelog --at "$CI_COMMIT_TAG" > release_notes.md
+        || echo "See CHANGELOG.md for details." > release_notes.md
+    - |
+      RESP_FILE=$(mktemp); EXIST_FILE=$(mktemp)
+      trap 'rm -f "$RESP_FILE" "$EXIST_FILE"' EXIT
+      HTTP_CODE=$(curl --silent --show-error --request POST \
+        --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        --data-urlencode "name=${CI_COMMIT_TAG}" \
+        --data-urlencode "tag_name=${CI_COMMIT_TAG}" \
+        --data-urlencode "description@release_notes.md" \
+        --output "$RESP_FILE" --write-out '%{http_code}' \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases")
+      if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
+        echo "Release ${CI_COMMIT_TAG} created (HTTP ${HTTP_CODE})."
+      else
+        cat "$RESP_FILE" >&2
+        EXISTING_CODE=$(curl --silent --output "$EXIST_FILE" --write-out '%{http_code}' \
+          --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}")
+        if [ "$EXISTING_CODE" -eq 200 ]; then
+          echo "Release ${CI_COMMIT_TAG} already exists, treating the retry as success."
+        else
+          echo "Release creation failed (HTTP ${HTTP_CODE}); verification returned HTTP ${EXISTING_CODE}." >&2
+          exit 1
+        fi
+      fi
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^release-/
+
+# Publishes the version of the tag to PyPI (setup.py already holds it: cog wrote it in the
+# version commit). Needs PYPI_USERNAME and PYPI_PASSWORD.
 deploy:
   <<: *run_on_dockerhost
   stage: deploy
+  needs: [test]
   variables:
     TWINE_USERNAME: $PYPI_USERNAME
     TWINE_PASSWORD: $PYPI_PASSWORD
   script:
+    - test "release-$(python3 setup.py --version)" = "$CI_COMMIT_TAG" || { echo "setup.py does not hold the version of $CI_COMMIT_TAG" >&2; exit 1; }
     - uv pip install build twine setuptools wheel
     - python3 -m build --no-isolation
     - twine upload dist/*
-  only:
-    - master
-
-# After a release: one merge request per docs repo that moves it to the new version (uv.lock
-# and AGENTS.md), so nobody has to update the repos by hand. See scripts/open-update-mrs.sh.
-# Runs only when the CI/CD variable DOCS_BOT_TOKEN exists (a token that may push to the docs
-# repos). Allowed to fail: the release itself is done once deploy is green.
-update_docs_repos:
-  <<: *run_on_dockerhost
-  stage: update
-  needs: [deploy]
   rules:
-    - if: $CI_COMMIT_BRANCH == "master" && $DOCS_BOT_TOKEN
-  script:
-    - bash scripts/open-update-mrs.sh
-  allow_failure: true
+    - if: $CI_COMMIT_TAG =~ /^release-/

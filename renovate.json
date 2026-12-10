@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "assignees": ["gabriela.servidone"],
+  "baseBranches": ["master"],
+  "registryAliases": {
+    "$DOCKER_ACCESS_URL": "artifactory.platform.aimms.com/gitlab-docker",
+    "${DOCKER_ACCESS_URL}": "artifactory.platform.aimms.com/gitlab-docker"
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Sphinx and its extensions: one MR for the whole stack, so the docs repos move together.",
+      "matchFileNames": ["setup.py", "requirements-prod.txt"],
+      "groupName": "Sphinx stack"
+    }
+  ]
+}

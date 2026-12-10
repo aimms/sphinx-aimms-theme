@@ -288,7 +288,19 @@ the package that will be published and builds `tests/site` with it (Sphinx 8, `-
 fails the job). On `master` it runs before `deploy`, so a broken theme is never published.
 If you add a feature to the theme, use it in `tests/site` so the job checks it.
 
-Only a merge into `master` publishes to PyPI, so remember to bump `version` in `setup.py` first.
+Releases are automatic (R&D policy "Versioning and Releases for Shared Artifacts"): write every
+commit message as a Conventional Commit, and cog computes the version when the MR is merged into
+`master`.
+
+- `fix: ...` releases a patch (1.5.4 to 1.5.5), `feat: ...` a minor version (1.5.4 to 1.6.0),
+  `feat!: ...` or a `BREAKING CHANGE:` footer a major one. `docs:`, `chore:`, `ci:`, `refactor:`
+  and `test:` release nothing.
+- The MR pipeline blocks commit messages that do not follow the convention and shows the next
+  version (job `version-preview`).
+- On `master`, cog writes the version to `setup.py`, commits it and pushes the tag
+  `release-<version>`. The tag pipeline publishes the GitLab release with the changelog and the
+  package on PyPI. Never change `version` in `setup.py` by hand.
+- The docs repos get the new version through Renovate, which opens one MR per repo.
 
 Contribution and support
 ------------------------------
