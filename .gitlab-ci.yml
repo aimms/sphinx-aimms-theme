@@ -35,6 +35,8 @@ stages:
   image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:release-0.1.3-366"
 
 .cog: &cog
+  tags:
+    - k8s-basic
   image:
     name: "artifactory.platform.aimms.com/docker-stageing/cog:0.2.3"
   variables:
