@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "docker:pinDigests"],
-  "assignees": ["gabriela.servidone"],
+  "assignees": ["GabrielaServidone"],
   "baseBranches": ["master"],
   "registryAliases": {
     "$DOCKER_ACCESS_URL": "artifactory.platform.aimms.com/gitlab-docker",
