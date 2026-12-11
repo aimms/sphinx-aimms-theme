@@ -6,7 +6,8 @@
 # command in that folder: "cd documentation" first, and the report paths below get the
 # folder in front (documentation/gl-code-quality-report.json).
 
-# Adapted from sphinx-aimms-theme/ci/docs-jobs.yml
+# Adapted from sphinx-aimms-theme@release-<version> (ci/docs-jobs.yml): write the version you copied from.
+# Check the theme's CHANGELOG.md before assuming this is still current practice.
 variables:
   # Full history: the home page lists the newest pages by the date they were added, the
   # pages show their last update, and the lint compares the branch with the target branch.
@@ -15,7 +16,8 @@ variables:
 .docs: &docs
   tags:
     - docker20
-  image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:latest"
+  # a versioned tag, never latest; Renovate (docker:pinDigests in renovate.json) adds the digest
+  image: "${DOCKER_ACCESS_URL}/other/dockerdev/documentation:release-0.1.3-366"
   before_script:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
     # Sphinx and the theme come from uv.lock, not from the image

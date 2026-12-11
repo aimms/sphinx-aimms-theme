@@ -1,0 +1,22 @@
+# Versioning per the R&D policy "Versioning and Releases for Shared Artifacts (Conventional
+# Commits + cocogitto)". The next version is computed from the commit messages:
+#   fix: ...          -> patch (1.5.4 -> 1.5.5)
+#   feat: ...         -> minor (1.5.4 -> 1.6.0)
+#   feat!: ... / a "BREAKING CHANGE:" footer -> major (1.5.4 -> 2.0.0)
+#   docs:, chore:, ci:, refactor:, test:, style: -> no release
+from_latest_tag = true
+ignore_merge_commits = true
+ignore_fixup_commits = true
+tag_prefix = "release-"
+skip_ci = "[skip ci]"
+
+# setup.py holds the version that is published to PyPI: cog writes it before the version commit.
+pre_bump_hooks = [
+    "sed -i \"s/version = '[^']*'/version = '{{version}}'/\" setup.py",
+]
+
+# Declare any non-default types explicitly: undeclared types strand releases.
+[commit_types]
+
+[changelog]
+path = "CHANGELOG.md"
